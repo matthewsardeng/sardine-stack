@@ -3,7 +3,7 @@ name: sardine-github
 description: "Git and GitHub workflow discipline covering branches, atomic commits, PRs, reviews, issues, releases, repo About/topics metadata, and draft-first safety gates with zero AI slop and zero em dashes."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Sardine GitHub
@@ -16,7 +16,7 @@ Execute Git and GitHub workflows with atomic history, factual briefings, strict 
 
 - **Autonomous local actions:** Read-only `git` and `gh` queries, feature branch creation, selective staging, and local commits on a feature branch may proceed without pausing.
 - **Mandatory pause before external or destructive writes:** Always confirm with the user first (unless explicitly commanded in the current prompt) before running: `git push`, `gh pr create`/`merge`/`comment`, `gh issue create`/`comment`, `gh release create`, `gh repo edit`, pushing tags, or any history rewrite (`rebase`, `amend`, `force-push`).
-- **Hard prohibitions:** Never push directly to `main` or `master`. Never force-push, rebase, or amend already-pushed commits. Never pass `--no-verify` to bypass hooks.
+- **Hard prohibitions:** Never push directly to `main` or `master`. When asked to update `main`, open and merge a PR (`gh pr create` + `gh pr merge`), then sync local `main` (`git pull --ff-only`) and delete the merged branch. Never force-push, rebase, or amend already-pushed commits. Never pass `--no-verify` to bypass hooks.
 
 ## 2. Branches & Atomic Commits
 

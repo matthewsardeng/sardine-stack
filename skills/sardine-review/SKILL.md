@@ -3,7 +3,7 @@ name: sardine-review
 description: "Tight-repro root-cause debugging loop, two-axis Spec vs Standards/Architecture diff review, performance and security preflight, and formal-comment Ponytail deslop gate."
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Sardine Review
@@ -44,6 +44,7 @@ Run against the branch diff before every commit or PR:
 
 1. **Formal Comment Sweep:** Remove narration restating obvious code, decorative section banners, emojis, AI-slop chatter, stray `TODO`/`FIXME` noise, and comments excusing broken logic or workarounds. Preserve formal open-source public API docstrings, concise non-obvious *why* invariants, machine directives (`eslint-disable`, `@ts-expect-error` with brief reason), Rust `// SAFETY:` proofs, and license headers.
 2. **Ponytail Cut:** Delete dead branches, speculative abstractions, unused helpers/dependencies, redundant defensive checks on trusted internal types, `any` casts, and deep nesting (prefer early returns).
-3. **Clean Ship Gate:** Confirm dedicated feature branch (never push directly to `main`/`master`), zero untracked temporary artifacts or secrets in `git status`, and 100% green lint, typecheck, production build, and `sardine-verify` proof after the final edit.
+3. **Prose & Git Hygiene:** Confirm zero `U+2014` em dashes and zero AI filler in edited docs or commit text (`sardine-prose`), and zero AI `Co-Authored-By` trailers (`sardine-github`).
+4. **Clean Ship Gate:** Confirm dedicated feature branch (never push directly to `main`/`master`), zero untracked temporary artifacts or secrets in `git status`, and 100% green lint, typecheck, production build, and `sardine-verify` proof after the final edit.
 
 **Iron Gate:** Always separate Spec from Standards, and never clear a diff with unfixed security/secret leaks or unverified claims.

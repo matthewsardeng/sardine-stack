@@ -3,7 +3,7 @@ name: sardine-design
 description: "Reversible Tactile Paper interface and formal document design system: customizable domain presets, crisp neutral surfaces, charcoal contrast blocks, accessible typography, composite-only motion, and anti-slop visual craft for web UIs and printable PDFs."
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Sardine Design
@@ -68,6 +68,7 @@ Start from [references/document-template.html](references/document-template.html
 - Animate ONLY `transform` and `opacity` (never `transition: all`, `width`, `height`, `top`, `left`).
 - Curves: `--ease-out`, `--ease-drawer`, `--ease-spring`; `160ms` press feedback (`scale(0.97)`), `180-280ms` fades/sheets.
 - Gate hover rules in `@media (hover: hover) and (pointer: fine)` and zero durations/transforms under `@media (prefers-reduced-motion: reduce)`.
+- **Scope boundary:** Keep standard app UI micro-interactions composite-only here. For product demos, rendered videos, animated SVG/characters, or HTML slide decks, route to `sardine-motion`.
 
 ## 7. Verification Handoff
 

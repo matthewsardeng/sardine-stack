@@ -3,7 +3,7 @@ name: sardine-readme
 description: "Create or polish formal, scannable, asset-aware README.md files combining header-first clarity with technical precision, zero AI slop, and zero em dashes."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Sardine README
@@ -34,7 +34,7 @@ Include only the sections warranted by what exists and matters for the repositor
 
 1. **Header:** Banner/logo (if present), title, 1-2 sentence summary, and optional link line.
 2. **Demo:** Embedded video, GIF, or 1-2 real screenshots (only if demo media exists).
-3. **What `<Project>` Does** (or **Capabilities** / **Skills**): 3-6 concise bullets with bold lead-ins (`- **<Capability>:** <what it does and why it matters>`) or a compact summary table grounded in real code.
+3. **What `<Project>` Does** (or **Capabilities** / **Skills**): 3-6 concise bullets with bold lead-ins (`- **<Capability>:** <what it does and why it matters>`) or a compact summary table grounded in real code. Keep each row plain, verb-first, and under ~15 words with zero jargon stacks.
 4. **Install** / **Download & Install**: Fastest verified path for the primary user (binary release steps with checksum note, package manager command, or clone/copy instructions).
 5. **Quick Start** / **Usage**: 1-3 concrete, runnable examples showing the primary flow. Wrap reference tables or example catalogs exceeding ~8 rows in `<details><summary>...</summary>...</details>`.
 6. **Requirements:** Non-obvious OS, runtime, hardware, or optional dependency constraints (omit if none).

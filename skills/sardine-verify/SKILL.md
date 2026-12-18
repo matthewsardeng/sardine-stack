@@ -3,7 +3,7 @@ name: sardine-verify
 description: "Vertical-slice behavior testing and surface-adaptive real-artifact verification across web UIs, print PDFs, APIs, CLIs, binaries, and docs with strict VERIFIED | NOT VERIFIED | INCONCLUSIVE verdicts."
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Sardine Verify
@@ -29,6 +29,7 @@ Match verification to the real built surface and whatever tooling exists in the 
 | **Web UI / Print PDF** | Serve real production build (`vite preview`, `next start`, static file) and inspect via any installed browser tool (`playwright-cli`, project Playwright/Cypress/Vitest browser runner, headless Chromium/Brave `--screenshot`/`--print-to-pdf`, or at most **1 final** interactive `browser` subagent pass). | If no browser binary is available, run production build + semantic DOM/a11y seam tests and report `INCONCLUSIVE` for visual-only checks; never fake `VERIFIED`. |
 | **HTTP API / Backend / DB** | Boot real server/handler against an isolated test DB or fixture; send real requests (`curl` / integration harness); assert status codes, response schemas, and persisted state. | Never claim DB/auth behavior is verified from unit mocks alone. |
 | **CLI / Library / Binary** | Build real release/production target; invoke real binary/entrypoint in a temp dir on normal + edge-case inputs; assert stdout/stderr, exit code, and output files. | Always verify on clean temp paths, never dirty repo fixtures. |
+| **Video / Animation / Deck** | Inspect frame 0 and transition contact sheets (`ffmpeg`), check freezes/flashes/contrast, measure audio LUFS (`ebur128`/`earshot`), or verify 60 fps, `prefers-reduced-motion`, keyboard nav, and print-PDF pages per `sardine-motion`'s `references/qa-checklist.md`. | If no render or browser inspection ran, report `INCONCLUSIVE`; never claim a video or animation works from code alone. |
 | **Docs / Config / Skills** | Run real schema, link, grep, lint, and render checks where applicable. | Inspect actual output, not assumptions. |
 
 ### Human-Like UI & Browser Craft Rules
