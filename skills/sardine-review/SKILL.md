@@ -10,7 +10,7 @@ metadata:
 
 Diagnose hard bugs from a tight red loop, review diffs across two unmerged axes, audit performance and security, and strip AI slop before shipping.
 
-## 1. Mode A — Tight-Repro Debugging Loop
+## 1. Mode A: Tight-Repro Debugging Loop
 
 Apply whenever behavior is broken, throwing, flaky, or slow. Redact every secret (`<REDACTED>`) in commands, logs, and outputs.
 
@@ -21,16 +21,16 @@ Apply whenever behavior is broken, throwing, flaky, or slow. Redact every secret
 4. **Instrument one variable at a time.** Prefer a debugger/REPL over logs. When logging, tag every temporary probe with `[DEBUG-<id>]` so cleanup is one grep.
 5. **Fix root cause & lock regression.** Turn the minimized repro into a failing test at the real public seam -> apply the root-cause fix -> verify both the regression test and original full repro pass -> grep and delete every `[DEBUG-*]` probe and throwaway file.
 
-## 2. Mode B — Two-Axis Diff & Architecture Review
+## 2. Mode B: Two-Axis Diff & Architecture Review
 
 Pin the fixed point (`git diff --merge-base <ref>` + untracked files via `git ls-files --others --exclude-standard`) and confirm the diff is non-empty. Keep both axes separate so neither masks the other. On large multi-file diffs, Fast Worker subagents may run Spec and Standards/Smells in parallel, while **security, auth, DB/RLS, and native/FFI audits must run in the main session (Primary Tier)**.
 
-### Axis 1 — Spec Alignment
+### Axis 1: Spec Alignment
 - Missing or partially implemented requirements (quote the spec/issue line).
 - Unrequested behavior or scope creep.
 - Requirements implemented with wrong edge-case behavior.
 
-### Axis 2 — Standards, Architecture, Performance & Security
+### Axis 2: Standards, Architecture, Performance & Security
 - **Repo standards first:** Documented project rules override general heuristics. Skip what linters/compilers already enforce.
 - **Fowler smells & architectural depth:** Flag Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, and Middle Man. Deepen shallow pass-through wrappers into cleaner seams.
 - **Performance regressions:** When a diff touches hot paths, data fetching, DB queries, bundles, or rendering, **MUST read** [references/performance-playbook.md](references/performance-playbook.md).
@@ -38,7 +38,7 @@ Pin the fixed point (`git diff --merge-base <ref>` + untracked files via `git ls
 
 Present findings under separate `## Spec` and `## Standards & Security` headings with a one-line count and worst finding per axis.
 
-## 3. Mode C — Formal-Comment & Ponytail Pre-Commit Deslop Gate
+## 3. Mode C: Formal-Comment & Ponytail Pre-Commit Deslop Gate
 
 Run against the branch diff before every commit or PR:
 
