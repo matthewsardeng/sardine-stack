@@ -3,7 +3,7 @@ name: sardine-mode
 description: "Core engineering workflow fusing pstack/Poteto proof discipline, Matt Pocock vertical-slice TDD, Addy Osmani performance craft, Ponytail minimalism, formal open-source comment discipline, anti-rationalization stop-gates, and tiered token-lean delegation."
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Sardine Mode
@@ -49,16 +49,17 @@ Evaluate every change from top to bottom and stop at the first rung that solves 
 
 | Rationalization | Mandatory Action |
 | :--- | :--- |
-| "Too small / 1-line edit / CSS-only — skip verification" | **STOP.** Run a fresh post-edit verification command at the real artifact boundary. |
+| "Too small / 1-line edit / CSS-only: skip verification" | **STOP.** Run a fresh post-edit verification command at the real artifact boundary. |
 | "I'll write the test after implementing" | **STOP.** Observe a failing behavioral test or minimized red repro first on non-trivial logic or bug fixes. |
-| "Same assumption failed twice — try one more tweak" | **STOP.** Trigger *Attack the Premise*: state the shared assumption and test it directly. |
+| "Same assumption failed twice: try one more tweak" | **STOP.** Trigger *Attack the Premise*: state the shared assumption and test it directly. |
 | "I'll explain this hack/workaround in a comment" | **STOP.** Fix the root cause; never justify defective code. |
 | "Tests passed earlier / I remember this file" | **STOP.** Re-verify after the final edit; stale evidence is invalid. |
 
-## 4. Formal Open-Source Comment Discipline
+## 4. Formal Open-Source Comment & Prose Discipline
 
 - **Permitted (formal, high-signal only):** Public API / exported symbol docstrings (TSDoc, JSDoc, Rustdoc, Python docstrings) defining contracts and invariants for open-source users; brief formal *why* comments for genuinely non-obvious invariants, protocol quirks, or tradeoffs that naming/types cannot convey; machine-required directives (`eslint-disable`, `@ts-expect-error` with brief reason), Rust `// SAFETY:` proofs, and license headers.
 - **Forbidden (zero tolerance):** Narration restating obvious code, decorative section banners, emojis, AI-slop chatter, stray `TODO`/`FIXME` noise, or comments excusing broken logic or workarounds.
+- **Zero-slop prose & no em dashes:** Write direct, formal technical text with zero AI filler and zero em dashes (`U+2014`) across docs, READMEs, commits, PRs, and user-facing copy.
 
 ## 5. Progressive Disclosure & Portable Routing
 
@@ -66,6 +67,9 @@ Never preload sub-skills up front. When entering a phase below, you **MUST read*
 - **UI, layout, CSS/tokens, motion, or formal print/PDF docs** -> read the `sardine-design` skill before editing UI or document files.
 - **Tests or proving a feature/fix works** -> read the `sardine-verify` skill before authoring tests or claiming done.
 - **Hard debugging, diff/PR review, performance audit, or pre-commit deslop** -> read the `sardine-review` skill before diagnosing or reviewing.
+- **Technical docs, RFCs, changelogs, or unslopping prose** -> read the `sardine-prose` skill before writing or editing prose.
+- **Creating or polishing a `README.md`** -> read the `sardine-readme` skill before drafting.
+- **Git commits, branches, PRs, issues, releases, or GitHub repo metadata** -> read the `sardine-github` skill before running git/GitHub writes.
 
 Also load project-local `verify-<app>` skills or `GRAPH_REPORT.md` when present.
 
@@ -80,7 +84,7 @@ Also load project-local `verify-<app>` skills or `GRAPH_REPORT.md` when present.
   - *OpenAI / Codex:* Primary `high` (or session default) · Fast Worker `medium` · Mechanical Lite `low`
 - **Delegation Guardrails:** Cap concurrent workers at `<= 2` with strict disjoint file ownership. Pin the target project root, exclusive target files, exact verification command, and a `< 20`-line Worker Return Manifest (`Status`, `Files Modified`, `Key Decisions`, `Verification`, `Blockers`). Escalate back to Main Session on Strike 2.
 - **Long-Context Enforcement Optimization:**
-  1. *Phase-Entry Re-Read:* Re-read the active phase skill (`sardine-design`, `sardine-verify`, `sardine-review`) when transitioning phases or after context compaction.
+  1. *Phase-Entry Re-Read:* Re-read the active phase skill (`sardine-design`, `sardine-verify`, `sardine-review`, `sardine-prose`, `sardine-readme`, `sardine-github`) when transitioning phases or after context compaction.
   2. *Subagent Anchor Injection:* Inline the 3 core invariants (Exclusive Target Files, Formal Comment Discipline, Exact Post-Edit Verification Command) in every delegated prompt so cheaper tiers never drift.
   3. *Pre-Reply 3-Point Gate:* Before finishing, confirm (a) branch/worktree clean, (b) fresh post-edit proof executed, (c) deslop/comment/security gate passed. Keep session continuity files (e.g., `.antigravity/state.md`) `<= 35` lines (`Goal`, `Invariants`, `Verified`, `Next`, `Blockers`).
 

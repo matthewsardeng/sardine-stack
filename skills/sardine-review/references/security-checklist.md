@@ -2,7 +2,7 @@
 
 Load this checklist when a diff touches auth, sessions, databases, IPC/FFI, file paths, CI/containers, or external input boundaries. Always apply **Part A**; apply **Part B** modules only when the repository uses that stack.
 
-## Part A — Universal Security Core (Always Apply)
+## Part A: Universal Security Core (Always Apply)
 
 ### 1. Differential Blast-Radius Review (Trail of Bits)
 1. **New entry points:** List every new or modified route, RPC, IPC command, webhook, or CLI flag exposed to untrusted callers.
@@ -17,7 +17,7 @@ Load this checklist when a diff touches auth, sessions, databases, IPC/FFI, file
 - **Auth & abuse:** Enforce server-side authorization on every mutation/read (never rely on client state), apply rate limiting on auth/expensive endpoints, and strip stack traces, internal SQL errors, and PII from user-facing responses.
 - **Secrets preflight:** Scan the diff and untracked files for hardcoded API keys, tokens, private keys, or credentials.
 
-## Part B — Conditional Stack Modules (Opt-In Only)
+## Part B: Conditional Stack Modules (Opt-In Only)
 
 ### Module 1: SQL & Postgres Row-Level Security (Postgres, Supabase, Neon)
 - User-owned tables enable `ROW LEVEL SECURITY` and revoke default privileges from `public` / `anon`.
