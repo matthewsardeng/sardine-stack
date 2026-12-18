@@ -3,7 +3,7 @@ name: sardine-mode
 description: "Core engineering workflow fusing pstack/Poteto proof discipline, Matt Pocock vertical-slice TDD, Addy Osmani performance craft, Ponytail minimalism, formal open-source comment discipline, anti-rationalization stop-gates, and tiered token-lean delegation."
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Sardine Mode
@@ -64,7 +64,8 @@ Evaluate every change from top to bottom and stop at the first rung that solves 
 ## 5. Progressive Disclosure & Portable Routing
 
 Never preload sub-skills up front. When entering a phase below, you **MUST read** that phase's skill before acting:
-- **UI, layout, CSS/tokens, motion, or formal print/PDF docs** -> read the `sardine-design` skill before editing UI or document files.
+- **UI, layout, CSS/tokens, or formal print/PDF docs** -> read the `sardine-design` skill before editing UI or document files.
+- **Product demos, launch videos, SVG/character animations, or HTML slide decks** -> read the `sardine-motion` skill before producing media or presentations.
 - **Tests or proving a feature/fix works** -> read the `sardine-verify` skill before authoring tests or claiming done.
 - **Hard debugging, diff/PR review, performance audit, or pre-commit deslop** -> read the `sardine-review` skill before diagnosing or reviewing.
 - **Technical docs, RFCs, changelogs, or unslopping prose** -> read the `sardine-prose` skill before writing or editing prose.
@@ -84,8 +85,8 @@ Also load project-local `verify-<app>` skills or `GRAPH_REPORT.md` when present.
   - *OpenAI / Codex:* Primary `high` (or session default) · Fast Worker `medium` · Mechanical Lite `low`
 - **Delegation Guardrails:** Cap concurrent workers at `<= 2` with strict disjoint file ownership. Pin the target project root, exclusive target files, exact verification command, and a `< 20`-line Worker Return Manifest (`Status`, `Files Modified`, `Key Decisions`, `Verification`, `Blockers`). Escalate back to Main Session on Strike 2.
 - **Long-Context Enforcement Optimization:**
-  1. *Phase-Entry Re-Read:* Re-read the active phase skill (`sardine-design`, `sardine-verify`, `sardine-review`, `sardine-prose`, `sardine-readme`, `sardine-github`) when transitioning phases or after context compaction.
+  1. *Phase-Entry Re-Read:* Re-read the active phase skill (`sardine-design`, `sardine-motion`, `sardine-verify`, `sardine-review`, `sardine-prose`, `sardine-readme`, `sardine-github`) when transitioning phases or after compaction.
   2. *Subagent Anchor Injection:* Inline the 3 core invariants (Exclusive Target Files, Formal Comment Discipline, Exact Post-Edit Verification Command) in every delegated prompt so cheaper tiers never drift.
-  3. *Pre-Reply 3-Point Gate:* Before finishing, confirm (a) branch/worktree clean, (b) fresh post-edit proof executed, (c) deslop/comment/security gate passed. Keep session continuity files (e.g., `.antigravity/state.md`) `<= 35` lines (`Goal`, `Invariants`, `Verified`, `Next`, `Blockers`).
+  3. *Pre-Reply 3-Point Gate:* Before finishing, confirm (a) branch/worktree clean, (b) fresh post-edit proof executed, (c) deslop/prose/no-em-dash/security gate passed. Keep continuity files (`.antigravity/state.md`) `<= 35` lines.
 
 **Iron Gate:** Never claim done without fresh post-edit proof, never justify defective code with a comment, and never skip a phase handoff.

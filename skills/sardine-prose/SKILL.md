@@ -3,7 +3,7 @@ name: sardine-prose
 description: "Formal, anti-slop technical writing standard with strict no-em-dash discipline for documentation, READMEs, RFCs, changelogs, commits, PRs, and user-facing copy."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Sardine Prose
@@ -33,6 +33,7 @@ Write direct, formal, technically exact documentation and project text with zero
 - **One idea per sentence:** Keep sentences short and scannable. Front-load the conclusion or action (BLUF).
 - **Sentence-case headings:** Use sentence case for section titles.
 - **Structured over prose walls:** Prefer compact bullet lists or tables over multi-sentence paragraphs when enumerating options, steps, or comparisons.
+- **Plain-English summaries:** Keep high-level descriptions and overview tables verb-first and jargon-free while preserving exact symbol names, flags, and types in detailed technical specs.
 - **Grounded claims only:** Every feature, requirement, metric, or behavior must match verified code or observed output. Never invent benchmarks or capabilities.
 
 ## 4. Polish & Fact-Check Workflow
