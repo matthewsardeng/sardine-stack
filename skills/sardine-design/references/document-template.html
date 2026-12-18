@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Formal Document Template</title>
+  <style>
+    :root {
+      --backdrop: #ecebe6;
+      --paper: #ffffff;
+      --paper-subtle: #fafaf8;
+      --ink: #111110;
+      --ink-muted: #55544e;
+      --hairline: #e4e1d8;
+      --hairline-strong: #c9c5b8;
+      --stage: #111110;
+      --stage-ink: #ededea;
+      --stage-muted: #a3a29c;
+      --stage-hairline: #2c2c29;
+      --accent: #c8f560;
+      --accent-ink: #3a6300;
+      --accent-soft: color-mix(in srgb, var(--accent) 26%, var(--paper));
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--backdrop);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: 794px;
+      min-height: 1123px;
+      margin: 24px auto;
+      padding: 48px 56px 40px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      break-after: page;
+    }
+
+    .page:last-child {
+      break-after: auto;
+    }
+
+    @media print {
+      html, body {
+        background: var(--paper);
+      }
+
+      .page {
+        width: 794px;
+        height: 1123px;
+        min-height: 1123px;
+        margin: 0;
+        overflow: hidden;
+      }
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .doc-brand {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .doc-meta {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 16px;
+      row-gap: 3px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .doc-meta dt {
+      text-align: left;
+      font-weight: 400;
+    }
+
+    .doc-meta dd {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .doc-title {
+      padding: 24px 0 20px;
+    }
+
+    .doc-context {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .doc-title h1 {
+      margin-top: 8px;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .doc-lede {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      text-wrap: pretty;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .stat {
+      padding: 12px 16px 12px 0;
+    }
+
+    .stat + .stat {
+      padding-left: 16px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .stat-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .doc-section {
+      margin-top: 22px;
+    }
+
+    h2 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .badge-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .section-aside {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      letter-spacing: 0;
+    }
+
+    .prose {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    .prose strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      letter-spacing: -0.01em;
+      background: var(--paper-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      padding: 0 5px;
+      color: var(--ink);
+    }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 32px;
+      margin-top: 2px;
+    }
+
+    .dir-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      column-gap: 12px;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .dir-col .dir-row:last-child {
+      border-bottom: 0;
+    }
+
+    .dir-key {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .dir-val {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 32px;
+      margin-top: 2px;
+    }
+
+    .kv-grid-single {
+      grid-template-columns: 1fr;
+    }
+
+    .kv-row {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .kv-col .kv-row:last-child {
+      border-bottom: 0;
+    }
+
+    .kv-row strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .kv-row span {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .kv-row .mono-path {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-ink);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      column-gap: 32px;
+      margin-top: 22px;
+    }
+
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-top: 10px;
+    }
+
+    .step-item {
+      padding: 12px 14px 12px 0;
+    }
+
+    .step-item + .step-item {
+      padding-left: 14px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--accent-ink);
+    }
+
+    .step-item strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .step-item p {
+      margin-top: 3px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .term {
+      margin-top: 12px;
+      border-radius: 12px;
+      background: var(--stage);
+      color: var(--stage-ink);
+      overflow: hidden;
+    }
+
+    .term-bar {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--stage-hairline);
+      font-size: 11px;
+      color: var(--stage-muted);
+      font-family: var(--font-mono);
+    }
+
+    .term ol {
+      list-style: none;
+      padding: 8px 0;
+    }
+
+    .term li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      padding: 4px 14px;
+      gap: 12px;
+    }
+
+    .term-cmd {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--stage-ink);
+    }
+
+    .term-prompt {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .term-desc {
+      font-size: 11px;
+      color: var(--stage-muted);
+      text-align: right;
+    }
+
+    .doc-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media screen and (max-width: 840px) {
+      .page {
+        width: 100%;
+        max-width: 794px;
+        min-height: auto;
+        margin: 0 auto;
+        padding: 24px 20px;
+      }
+
+      .doc-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .doc-title h1 {
+        font-size: 28px;
+      }
+
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(odd) {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .stat:nth-child(n + 3) {
+        border-top: 1px solid var(--hairline);
+      }
+
+      .dir-grid,
+      .kv-grid,
+      .two-col,
+      .step-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .dir-row {
+        grid-template-columns: 1fr;
+        row-gap: 2px;
+      }
+
+      .step-item + .step-item {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .two-col {
+        row-gap: 22px;
+      }
+
+      .term li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .term-desc {
+        text-align: left;
+      }
+
+      .doc-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="doc-header">
+      <div class="doc-brand">Organization / Project</div>
+      <dl class="doc-meta">
+        <dt>Document</dt><dd>01 of 01</dd>
+        <dt>Version</dt><dd>1.0</dd>
+        <dt>Date</dt><dd>18 Dec 2026</dd>
+      </dl>
+    </header>
+
+    <section class="doc-title">
+      <p class="doc-context">Architecture &amp; Delivery Specification</p>
+      <h1>System handover</h1>
+      <p class="doc-lede">Concise technical summary describing repository layout, verification commands, and key operational boundaries without decorative clutter.</p>
+    </section>
+
+    <section class="stats-strip" aria-label="Summary metrics">
+      <div class="stat">
+        <div class="stat-num">42</div>
+        <div class="stat-label">Source modules</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">14k</div>
+        <div class="stat-label">Lines of TypeScript</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">28</div>
+        <div class="stat-label">Automated tests</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Runtime dependencies</div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="badge-num">1</span>Repository structure<span class="section-aside">Top-level layout</span></h2>
+      <div class="dir-grid">
+        <div class="dir-col">
+          <div class="dir-row"><span class="dir-key">src/app/</span><span class="dir-val">Entrypoints and route handlers</span></div>
+          <div class="dir-row"><span class="dir-key">src/core/</span><span class="dir-val">Domain logic and state transitions</span></div>
+          <div class="dir-row"><span class="dir-key">src/db/</span><span class="dir-val">Schema definitions and migrations</span></div>
+        </div>
+        <div class="dir-col">
+          <div class="dir-row"><span class="dir-key">scripts/</span><span class="dir-val">Build and verification harnesses</span></div>
+          <div class="dir-row"><span class="dir-key">tests/</span><span class="dir-val">Behavioral unit and browser suites</span></div>
+          <div class="dir-row"><span class="dir-key">public/</span><span class="dir-val">Static assets and manifest</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="badge-num">2</span>Setup sequence</h2>
+      <div class="step-strip">
+        <div class="step-item">
+          <span class="step-num">01</span>
+          <strong>Install dependencies</strong>
+          <p>Run <code>pnpm install</code> from the project root.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">02</span>
+          <strong>Configure environment</strong>
+          <p>Copy <code>.env.example</code> to <code>.env.local</code> and populate required keys.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">03</span>
+          <strong>Verify build</strong>
+          <p>Execute the verification commands below before deploying.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section>
+        <h2><span class="badge-num">3</span>Check the build</h2>
+        <div class="term">
+          <div class="term-bar">Terminal · project root</div>
+          <ol>
+            <li><span class="term-cmd"><span class="term-prompt">$</span>pnpm lint</span><span class="term-desc">Code style</span></li>
+            <li><span class="term-cmd"><span class="term-prompt">$</span>pnpm typecheck</span><span class="term-desc">Static types</span></li>
+            <li><span class="term-cmd"><span class="term-prompt">$</span>pnpm test</span><span class="term-desc">Behavioral suite</span></li>
+            <li><span class="term-cmd"><span class="term-prompt">$</span>pnpm build</span><span class="term-desc">Production bundle</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="badge-num">4</span>Excluded from archive</h2>
+        <div class="kv-grid kv-grid-single">
+          <div class="kv-col">
+            <div class="kv-row">
+              <strong>Installed packages</strong>
+              <span>Rebuilt cleanly from lockfile via <code>pnpm install</code>.</span>
+            </div>
+            <div class="kv-row">
+              <strong>Credentials</strong>
+              <span>No secrets are committed; supply local keys via <code>.env.local</code>.</span>
+            </div>
+            <div class="kv-row">
+              <strong>Key modules</strong>
+              <span class="mono-path">src/core/engine.ts, src/db/schema.ts</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="doc-footer">
+      <span>Prepared by Organization</span>
+      <span>example.org</span>
+      <span>1 / 1</span>
+    </footer>
+  </article>
+</body>
+</html>
