@@ -25,7 +25,7 @@ Best for end-user apps, web tools, and flagship repositories:
 Best for GitHub Profile READMEs (`<username>/<username>`) and dual-theme repositories:
 - **Paired theme variants:** Render via `<picture>` with `<source media="(prefers-color-scheme: dark)" srcset="...">` and `<source media="(prefers-color-scheme: light)" srcset="...">`:
   - `banner-light.svg`: Clean warm or neutral paper surface (`#fafaf8` / `#ffffff`) with `#e4e1d8` hairline and crisp dark ink (`#111110`).
-  - `banner-dark.svg`: **Cool GitHub-native dark surface (`#0d1117` canvas, `#30363d` hairline, `#f0f6fc` primary ink, `#8b949e` muted ink)** so the banner integrates seamlessly with GitHub's dark theme rather than clashing with warm brown-black tones.
+  - `banner-dark.svg`: **Cool GitHub-native dark surface (`#0d1117` canvas, `#30363d` hairline, `#f0f6fc` primary ink, `#8b949e` muted ink)** so the banner integrates cleanly with GitHub's dark theme rather than clashing with warm brown-black tones.
 - **Left Zone (Typographic Hierarchy):** Compact monospace context line with crisp `1px` vertical separators, bold display name, concise tagline, subtle horizontal `1px` hairline, and 3-4 concise domain pillars.
 - **Right Zone (Bespoke Domain Motif):** A restrained geometric or schematic panel (e.g., clean grid nodes, signal bars, or structured blocks) using 1 disciplined accent color paired with crisp hairlines.
 
@@ -34,4 +34,8 @@ Best for GitHub Profile READMEs (`<username>/<username>`) and dual-theme reposit
 - **Pure SVG + CSS only:** GitHub strips `<script>` tags inside `<img>`-embedded SVGs. Drive all banner motion exclusively with CSS `@keyframes`.
 - **Safe offline typography:** GitHub CSP blocks external `@import` web fonts inside `<img>` SVGs. Use clean system font stacks (`system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`, `ui-monospace`, `Georgia, serif`) or outlined SVG paths so text never falls back unpredictably.
 - **Crisp geometry & accessibility:** Set `role="img"`, accurate `aria-label` or `<title>`/`<desc>`, and `shape-rendering="crispEdges"` on orthogonal `1px` hairlines.
-- **Mandatory visual verification:** Render the SVG in headless Chromium/Playwright at full width (`1200-1600px`) on both GitHub light (`#ffffff`) and cool dark (`#0d1117`) backgrounds (plus `@media (prefers-reduced-motion: reduce)` for animated SVGs) and inspect screenshots via `read_file` before shipping.
+- **Mandatory visual verification:** Run the bundled zero-dependency verifier and inspect the generated PNGs via `read_file` before shipping:
+  ```bash
+  node skills/sardine-readme/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify
+  ```
+  It audits `<script>` / external font CSP compliance, warns on missing `prefers-reduced-motion` or `role="img"`, and renders the banner on GitHub's exact light (`#ffffff`) and cool dark (`#0d1117`) backgrounds (plus reduced-motion static settle when animated).

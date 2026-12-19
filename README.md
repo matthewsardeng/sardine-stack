@@ -24,6 +24,15 @@ Skill dependencies:
 - `sardine-readme` builds on `sardine-prose`.
 - `sardine-github` builds on `sardine-prose` and `sardine-review`.
 
+## Bundled Scripts (Zero Dependencies)
+
+| Script | Purpose |
+| :--- | :--- |
+| [check-prose.py](skills/sardine-prose/scripts/check-prose.py) | Scans Markdown/text for `U+2014` em dashes, AI-slop filler, and broken relative links (`--readme`). |
+| [render-banner.mjs](skills/sardine-readme/scripts/render-banner.mjs) | Audits README SVG banners for GitHub CSP safety and renders light, dark (`#0d1117`), and reduced-motion PNGs. |
+| [validate-timeline.py](skills/sardine-motion/scripts/validate-timeline.py) | Validates `timeline.json` durations, gaps/overlaps, cue bounds, and static-hold thresholds. |
+| [check-framing.mjs](skills/sardine-motion/scripts/check-framing.mjs) | Runs zero-dep CDP framing audits (scrollbars, clipping, broken images, remote fonts, face clearance). |
+
 ## Install
 
 ```bash

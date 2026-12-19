@@ -10,6 +10,7 @@ Override the 7 core theme tokens (`--canvas`, `--panel`, `--panel-sunken`, `--in
 | Publishing, docs, knowledge bases, essays | Editorial Ink | Serif display + system sans | Generous measure (`65ch`) |
 | Developer consoles, analytics, data tables | Technical Blueprint | System sans + tabular mono | High-density (`6px`/`8px` radii) |
 | Executive briefs, legal/finance, formal reports | Swiss Monochrome | System sans + mono | Structured grid + crisp `1px` rules |
+| Dark-first media, desktop, or precision developer tools | Obsidian Studio | Clean sans + tabular mono | Dark matte canvas + crisp hairline separation |
 
 ## WCAG-Verified Preset Overrides
 
@@ -65,6 +66,20 @@ Apply via `:root[data-preset="..."]` or by overriding `:root` directly in your p
   --accent-ink: #0a0a0a;
   --accent-on: #ffffff;
   --accent-border: #0a0a0a;
+}
+
+:root[data-preset='obsidian-studio'] {
+  --canvas: #0e0e10;
+  --panel: #161619;
+  --panel-sunken: #121214;
+  --ink: #f4f4f6;
+  --ink-muted: #a1a1aa;
+  --hairline: #27272a;
+  --hairline-strong: #3f3f46;
+  --accent: #f4f4f6;
+  --accent-ink: #f4f4f6;
+  --accent-on: #0e0e10;
+  --accent-border: #3f3f46;
 }
 ```
 

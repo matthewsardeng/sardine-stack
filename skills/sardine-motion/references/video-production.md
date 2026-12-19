@@ -1,25 +1,44 @@
-# Video & Product Demo Production Craft
+# Video & Product Demo Production Pipeline
 
-Hybrid studio pipeline combining editorial HTML/CSS/GSAP, `hyperframes`, `ffmpeg`, `take-one`, `reanimate`, `real-sound`, and `earshot`. Read alongside [taste-and-framing.md](taste-and-framing.md).
+Gated 8-phase pipeline for the hybrid editorial HTML/GSAP + `hyperframes` + `ffmpeg` + `take-one` + `real-sound`/`earshot` stack. Read [taste-and-framing.md](taste-and-framing.md) for visual/motion craft and [qa-checklist.md](qa-checklist.md) for verification gates.
 
 ## 1. Gated 8-Phase Pipeline
 
-Complete cheap planning and look-proof gates before expensive 60 fps rendering so direction fixes never leak into full renders:
+Complete cheap planning and look-proof gates before expensive 60 fps rendering:
 
-1. **Intake & Dials:** Lock surface, aesthetic direction (adapted to the active project's real tokens), aspect ratio, duration, audio tier, real assets, and primary hybrid stack (`hyperframes` + GSAP + `ffmpeg` + `take-one` + `real-sound`/`earshot`).
-2. **Treatment & Spec (`TREATMENT.md` / `SPEC.md`):** One-sentence core idea, 0-3s problem or value hook, beat sheet with viewer reads, sound plan, and explicit anti-clutter / zero-cutoff framing rules. One subject, one claim, one turn.
-3. **Numeric Timeline (`timeline.json`):** Name every scene and beat in seconds from one single clock (BPM beat grid, designed grid, or measured VO word timings). Validate totals and zero negative gaps before coding.
-4. **Gate 2 Full-Res Look Proof (Mandatory Pause Gate):** Render 6-9 full-resolution signature stills using the real capture and drawing code, and run the automated CDP framing audit (`0` clipping, `0` scrollbars, `0` face overlaps). Inspect every still via `read_file` and get human approval before animating or rendering full 60 fps video.
-5. **Shot Build & Transitions:** Build shots deterministically as pure `f(t)` functions using local `@fontsource/*` fonts, real unclipped captures, scrubbed live-action/UI bursts, and purposeful transitions (dip cuts, editorial flashes, color floods, scene-clamped subframe whip-blurs, shared-element handoffs). Inspect transition strips across every cut.
-6. **Real Sound & SFX (`real-sound` + `earshot`):** Place 100% real licensed music, voiceover, and foley/UI clicks from the same timeline clock. Align drops and stops to bar lines; verify realness (`p_real >= 0.77`), onset sync (`earshot sheet`), and loudness (`-14.0 +- 0.5 LUFS`, `<= -1.5 dBTP`).
-7. **Master Render, Compression & Objective QA:** Render full-resolution master; when targeting a GitHub README, also export a clean compressed GitHub-ready MP4 (`H.264`, `yuv420p`, `+faststart`) via `ffmpeg`. Run every check in [qa-checklist.md](qa-checklist.md).
-8. **Independent Fresh-Eyes Critic & One Fix Round:** Have a fresh-eyes reviewer inspect decoded frames from the final encoded MP4 against the treatment and taste contract, fix ranked defects in one focused pass, and re-verify.
+1. **Intake & Dials:** Lock surface, aesthetic direction, aspect ratio, duration, audio tier, real assets, and `take-one` vs `hyperframes` lead.
+2. **Treatment & Spec (`TREATMENT.md` / `SPEC.md`):** One-sentence core idea, 0-3s hook, beat sheet, and sound plan. One subject, one claim, one turn.
+3. **Numeric Timeline (`timeline.json`):** Define every scene, beat, and audio cue on one single clock, then validate with `python3 scripts/validate-timeline.py timeline.json`.
+4. **Gate 2 Full-Res Look Proof (Mandatory Pause):** Render one full-res still per distinct scene using real captures/code, pass `node scripts/check-framing.mjs`, inspect every still via `read_file`, and confirm human sign-off before 60 fps rendering.
+5. **Shot Build & Transitions:** Build pure `f(t)` scenes with local fonts, unclipped captures, scrubbed clips/bursts, and purposeful transitions; inspect cut strips across every seam.
+6. **Real Sound & SFX (`real-sound` + `earshot`):** Place licensed BPM-aligned music, voiceover, and real foley/UI clicks from the same clock.
+7. **Master Render & Delivery:** Render master; when delivering for a GitHub README, also export a clean compressed MP4 (`H.264`, `yuv420p`, `+faststart`) via `ffmpeg`. Run [qa-checklist.md](qa-checklist.md).
+8. **Fresh-Eyes Critic & One Fix Round:** Have an independent reviewer inspect decoded frames from the final encoded MP4 against the treatment, fix ranked defects in one pass, and re-verify.
 
-## 2. High-Leverage Directing Rules
+## 2. Minimal `timeline.json` Schema Skeleton
 
-- **Show the real product intact:** Capture real browser/app sessions, real UI states, and exact brand marks with zero clipping or scrollbars. Never redraw an existing product UI in code when a real capture is possible.
-- **No static holds past ~3.5 seconds:** Keep real motion inside every shot (scrubbed footage, live multi-frame UI bursts, subtle editorial camera drift, cursor choreography, or a clean cut), while keeping landed titles dead still during reads.
-- **Muted comprehension:** Short hooks and story beats must read cleanly on screen so a muted viewer follows the entire film without sound.
-- **Face-safe layout:** Measure face bounding boxes (`face-boxes.json`) and maintain `>= 40px` clearance around every human or character face. Never drop cards, HUD panels, stickers, or captions over a face.
-- **Vertical `9:16` is a full recompose, never a crop:** Re-lay out typography, safe margins, and focal subjects for every delivered aspect ratio.
-- **Music and sound drive cuts:** Lock major transitions and title hits to measured beat markers or VO pauses, and keep voiceover clearly intelligible over music beds.
+Compatible with `scripts/validate-timeline.py`:
+
+```json
+{
+  "format": { "width": 1920, "height": 1080, "fps": 60, "durationSec": 12.0 },
+  "scenes": [
+    {
+      "id": "S01",
+      "startSec": 0.0,
+      "endSec": 6.0,
+      "durationSec": 6.0,
+      "beats": [{ "timeSec": 0.0, "action": "Open plate" }, { "timeSec": 2.8, "action": "Cut" }],
+      "cues": [{ "id": "s01:hit", "timeSec": 2.8, "kind": "foley" }]
+    },
+    { "id": "S02", "startSec": 6.0, "endSec": 12.0, "durationSec": 6.0, "hasMotion": true }
+  ]
+}
+```
+
+## 3. Directing Pacing Rules
+
+- **Muted comprehension:** Short hooks and story beats must read cleanly on screen without sound.
+- **No static holds past ~3.5s:** Keep real shot/UI motion active while landed headlines stay dead still during reads.
+- **Vertical `9:16` is a full recompose:** Re-lay out typography, margins, and focal subjects per aspect ratio.
+- **Music drives cuts:** Lock major transitions and title landings to measured bar/beat markers or VO pauses.

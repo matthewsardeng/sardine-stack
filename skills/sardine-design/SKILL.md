@@ -3,7 +3,7 @@ name: sardine-design
 description: "Reversible Tactile Paper interface and formal document design system: customizable domain presets, crisp neutral surfaces, charcoal contrast blocks, accessible typography, composite-only motion, and anti-slop visual craft for web UIs and printable PDFs."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Sardine Design
@@ -14,7 +14,7 @@ Craft calm, tactile, accessible interfaces and printable formal documents built 
 
 - **Reversible base, not a rigid skin:** **Tactile Paper** is a customizable structural foundation. Never ship identical-looking apps across unrelated domains.
 - **Customization Intake Rule:** When starting a new app, site, or formal document (unless the user already specified a full visual direction or is editing an existing locked design system), prompt the user concisely on 3 choices before scaffolding tokens (offering defaults if they prefer speed):
-  1. **Aesthetic Direction / Domain Tone:** *Tactile Paper* (default utilitarian), *Editorial Ink* (serif-led reading), *Technical Blueprint* (dense console/data), *Swiss Monochrome* (formal/executive), or custom brand.
+  1. **Aesthetic Direction / Domain Tone:** *Tactile Paper* (default utilitarian), *Editorial Ink* (serif-led reading), *Technical Blueprint* (dense console/data), *Swiss Monochrome* (formal/executive), *Obsidian Studio* (dark-first precision tools), or custom brand.
   2. **Surface & Accent Palette:** Light, Dark, or Both + primary accent hue.
   3. **Typography & Density:** System sans/mono vs serif/expressive display; calm single-column vs dense workspace vs A4 print document.
 - **Reference files (load on demand):**

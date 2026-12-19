@@ -3,7 +3,7 @@ name: sardine-readme
 description: "Create or polish layman-first, scannable, asset-aware README.md files across apps, libraries, and GitHub profiles with curated flat action buttons, bespoke banner craft, video-only preview embeds, zero AI slop, and zero em dashes."
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Sardine README
@@ -30,6 +30,35 @@ Author or polish concise, scannable, layman-first `README.md` files grounded in 
 - **Curated flat action buttons (preferred for top navigation):** Render a single centered row of **3-5 purposeful flat `shields.io` action buttons** (`?style=flat&logo=...&logoColor=white`) linking to verified high-value destinations (for example: live app CTA, User Guide, Optional Cloud Setup, Third-Party Notices, or Profile contact links). Use the project's primary accent color for the lead CTA and clean charcoal/neutral tones for secondary buttons.
 - **Strict anti-clutter policy:** Ban noisy status/CI/coverage/stars/version/visitor-counter badge walls, GitHub stats card widgets, emoji headings, decorative divider spam, and invented metrics.
 - **Video-only Preview / Demo embeds:** When a demo video is uploaded to GitHub (`https://github.com/user-attachments/assets/...`), place the bare asset URL on its own line under `## Preview` or `## Demo` with **zero redundant static thumbnail or image preview** above or beside it.
+
+### Reference Micro-Skeletons (Adapt to Active Repo)
+
+Light/dark `<picture>` banner:
+```html
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+    <img src="./assets/banner-light.svg" width="100%" alt="<Project>: <plain-English summary>" />
+  </picture>
+</p>
+```
+
+Curated flat action buttons (3-5 verified links, 1 primary brand accent + neutral/dark secondaries):
+```html
+<p align="center">
+  <a href="<live-url>"><img src="https://img.shields.io/badge/Try%20App-<ACCENT_HEX>?style=flat&logo=vercel&logoColor=white" alt="Try App" /></a>
+  <a href="./docs/USER_GUIDE.md"><img src="https://img.shields.io/badge/User%20Guide-161616?style=flat&logo=readthedocs&logoColor=white" alt="User Guide" /></a>
+  <a href="./NOTICE.md"><img src="https://img.shields.io/badge/Third--Party%20Notices-595854?style=flat&logo=opensourceinitiative&logoColor=white" alt="Third-Party Notices" /></a>
+</p>
+```
+
+Video-only preview embed:
+```markdown
+## Preview
+
+https://github.com/user-attachments/assets/<asset-uuid>
+```
 
 ## 3. Layman-First Copy Layering & 3 Adaptive Modes
 
@@ -65,9 +94,8 @@ Choose the mode that matches the repository and omit unused sections cleanly:
 ## 4. Verification Gate
 
 Before finishing a `README.md`:
-- Verify every relative file path, image/SVG path, anchor link, and CLI command against the actual repository.
-- If a banner SVG was created or edited, inspect headless light/dark renders (and reduced-motion state if animated) via `read_file`.
-- Check scannability: layman-first copy up top, dev details at bottom, typically 40-150 lines outside `<details>` blocks (30-60 lines for Profile READMEs).
-- Confirm zero badge walls, zero duplicate video+image previews, zero `U+2014` em dashes, and zero AI-slop filler.
+- Run `python3 skills/sardine-prose/scripts/check-prose.py --readme <path/to/README.md>` (verifies zero `U+2014` em dashes, zero AI-slop filler, and zero broken relative links/assets).
+- If a banner SVG was created or edited, run `node skills/sardine-readme/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify` and inspect generated light, cool dark (`#0d1117`), and reduced-motion PNGs via `read_file`.
+- Check scannability: layman-first copy up top, dev details at bottom, typically 40-150 lines outside `<details>` blocks (30-60 lines for Profile READMEs), zero badge walls, and zero duplicate video+image previews.
 
 **Iron Gate:** Never leave placeholder media, broken relative links, clutter badge walls, duplicate video+image previews, unverified install commands, AI slop, or em dashes in a README.
