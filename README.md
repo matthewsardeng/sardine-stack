@@ -6,13 +6,13 @@ Portable agent skills for software engineering, UI design, motion graphics, veri
 
 | Skill | Trigger | What it does |
 | :--- | :--- | :--- |
-| [sardine-mode](skills/sardine-mode/SKILL.md) | Automatic (core workflow) | Default engineering workflow: keeps diffs small, tests behavior first, blocks shortcuts, and routes to specialist skills. |
+| [sardine-mode](skills/sardine-mode/SKILL.md) | Automatic (core workflow) | Default engineering workflow: keeps app diffs small (with a creative-craft exemption), tests behavior first, blocks shortcuts, optimizes context without model hardcoding, and routes to specialist skills. |
 | [sardine-design](skills/sardine-design/SKILL.md) | UI, CSS, or PDF work | Designs clean, accessible web UIs and printable A4 PDFs with zero visual clutter. |
-| [sardine-motion](skills/sardine-motion/SKILL.md) | Videos, animations, or decks | Directs and verifies product demos, launch videos, SVG/character animations, and HTML slide decks. |
-| [sardine-verify](skills/sardine-verify/SKILL.md) | Tests or proving a change | Proves changes work against the real built app, API, binary, or video before claiming done. |
+| [sardine-motion](skills/sardine-motion/SKILL.md) | Videos, banners, animations, or decks | Directs and verifies launch films, demos, animated README banners, SVG animations, and HTML decks with editorial taste, zero-cutoff framing, and real audio QA. |
+| [sardine-verify](skills/sardine-verify/SKILL.md) | Tests or proving a change | Proves changes work against the real built app, API, binary, banner, or video before claiming done. |
 | [sardine-review](skills/sardine-review/SKILL.md) | Debugging or PR review | Debugs hard bugs from a tight repro, reviews diffs for spec and security issues, and strips AI slop. |
-| [sardine-prose](skills/sardine-prose/SKILL.md) | Docs, RFCs, or prose cleanup | Keeps docs, RFCs, and copy formal, factual, and free of AI filler or em dashes. |
-| [sardine-readme](skills/sardine-readme/SKILL.md) | Creating or polishing a README | Writes or polishes clean, scannable `README.md` files tailored to the project's real assets. |
+| [sardine-prose](skills/sardine-prose/SKILL.md) | Docs, RFCs, or prose cleanup | Keeps docs, RFCs, and copy clear, factual, audience-appropriate, and free of AI filler or em dashes. |
+| [sardine-readme](skills/sardine-readme/SKILL.md) | Creating or polishing a README | Writes or polishes layman-first `README.md` files and bespoke banners for apps, libraries, and GitHub profiles. |
 | [sardine-github](skills/sardine-github/SKILL.md) | Git commits, PRs, or GitHub actions | Manages branches, commits, PRs, issues, releases, and repo metadata safely with zero AI slop. |
 
 Skill dependencies:
@@ -44,12 +44,12 @@ cp -R sardine-stack/skills/* .cursor/skills/     # Cursor
 
 - None for the core workflow, writing standards, GitHub discipline, design tokens, or code review.
 - Optional headless Chromium/Brave or Playwright (`playwright-cli`) for visual screenshots and A4 PDF proof in `sardine-verify` and `sardine-design`.
-- Optional `ffmpeg` (plus external tools such as `take-one`, `reanimate`, `earshot`, or `hyperframes` when installed) for video rendering and audio checks in `sardine-motion`.
-- Optional subagent delegation in your harness for `sardine-mode` tiered offloading.
+- Optional `ffmpeg` (plus external tools such as `hyperframes`, `take-one`, `reanimate`, `real-sound`, or `earshot` when installed) for video rendering and audio checks in `sardine-motion`.
+- Optional subagent delegation in your harness for `sardine-mode` context isolation and fresh-eyes review.
 
 ## Customization
 
-Keep personal settings (local model tiers, workspace rules, or project overrides) in your `AGENTS.md` or `CLAUDE.md` so upstream skill updates remain clean.
+Keep personal settings (workspace rules, temporary preferences, or project overrides) in your `AGENTS.md` or `CLAUDE.md` so upstream skill updates remain clean.
 
 ## License
 

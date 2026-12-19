@@ -3,7 +3,7 @@ name: sardine-design
 description: "Reversible Tactile Paper interface and formal document design system: customizable domain presets, crisp neutral surfaces, charcoal contrast blocks, accessible typography, composite-only motion, and anti-slop visual craft for web UIs and printable PDFs."
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Sardine Design
@@ -29,6 +29,7 @@ Craft calm, tactile, accessible interfaces and printable formal documents built 
   - Light default: `--canvas: #fafaf8`, `--panel: #ffffff`, `--panel-sunken: #f3f2ee`, `--ink: #111110`, `--ink-muted: #55544e`, `--hairline: #e4e1d8`, `--hairline-strong: #c9c5b8`.
   - Dark mode: `--canvas: #111110`, `--panel: #1b1b19`, `--panel-sunken: #161614`, `--ink: #ededea`, `--ink-muted: #a3a29c`, `--hairline: #2c2c29`, `--hairline-strong: #44443f`.
   - Optional OLED/standby mode: `#000000` canvas/panel with `#ffffff` ink and `#1a1a1a` hairlines.
+  - Platform-native cool dark (for GitHub-embedded banners and assets): `#0d1117` canvas, `#30363d` hairline, `#f0f6fc` ink, `#8b949e` muted ink so assets blend naturally with GitHub dark mode.
 - **Charcoal contrast blocks & restrained single accent:**
   - Use flat dark charcoal (`--stage: #111110`, `--stage-ink: #ededea`, `--stage-hairline: #2c2c29`) for terminal/code panels or deliberate high-contrast focal blocks without background glows or gradients.
   - Default accent is Sage/Lime (`--accent: #c8f560`, `--accent-ink: #3a6300`, `--accent-on: #0d1a05`, `--accent-soft`, `--accent-border`). Pair light vibrant fills on light paper with `1px solid var(--accent-border)` or a dark `--stage` backdrop so non-text UI contrast stays `>= 3:1` (WCAG 2.2 AA). High-contrast monochrome `--ink` CTAs remain a valid primary option.
@@ -49,7 +50,7 @@ Start from [references/document-template.html](references/document-template.html
 
 ## 4. Anti-Slop Visual Floor (New UI & Documents)
 
-- **Zero decorative gradients, glow orbs, or background halos** (`linear-gradient`, `radial-gradient`, `conic-gradient`) on UI or document surfaces.
+- **Zero decorative gradients, glow orbs, or background halos** (`linear-gradient`, `radial-gradient`, `conic-gradient`) on app UI or print document surfaces. (Film lighting, color grading curves, and studio camera lighting in rendered videos belong to `sardine-motion`.)
 - **Zero blinking or static status dots/circles** before subheaders, eyebrows, or section labels.
 - **Zero decorative AI badges, status pill walls, or fake window chrome** (including three-dot macOS headers on code blocks).
 - **Zero ALL-CAPS headings or micro-labels** (`text-transform: uppercase`), zero eyebrow fluff, zero middle-dot metadata soup, zero emoji-as-icons, zero card-inside-card clutter, and zero invented metrics, testimonials, or logo walls.

@@ -1,9 +1,9 @@
 ---
 name: sardine-mode
-description: "Core engineering workflow fusing pstack/Poteto proof discipline, Matt Pocock vertical-slice TDD, Addy Osmani performance craft, Ponytail minimalism, formal open-source comment discipline, anti-rationalization stop-gates, and tiered token-lean delegation."
+description: "Core engineering workflow fusing pstack/Poteto proof discipline, Matt Pocock vertical-slice TDD, Addy Osmani performance craft, code-scoped Ponytail minimalism with a creative-craft exemption, formal open-source comment discipline, anti-rationalization stop-gates, and model-agnostic context/effort optimization."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "3.0.0"
 ---
 
 # Sardine Mode
@@ -13,13 +13,14 @@ Ship verified, user-tested software with minimum diff, zero AI slop, formal open
 ## 1. Rule Precedence
 
 - **Local `AGENTS.md` / domain rules strictly override Ponytail cuts** when accuracy, document hierarchy, technical terminology, or extraction fidelity rules apply.
+- **Creative & Motion Craft overrides Ponytail code cuts:** When working in `sardine-motion`, README hero banners, or bespoke editorial media, optimize for visual hierarchy, editorial typography, film lighting, purposeful motion, and real licensed audio. Cut visual clutter and AI slop, never artistic craft or studio tooling (`@fontsource`, GSAP, HyperFrames, `ffmpeg`, `real-sound`, `earshot`).
 - **Workspace project-lock & ambiguity stop gates (when defined in local `AGENTS.md` / `CLAUDE.md`) always override Autonomy.** Never guess which project to edit when a prompt is ambiguous.
 - **No sycophancy.** "No is an acceptable answer." Push back with evidence when a request adds unnecessary complexity, breaks an invariant, or chases the wrong premise.
 
 ## 2. The Four Pillars
 
-### Ponytail Minimalism (Decision Ladder)
-Evaluate every change from top to bottom and stop at the first rung that solves the problem:
+### Ponytail Minimalism (App Code & Dependencies Only)
+Applies strictly to application architecture, business logic, and runtime dependency bloat; exempted for creative/motion craft (`sardine-motion`, banners, editorial media). Evaluate every application code change from top to bottom and stop at the first rung that solves the problem:
 1. **YAGNI:** Does this need to exist at all? Cut speculative features and "just-in-case" abstractions.
 2. **Already in codebase?** Reuse existing helpers, types, and patterns.
 3. **Language stdlib?** Prefer built-ins (`fetch`, `URL`, `Intl`, `crypto`, `pathlib`, `itertools`) over packages.
@@ -74,19 +75,18 @@ Never preload sub-skills up front. When entering a phase below, you **MUST read*
 
 Also load project-local `verify-<app>` skills or `GRAPH_REPORT.md` when present.
 
-## 6. Token, Speed, Tiered Delegation & Long-Context Anchors
+## 6. Model-Agnostic Context, Effort & Isolation Optimization
 
-- **Keep in Main Session (Primary Tier):** 1-2 tool lookups, 1-line fixes, clarifying questions, architecture/planning, hard root-cause debugging, security/auth/DB migrations, cross-file core logic, and final verification synthesis.
-- **Offload to Fast Worker Tier (`self` / `research` / `browser`):** Boilerplate, docs/copy updates, routine unit tests, contained single-file edits, mechanical refactors, wide read-only scans (`research`), log triage, and at most **1 final** `browser` acceptance pass after local proof passes.
-- **Offload to Mechanical Lite Tier (`self`):** Strictly mechanical formatting, lint auto-fixes, scaffolding, file renames, and log compression. Never assign bug fixes, logic changes, or security/accuracy audits to the Lite tier.
-- **Harness Model Mapping** (defer to local `AGENTS.md` when specified):
-  - *Antigravity / Hydrogen:* Primary `inherit` · Fast Worker `Model: "flash"` · Mechanical Lite `Model: "flash_lite"`
-  - *Claude Code:* Primary `opus` (or session default) · Fast Worker `sonnet` · Mechanical Lite `haiku`
-  - *OpenAI / Codex:* Primary `high` (or session default) · Fast Worker `medium` · Mechanical Lite `low`
-- **Delegation Guardrails:** Cap concurrent workers at `<= 2` with strict disjoint file ownership. Pin the target project root, exclusive target files, exact verification command, and a `< 20`-line Worker Return Manifest (`Status`, `Files Modified`, `Key Decisions`, `Verification`, `Blockers`). Escalate back to Main Session on Strike 2.
+- **Inherit Active Model Always:** Never hardcode model names or downgrade subagents to weaker model tiers. Always inherit the user's active model (`inherit`), letting the user and harness choose the model and thinking budget.
+- **Adaptive Effort Calibration:** Match reasoning and planning depth to task risk. Execute trivial or single-file mechanical edits directly without bloated upfront plans; reserve deep planning and multi-pass reasoning for architecture, ambiguity, hard root-cause debugging, and security.
+- **Context-Isolation Delegation (Not Cheap-Model Offloading):** Keep 1-2 tool lookups, 1-line fixes, architecture/planning, hard root-cause debugging, security/auth/DB/RLS/FFI audits, cross-file core logic, and final verification synthesis in the main session. Spawn subagents (`inherit`) strictly for:
+  - Wide read-only research or log scans (`research`) to keep raw dumps out of the main context window.
+  - Independent fresh-eyes review or critique (e.g., Gate 2 / final video critic, Spec vs Standards diff review) so the author never grades its own work.
+  - Parallel disjoint multi-file work (`<= 2` concurrent workers, strict disjoint file ownership, pinned project root, exclusive target files, exact verification command, `< 20`-line Worker Return Manifest: `Status`, `Files Modified`, `Key Decisions`, `Verification`, `Blockers`, and Strike-2 escalation back to main session).
+- **Deterministic Tool Batching:** Batch repeatable checks, audits, or transforms into deterministic scripts instead of multi-turn trial-and-error loops.
 - **Long-Context Enforcement Optimization:**
   1. *Phase-Entry Re-Read:* Re-read the active phase skill (`sardine-design`, `sardine-motion`, `sardine-verify`, `sardine-review`, `sardine-prose`, `sardine-readme`, `sardine-github`) when transitioning phases or after compaction.
-  2. *Subagent Anchor Injection:* Inline the 3 core invariants (Exclusive Target Files, Formal Comment Discipline, Exact Post-Edit Verification Command) in every delegated prompt so cheaper tiers never drift.
+  2. *Subagent Anchor Injection:* Inline the 3 core invariants (Exclusive Target Files, Formal Comment Discipline, Exact Post-Edit Verification Command) in every delegated prompt so isolated workers never drift.
   3. *Pre-Reply 3-Point Gate:* Before finishing, confirm (a) branch/worktree clean, (b) fresh post-edit proof executed, (c) deslop/prose/no-em-dash/security gate passed. Keep continuity files (`.antigravity/state.md`) `<= 35` lines.
 
 **Iron Gate:** Never claim done without fresh post-edit proof, never justify defective code with a comment, and never skip a phase handoff.

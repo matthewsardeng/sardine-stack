@@ -3,7 +3,7 @@ name: sardine-github
 description: "Git and GitHub workflow discipline covering branches, atomic commits, PRs, reviews, issues, releases, repo About/topics metadata, and draft-first safety gates with zero AI slop and zero em dashes."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Sardine GitHub
@@ -46,7 +46,7 @@ Execute Git and GitHub workflows with atomic history, factual briefings, strict 
 
 ## 5. Repository Metadata (`About`, Topics, Website)
 
-- **About description:** 1 concise plain-text sentence (`<= 120` chars, GitHub max 350) stating what the repo is and its core stack or outcome. Zero buzzwords, zero emojis, zero em dashes.
+- **About description:** 1 concise plain-English sentence (`<= 120` chars, GitHub max 350) that a first-time visitor immediately understands, stating what the repo does and its core outcome or stack. Zero buzzwords, zero emojis, zero em dashes.
 - **Topics:** 4-8 specific lowercase kebab-case tags (stack, domain, platform); no filler tags.
 - **Website:** Set only a live, verified URL.
 - Verify with `gh repo view --json description,homepageUrl,repositoryTopics` after an approved `gh repo edit`.
