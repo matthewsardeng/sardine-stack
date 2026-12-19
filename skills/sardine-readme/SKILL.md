@@ -1,52 +1,101 @@
 ---
 name: sardine-readme
-description: "Create or polish formal, scannable, asset-aware README.md files combining header-first clarity with technical precision, zero AI slop, and zero em dashes."
+description: "Create or polish layman-first, scannable, asset-aware README.md files across apps, libraries, and GitHub profiles with curated flat action buttons, bespoke banner craft, video-only preview embeds, zero AI slop, and zero em dashes."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "2.1.0"
 ---
 
 # Sardine README
 
-Author or polish concise, formal, scannable `README.md` files grounded in real repository state, with zero AI slop and zero em dashes.
+Author or polish concise, scannable, layman-first `README.md` files grounded in real repository state, with curated flat action buttons, authentic banner craft, clean video embeds, zero AI slop, and zero em dashes.
 
-**Prerequisite:** Follow `sardine-prose` for voice, anti-slop discipline, and the strict no-em-dash (`U+2014`) rule.
+**Prerequisites:**
+- Follow `sardine-prose` (using the **User-Facing Layman Register** for top user-facing sections and **Engineering Spec Register** for local dev/build commands, with zero `U+2014` em dashes).
+- Read [references/banner-craft.md](references/banner-craft.md) whenever creating or upgrading a README header banner (and pair with `sardine-motion` for animated SVG banners).
 
 ## 1. Repo Scan & Optional-Asset Intake
 
 1. **Inspect the repo first:** Read any existing `README.md`, manifests (`package.json`, `Cargo.toml`, `pyproject.toml`), `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, build/release scripts, and media folders (`docs/`, `assets/`, `public/`, `media/`). Never invent assets, links, install commands, or features.
-2. **One concise intake prompt:** Unless the user already supplied all media and links in their prompt, ask once concisely to confirm optional visuals and links (listing any existing media found in the repo):
-   - **Header visual:** Logo, full-width banner, or light/dark `<picture>` pair.
-   - **Demo media:** Video URL, GIF, or 1-2 screenshots.
-   - **Top link line:** Live site, docs, or releases URL.
+2. **One concise intake prompt:** Unless the user already supplied all media and links, ask once concisely to confirm optional visuals and links (listing any existing media found in the repo):
+   - **Header visual:** Static/animated SVG banner or light/dark `<picture>` pair.
+   - **Demo media:** GitHub-hosted MP4 video URL, GIF, or 1-2 screenshots.
+   - **Action links:** Live site, user guide, setup guide, releases, or profile contact links.
    State explicitly that every visual asset is optional. Omit any absent slot cleanly rather than inserting placeholders or `TODO` markers.
 
-## 2. Header, Media & Badge Policy
+## 2. Header, Action Buttons & Media Policy
 
 - **Banner or light/dark `<picture>` first (when present):** Render centered `<p align="center">` media at the top. Use `<picture>` with `<source media="(prefers-color-scheme: dark)" srcset="...">` when light/dark variants exist, or `<img src="..." width="100%" alt="...">` with accurate `alt` text.
-- **Text-first header (when no banner exists):** Start with `# <Project Name>` (or centered logo plus title), followed by a 1-2 sentence value statement naming what the project does and who it serves.
-- **Top link line (optional):** At most one centered text-link line (`[Docs](...) | [Releases](...) | [Demo](...)`) for verified destinations only.
-- **Zero visual clutter:** No shields.io badge walls, no emoji headings, no decorative divider spam, and no invented metrics.
+- **Text-first header (when no banner exists):** Start with `# <Project Name>` (or centered logo plus title), followed by a 1-2 sentence plain-English summary naming what the project does and who it helps.
+- **Curated flat action buttons (preferred for top navigation):** Render a single centered row of **3-5 purposeful flat `shields.io` action buttons** (`?style=flat&logo=...&logoColor=white`) linking to verified high-value destinations (for example: live app CTA, User Guide, Optional Cloud Setup, Third-Party Notices, or Profile contact links). Use the project's primary accent color for the lead CTA and clean charcoal/neutral tones for secondary buttons.
+- **Strict anti-clutter policy:** Ban noisy status/CI/coverage/stars/version/visitor-counter badge walls, GitHub stats card widgets, emoji headings, decorative divider spam, and invented metrics.
+- **Video-only Preview / Demo embeds:** When a demo video is uploaded to GitHub (`https://github.com/user-attachments/assets/...`), place the bare asset URL on its own line under `## Preview` or `## Demo` with **zero redundant static thumbnail or image preview** above or beside it.
 
-## 3. Adaptive Section Blueprint
+### Reference Micro-Skeletons (Adapt to Active Repo)
 
-Include only the sections warranted by what exists and matters for the repository type (end-user app, CLI/tool, library/SDK, or skill/plugin pack). Omit unused sections cleanly:
+Light/dark `<picture>` banner:
+```html
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+    <img src="./assets/banner-light.svg" width="100%" alt="<Project>: <plain-English summary>" />
+  </picture>
+</p>
+```
 
-1. **Header:** Banner/logo (if present), title, 1-2 sentence summary, and optional link line.
-2. **Demo:** Embedded video, GIF, or 1-2 real screenshots (only if demo media exists).
-3. **What `<Project>` Does** (or **Capabilities** / **Skills**): 3-6 concise bullets with bold lead-ins (`- **<Capability>:** <what it does and why it matters>`) or a compact summary table grounded in real code. Keep each row plain, verb-first, and under ~15 words with zero jargon stacks.
-4. **Install** / **Download & Install**: Fastest verified path for the primary user (binary release steps with checksum note, package manager command, or clone/copy instructions).
-5. **Quick Start** / **Usage**: 1-3 concrete, runnable examples showing the primary flow. Wrap reference tables or example catalogs exceeding ~8 rows in `<details><summary>...</summary>...</details>`.
-6. **Requirements:** Non-obvious OS, runtime, hardware, or optional dependency constraints (omit if none).
-7. **Guides & Docs:** Short bullet list linking to `docs/` files (`USER_GUIDE.md`, `ARCHITECTURE.md`, `TROUBLESHOOTING.md`, `CHANGELOG.md`, `CONTRIBUTING.md`) so deep manuals stay out of `README.md`.
-8. **Building from Source** / **Development**: Exact verified build and test commands when contributor setup differs from end-user install.
-9. **License:** Exact SPDX license identifier and relative link to the repo's `LICENSE` file.
+Curated flat action buttons (3-5 verified links, 1 primary brand accent + neutral/dark secondaries):
+```html
+<p align="center">
+  <a href="<live-url>"><img src="https://img.shields.io/badge/Try%20App-<ACCENT_HEX>?style=flat&logo=vercel&logoColor=white" alt="Try App" /></a>
+  <a href="./docs/USER_GUIDE.md"><img src="https://img.shields.io/badge/User%20Guide-161616?style=flat&logo=readthedocs&logoColor=white" alt="User Guide" /></a>
+  <a href="./NOTICE.md"><img src="https://img.shields.io/badge/Third--Party%20Notices-595854?style=flat&logo=opensourceinitiative&logoColor=white" alt="Third-Party Notices" /></a>
+</p>
+```
+
+Video-only preview embed:
+```markdown
+## Preview
+
+https://github.com/user-attachments/assets/<asset-uuid>
+```
+
+## 3. Layman-First Copy Layering & 3 Adaptive Modes
+
+**Layman-First Rule:** Write the top half of every README in straightforward, everyday English so a first-time non-technical visitor grasps what the project does and how to try it within 10 seconds. Tuck developer setup, build commands, verification suites, and deep references cleanly into the bottom sections, and move long manuals into `docs/`.
+
+Choose the mode that matches the repository and omit unused sections cleanly:
+
+### Mode A: End-User App / Product
+1. **Header:** Banner (if present) + centered row of 3-5 flat action buttons.
+2. **Optional Concept / Status Callout:** One concise blockquote (`> **...**`) if users need an upfront prototype, safety, or scope notice.
+3. **Preview / Demo:** Video-only GitHub embed (or 1-2 real screenshots if no video exists).
+4. **What `<Project>` Does:** 3-6 plain-English bullets with bold lead-ins (`- **<Outcome>:** <straightforward explanation>`), zero jargon stacks.
+5. **How to Try It** / **Download & Install:** Fastest verified path for an everyday user (live link steps or release installer with checksum note).
+6. **Requirements:** Plain-English OS, browser, or hardware requirements (omit if none).
+7. **Guides & Docs:** Short bullet list linking to `docs/` files (`USER_GUIDE.md`, `TROUBLESHOOTING.md`, `ARCHITECTURE.md`, `NOTICE.md`).
+8. **Running Locally & Verification** / **Building from Source:** Exact verified developer commands tucked near the bottom.
+9. **License:** Exact SPDX identifier and relative link to `LICENSE`.
+
+### Mode B: Library / CLI / Skill Pack
+1. **Header:** Banner/title + 1-2 sentence plain-English summary + optional flat action buttons.
+2. **Capabilities / Skills:** Compact plain-English table or 3-6 verb-first bullets grounded in real code (under ~15 words per row).
+3. **Install:** Fastest verified package manager or clone/copy command.
+4. **Quick Start / Usage:** 1-3 concrete runnable examples; wrap reference tables exceeding ~8 rows in `<details><summary>...</summary>...</details>`.
+5. **Requirements & Customization:** Non-obvious runtime/optional dependencies and clean override guidance.
+6. **License:** Exact SPDX identifier and relative link to `LICENSE`.
+
+### Mode C: GitHub Profile README (`<username>/<username>`)
+1. **Header:** Light/dark `<picture>` banner (warm/neutral light + cool GitHub `#0d1117` dark) via [references/banner-craft.md](references/banner-craft.md).
+2. **Personal Bio:** 2-3 authentic, straightforward sentences grounding background, focus, and craft.
+3. **Contact Buttons:** Single row of flat `shields.io` contact links (`Email`, socials, site) matching verified destinations only.
+4. **Compact Scannable Tables:** Short high-substance sections (e.g., `## Focus`, `## Recognition & credentials`, `## Roles & stack`). Keep the entire profile README concise (~30-60 lines) with zero third-party GitHub stats widget clutter.
 
 ## 4. Verification Gate
 
 Before finishing a `README.md`:
-- Verify every relative file path, image path, anchor link, and CLI command against the actual repository.
-- Check scannability: keep `README.md` concise (typically 40-150 lines outside `<details>` blocks) and move deep reference docs to `docs/`.
-- Confirm zero `U+2014` em dashes and zero AI-slop filler.
+- Run `python3 skills/sardine-prose/scripts/check-prose.py --readme <path/to/README.md>` (verifies zero `U+2014` em dashes, zero AI-slop filler, and zero broken relative links/assets).
+- If a banner SVG was created or edited, run `node skills/sardine-readme/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify` and inspect generated light, cool dark (`#0d1117`), and reduced-motion PNGs via `read_file`.
+- Check scannability: layman-first copy up top, dev details at bottom, typically 40-150 lines outside `<details>` blocks (30-60 lines for Profile READMEs), zero badge walls, and zero duplicate video+image previews.
 
-**Iron Gate:** Never leave placeholder media, broken relative links, badge walls, unverified install commands, AI slop, or em dashes in a README.
+**Iron Gate:** Never leave placeholder media, broken relative links, clutter badge walls, duplicate video+image previews, unverified install commands, AI slop, or em dashes in a README.

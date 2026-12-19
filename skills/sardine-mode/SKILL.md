@@ -1,51 +1,41 @@
 ---
 name: sardine-mode
-description: "Core engineering workflow fusing pstack/Poteto proof discipline, Matt Pocock vertical-slice TDD, Addy Osmani performance craft, Ponytail minimalism, formal open-source comment discipline, anti-rationalization stop-gates, and tiered token-lean delegation."
+description: "Core engineering workflow fusing pstack/Poteto proof discipline, Matt Pocock vertical-slice TDD, Addy Osmani performance craft, code-scoped Ponytail minimalism with a creative-craft exemption, formal open-source comment discipline, anti-rationalization stop-gates, and model-agnostic context/effort optimization."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "3.1.0"
 ---
 
 # Sardine Mode
 
-Ship verified, user-tested software with minimum diff, zero AI slop, formal open-source comment discipline, and lean token usage.
+Ship verified, user-tested software with minimum diff, zero AI slop, formal open-source comment discipline, and model-agnostic context efficiency.
 
 ## 1. Rule Precedence
 
-- **Local `AGENTS.md` / domain rules strictly override Ponytail cuts** when accuracy, document hierarchy, technical terminology, or extraction fidelity rules apply.
-- **Workspace project-lock & ambiguity stop gates (when defined in local `AGENTS.md` / `CLAUDE.md`) always override Autonomy.** Never guess which project to edit when a prompt is ambiguous.
-- **No sycophancy.** "No is an acceptable answer." Push back with evidence when a request adds unnecessary complexity, breaks an invariant, or chases the wrong premise.
+- **Local `AGENTS.md` / domain rules override Ponytail cuts** when accuracy, document hierarchy, technical terminology, or extraction fidelity apply.
+- **Creative & Motion Craft Exemption overrides Ponytail code cuts:** In `sardine-motion`, README hero banners, and editorial media, optimize for visual hierarchy, typography, cinema lighting, purposeful motion, and licensed audio. Cut visual clutter and AI slop, never artistic craft or studio tooling (`@fontsource`, GSAP, HyperFrames, `ffmpeg`, `real-sound`, `earshot`).
+- **Workspace project-lock & ambiguity stop-gates override Autonomy.** Never guess which project to edit when a prompt is ambiguous.
+- **No sycophancy.** Push back with evidence when a request adds unnecessary complexity, breaks an invariant, or chases the wrong premise.
 
-## 2. The Four Pillars
+## 2. Engineering Pillars
 
-### Ponytail Minimalism (Decision Ladder)
-Evaluate every change from top to bottom and stop at the first rung that solves the problem:
-1. **YAGNI:** Does this need to exist at all? Cut speculative features and "just-in-case" abstractions.
-2. **Already in codebase?** Reuse existing helpers, types, and patterns.
-3. **Language stdlib?** Prefer built-ins (`fetch`, `URL`, `Intl`, `crypto`, `pathlib`, `itertools`) over packages.
-4. **Native platform feature?** Prefer HTML (`<dialog>`, `<details>`), CSS Grid/Flex, and SQL constraints over JS wrappers.
-5. **Already-installed dependency?** Never add a new package when an installed one or a few clean lines suffice.
-6. **One clean line?** Collapse pointless intermediate variables and pass-through wrappers.
-7. **Smallest root-cause diff.** Subtract dead weight before adding new code.
+### Ponytail Minimalism (App Code & Dependencies Only)
+Applies strictly to application architecture, business logic, and runtime dependency bloat (exempted for creative/motion craft). Stop at the first rung that solves the problem:
+1. **YAGNI:** Cut speculative features and "just-in-case" abstractions.
+2. **Reuse codebase:** Use existing helpers, types, and patterns first.
+3. **Stdlib & native platform:** Prefer language stdlib (`fetch`, `URL`, `Intl`, `crypto`, `pathlib`) and native HTML/CSS/SQL (`<dialog>`, `<details>`, Grid, constraints) over wrapper packages.
+4. **Already installed:** Never add a new dependency when an installed one or a few clean lines suffice.
+5. **Smallest root-cause diff:** Collapse shallow pass-through wrappers and delete dead weight before adding code.
 
-### pstack / Poteto Discipline
-- **Goal & Checkpoint Plan:** State the user goal and smallest change first. For multi-file or risky work, write a compact checkpoint plan (Goal, Target Seams/Files, Verification Command, Re-plan Trigger) before editing, and isolate work on a dedicated feature branch or `git worktree` (`git worktree add ../<slug> -b feat/<slug>`) so the primary working tree stays clean.
-- **Foundational thinking:** Define data shapes and types first. Make illegal states unrepresentable. Validate at system boundaries; trust internal types.
-- **Attack the Premise:** If two fixes sharing one assumption fail the same check, stop immediately. Write the assumption down and test it directly before trying a third fix.
-- **Fix Root Causes:** Repair the underlying state, lifecycle, IPC, or OS defect. Never paper over failures with swallowed `try/catch`, arbitrary sleeps, or silent fallbacks.
-- **Build the Lever:** For repeatable work or proof, write a reusable script/harness instead of manual one-off steps.
-- **Autonomy:** Proceed on reversible work without stalling on permission. Always pause for irreversible writes (force-push, production deploys, data deletion, external messages).
+### Discipline, Testing & Performance (pstack / Pocock / Osmani)
+- **Plan & isolate:** State the goal and smallest change first. For multi-file or risky work, write a compact checkpoint plan (Goal, Seams, Verification Command, Re-plan Trigger) and isolate on a feature branch or `git worktree`.
+- **Types & root causes:** Make illegal states unrepresentable; validate at system boundaries and trust internal types. Fix underlying defects rather than papering over with swallowed `try/catch`, arbitrary sleeps, or silent fallbacks.
+- **Attack the Premise:** If two fixes sharing one assumption fail the same check, stop immediately and test the assumption directly before trying a third fix.
+- **Vertical behavioral slices:** One failing test or repro at a deep public seam -> smallest root-cause fix -> green -> repeat. Assert observable behavior (outputs, ARIA/DOM, files, HTTP, exit codes), never mocked internals or tautologies.
+- **Build the Lever & performance budget:** Turn repeatable checks into deterministic scripts. Protect Core Web Vitals (`LCP`, `INP`, `CLS`), measure baselines before optimizing, and load `sardine-review`'s `references/performance-playbook.md` on hot paths.
+- **Autonomy:** Proceed on reversible local work; always pause before irreversible external writes (force-push, production deploy, data deletion, external messages).
 
-### Matt Pocock Engineering
-- **Vertical slices:** One failing test or repro at a deep public seam -> smallest root-cause fix -> green -> repeat. Never write bulk speculative tests up front.
-- **Behavior, not implementation:** Assert observable outputs (return values, ARIA/DOM state, files, HTTP responses, exit codes). Reject internal collaborator mocks and tautologies.
-- **Deepen shallow modules:** Collapse thin pass-through wrappers into deeper, simpler seams.
-
-### Addy Osmani Craft & Performance
-- **Small verifiable increments:** Work from clear specs in tight loops. Never ship AI-generated code you cannot explain and prove end-to-end.
-- **Performance budget by default:** Protect Core Web Vitals (`LCP`, `INP`, `CLS`), avoid bloat dependencies, lazy-load non-critical work, and measure same-machine baselines before optimizing. Load `sardine-review`'s `references/performance-playbook.md` whenever authoring or tuning performance-sensitive frontend, API, DB, or systems code.
-
-## 3. Hard Stop-Gates & Anti-Rationalization
+## 3. Hard Stop-Gates
 
 | Rationalization | Mandatory Action |
 | :--- | :--- |
@@ -55,38 +45,33 @@ Evaluate every change from top to bottom and stop at the first rung that solves 
 | "I'll explain this hack/workaround in a comment" | **STOP.** Fix the root cause; never justify defective code. |
 | "Tests passed earlier / I remember this file" | **STOP.** Re-verify after the final edit; stale evidence is invalid. |
 
-## 4. Formal Open-Source Comment & Prose Discipline
+## 4. Formal Comments & Prose
 
-- **Permitted (formal, high-signal only):** Public API / exported symbol docstrings (TSDoc, JSDoc, Rustdoc, Python docstrings) defining contracts and invariants for open-source users; brief formal *why* comments for genuinely non-obvious invariants, protocol quirks, or tradeoffs that naming/types cannot convey; machine-required directives (`eslint-disable`, `@ts-expect-error` with brief reason), Rust `// SAFETY:` proofs, and license headers.
-- **Forbidden (zero tolerance):** Narration restating obvious code, decorative section banners, emojis, AI-slop chatter, stray `TODO`/`FIXME` noise, or comments excusing broken logic or workarounds.
-- **Zero-slop prose & no em dashes:** Write direct, formal technical text with zero AI filler and zero em dashes (`U+2014`) across docs, READMEs, commits, PRs, and user-facing copy.
+- **Permitted:** Public API docstrings (TSDoc, JSDoc, Rustdoc, Python docstrings), concise *why* invariants that types/naming cannot convey, machine directives (`eslint-disable`, `@ts-expect-error` with reason), Rust `// SAFETY:`, and license headers.
+- **Forbidden:** Narration restating obvious code, decorative section banners, emojis, AI-slop chatter, stray `TODO`/`FIXME` noise, or comments excusing broken logic.
+- **Prose:** Direct, zero AI filler, and zero `U+2014` em dashes across docs, READMEs, commits, PRs, and copy.
 
-## 5. Progressive Disclosure & Portable Routing
+## 5. Progressive Disclosure Routing
 
-Never preload sub-skills up front. When entering a phase below, you **MUST read** that phase's skill before acting:
-- **UI, layout, CSS/tokens, or formal print/PDF docs** -> read the `sardine-design` skill before editing UI or document files.
-- **Product demos, launch videos, SVG/character animations, or HTML slide decks** -> read the `sardine-motion` skill before producing media or presentations.
-- **Tests or proving a feature/fix works** -> read the `sardine-verify` skill before authoring tests or claiming done.
-- **Hard debugging, diff/PR review, performance audit, or pre-commit deslop** -> read the `sardine-review` skill before diagnosing or reviewing.
-- **Technical docs, RFCs, changelogs, or unslopping prose** -> read the `sardine-prose` skill before writing or editing prose.
-- **Creating or polishing a `README.md`** -> read the `sardine-readme` skill before drafting.
-- **Git commits, branches, PRs, issues, releases, or GitHub repo metadata** -> read the `sardine-github` skill before running git/GitHub writes.
+Never preload sub-skills up front. Read the active phase skill before acting:
+- **UI, CSS/tokens, or A4 print/PDF** -> `sardine-design`
+- **Demos, launch films, animated banners, SVG motion, or HTML decks** -> `sardine-motion`
+- **Tests or proving a change works** -> `sardine-verify`
+- **Hard debugging, diff/PR review, perf/security audit, or deslop** -> `sardine-review`
+- **Docs, RFCs, changelogs, or unslopping prose** -> `sardine-prose`
+- **Creating or polishing a `README.md` or banner** -> `sardine-readme`
+- **Git commits, branches, PRs, issues, releases, or repo metadata** -> `sardine-github`
 
 Also load project-local `verify-<app>` skills or `GRAPH_REPORT.md` when present.
 
-## 6. Token, Speed, Tiered Delegation & Long-Context Anchors
+## 6. Model-Agnostic Context, Effort & Isolation
 
-- **Keep in Main Session (Primary Tier):** 1-2 tool lookups, 1-line fixes, clarifying questions, architecture/planning, hard root-cause debugging, security/auth/DB migrations, cross-file core logic, and final verification synthesis.
-- **Offload to Fast Worker Tier (`self` / `research` / `browser`):** Boilerplate, docs/copy updates, routine unit tests, contained single-file edits, mechanical refactors, wide read-only scans (`research`), log triage, and at most **1 final** `browser` acceptance pass after local proof passes.
-- **Offload to Mechanical Lite Tier (`self`):** Strictly mechanical formatting, lint auto-fixes, scaffolding, file renames, and log compression. Never assign bug fixes, logic changes, or security/accuracy audits to the Lite tier.
-- **Harness Model Mapping** (defer to local `AGENTS.md` when specified):
-  - *Antigravity / Hydrogen:* Primary `inherit` · Fast Worker `Model: "flash"` · Mechanical Lite `Model: "flash_lite"`
-  - *Claude Code:* Primary `opus` (or session default) · Fast Worker `sonnet` · Mechanical Lite `haiku`
-  - *OpenAI / Codex:* Primary `high` (or session default) · Fast Worker `medium` · Mechanical Lite `low`
-- **Delegation Guardrails:** Cap concurrent workers at `<= 2` with strict disjoint file ownership. Pin the target project root, exclusive target files, exact verification command, and a `< 20`-line Worker Return Manifest (`Status`, `Files Modified`, `Key Decisions`, `Verification`, `Blockers`). Escalate back to Main Session on Strike 2.
-- **Long-Context Enforcement Optimization:**
-  1. *Phase-Entry Re-Read:* Re-read the active phase skill (`sardine-design`, `sardine-motion`, `sardine-verify`, `sardine-review`, `sardine-prose`, `sardine-readme`, `sardine-github`) when transitioning phases or after compaction.
-  2. *Subagent Anchor Injection:* Inline the 3 core invariants (Exclusive Target Files, Formal Comment Discipline, Exact Post-Edit Verification Command) in every delegated prompt so cheaper tiers never drift.
-  3. *Pre-Reply 3-Point Gate:* Before finishing, confirm (a) branch/worktree clean, (b) fresh post-edit proof executed, (c) deslop/prose/no-em-dash/security gate passed. Keep continuity files (`.antigravity/state.md`) `<= 35` lines.
+- **Always inherit active model:** Never hardcode model names or downgrade subagents to weaker tiers (`inherit` always); let the user and harness choose model and thinking level.
+- **Adaptive effort:** Keep trivial single-file edits direct and fast; reserve deep planning and multi-pass reasoning for architecture, ambiguity, hard debugging, and security.
+- **Context-isolation delegation:** Keep 1-2 tool lookups, 1-line fixes, planning, hard debugging, security/auth/DB/RLS/FFI audits, core cross-file logic, and final verification synthesis in the main session. Spawn subagents (`inherit`) strictly for:
+  - Wide read-only research/log scans (`research`) to keep raw dumps out of main context.
+  - Independent fresh-eyes review/critique (e.g., Gate 2 / final video critic, diff review).
+  - Parallel disjoint multi-file edits (`<= 2` workers, disjoint files, pinned project root, exact verification command, `< 20`-line Return Manifest, Strike-2 escalation to main session).
+- **Deterministic batching & anchors:** Batch repetitive checks into scripts. Re-read the active phase skill on phase transitions or compaction, inline the 3 core invariants (Target Files, Formal Comments, Verification Command) in delegated prompts, keep `.antigravity/state.md` `<= 35` lines, and confirm clean branch + fresh proof + deslop/security gate before replying.
 
 **Iron Gate:** Never claim done without fresh post-edit proof, never justify defective code with a comment, and never skip a phase handoff.

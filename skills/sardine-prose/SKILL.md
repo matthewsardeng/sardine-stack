@@ -3,7 +3,7 @@ name: sardine-prose
 description: "Formal, anti-slop technical writing standard with strict no-em-dash discipline for documentation, READMEs, RFCs, changelogs, commits, PRs, and user-facing copy."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.3.0"
 ---
 
 # Sardine Prose
@@ -19,7 +19,7 @@ Write direct, formal, technically exact documentation and project text with zero
 
 ## 2. Zero AI-Slop Lexicon & Patterns
 
-- **Banned hype and filler words:** `delve`, `tapestry`, `seamless`, `robust`, `comprehensive`, `leverage`, `empower`, `game-changer`, `cutting-edge`, `elevate`, `unlock`, `streamline`, `effortless`, `supercharge`, `revolutionize`.
+- **Banned hype and filler words:** `delve`, `tapestry`, `seamless`, `robust`, `comprehensive`, `leverage`, `empower`, `game-changer`, `cutting-edge`, `elevate`, `unlock`, `streamline`, `effortless`, `supercharge`, `revolutionize`. (Banned strictly as marketing hype filler; legitimate domain terms such as statistical *robustness* or financial *leverage* remain allowed.)
 - **Banned sentence patterns:**
   - Throat-clearing preambles ("In today's fast-paced...", "It's important to note that...", "In order to...").
   - Contrastive filler ("Not only X, but also Y", "Whether you're X or Y").
@@ -33,7 +33,9 @@ Write direct, formal, technically exact documentation and project text with zero
 - **One idea per sentence:** Keep sentences short and scannable. Front-load the conclusion or action (BLUF).
 - **Sentence-case headings:** Use sentence case for section titles.
 - **Structured over prose walls:** Prefer compact bullet lists or tables over multi-sentence paragraphs when enumerating options, steps, or comparisons.
-- **Plain-English summaries:** Keep high-level descriptions and overview tables verb-first and jargon-free while preserving exact symbol names, flags, and types in detailed technical specs.
+- **Audience Register:** Match vocabulary to the reader without losing accuracy:
+  - *User-Facing Layman Register* (README intros, capability lists, release highlights, demo hooks, repo `About`, user guides): write straightforward, everyday English with zero jargon stacks so any first-time reader grasps value immediately.
+  - *Engineering Spec Register* (architecture docs, RFCs, API references, code docstrings, PRs): preserve exact codebase symbol names, flags, types, and protocol terminology.
 - **Grounded claims only:** Every feature, requirement, metric, or behavior must match verified code or observed output. Never invent benchmarks or capabilities.
 
 ## 4. Polish & Fact-Check Workflow
@@ -42,6 +44,9 @@ Write direct, formal, technically exact documentation and project text with zero
 2. Verify every technical claim, file path, flag, command, and version against the repo.
 3. Cut filler phrases, hype adjectives, and redundant caveats.
 4. Replace every em dash or prose dash with clean punctuation (period, colon, comma, or parentheses).
-5. Run a literal check for `U+2014` across all edited files before finishing.
+5. Run the bundled prose and link checker before finishing:
+   ```bash
+   python3 skills/sardine-prose/scripts/check-prose.py --readme <edited-files-or-dir>
+   ```
 
 **Iron Gate:** Never ship unverified technical claims, AI filler vocabulary, or em dashes in authored prose.

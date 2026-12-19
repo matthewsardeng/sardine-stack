@@ -3,7 +3,7 @@ name: sardine-github
 description: "Git and GitHub workflow discipline covering branches, atomic commits, PRs, reviews, issues, releases, repo About/topics metadata, and draft-first safety gates with zero AI slop and zero em dashes."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.3.0"
 ---
 
 # Sardine GitHub
@@ -16,7 +16,7 @@ Execute Git and GitHub workflows with atomic history, factual briefings, strict 
 
 - **Autonomous local actions:** Read-only `git` and `gh` queries, feature branch creation, selective staging, and local commits on a feature branch may proceed without pausing.
 - **Mandatory pause before external or destructive writes:** Always confirm with the user first (unless explicitly commanded in the current prompt) before running: `git push`, `gh pr create`/`merge`/`comment`, `gh issue create`/`comment`, `gh release create`, `gh repo edit`, pushing tags, or any history rewrite (`rebase`, `amend`, `force-push`).
-- **Hard prohibitions:** Never push directly to `main` or `master`. When asked to update `main`, open and merge a PR (`gh pr create` + `gh pr merge`), then sync local `main` (`git pull --ff-only`) and delete the merged branch. Never force-push, rebase, or amend already-pushed commits. Never pass `--no-verify` to bypass hooks.
+- **Hard prohibitions:** Never push directly to `main` or `master`. When asked to update `main`, open and merge a PR (`gh pr create` + `gh pr merge`), then sync local `main` (`git pull --ff-only`) and delete the merged branch. Never force-push, rebase, or amend already-pushed commits (especially on externally synced branches such as Lovable-connected repos). Never pass `--no-verify` to bypass hooks.
 
 ## 2. Branches & Atomic Commits
 
@@ -46,7 +46,7 @@ Execute Git and GitHub workflows with atomic history, factual briefings, strict 
 
 ## 5. Repository Metadata (`About`, Topics, Website)
 
-- **About description:** 1 concise plain-text sentence (`<= 120` chars, GitHub max 350) stating what the repo is and its core stack or outcome. Zero buzzwords, zero emojis, zero em dashes.
+- **About description:** 1 concise plain-English sentence (`<= 120` chars, GitHub max 350) that a first-time visitor immediately understands, stating what the repo does and its core outcome or stack. Zero buzzwords, zero emojis, zero em dashes.
 - **Topics:** 4-8 specific lowercase kebab-case tags (stack, domain, platform); no filler tags.
 - **Website:** Set only a live, verified URL.
 - Verify with `gh repo view --json description,homepageUrl,repositoryTopics` after an approved `gh repo edit`.
@@ -58,6 +58,6 @@ Execute Git and GitHub workflows with atomic history, factual briefings, strict 
 
 ## 7. Security & Verification Preflight
 
-Before committing or pushing, confirm zero leaked tokens, secrets, or PII in staged diffs and Git/GitHub text, zero untracked scratch artifacts, zero `U+2014` em dashes, and green checks after the final edit.
+Before committing or pushing, run `git status -s && git diff --cached --stat` (plus `python3 skills/sardine-prose/scripts/check-prose.py` on edited docs) and confirm zero leaked tokens, secrets, or PII in staged diffs and Git/GitHub text, zero untracked scratch artifacts, zero `U+2014` em dashes, and green checks after the final edit.
 
 **Iron Gate:** Never publish external GitHub writes without approval, never add AI co-author trailers, never fabricate verification evidence, and never ship em dashes or AI slop in Git or GitHub text.

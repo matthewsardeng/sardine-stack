@@ -3,7 +3,7 @@ name: sardine-review
 description: "Tight-repro root-cause debugging loop, two-axis Spec vs Standards/Architecture diff review, performance and security preflight, and formal-comment Ponytail deslop gate."
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.3.0"
 ---
 
 # Sardine Review
@@ -23,7 +23,7 @@ Apply whenever behavior is broken, throwing, flaky, or slow. Redact every secret
 
 ## 2. Mode B: Two-Axis Diff & Architecture Review
 
-Pin the fixed point (`git diff --merge-base <ref>` + untracked files via `git ls-files --others --exclude-standard`) and confirm the diff is non-empty. Keep both axes separate so neither masks the other. On large multi-file diffs, Fast Worker subagents may run Spec and Standards/Smells in parallel, while **security, auth, DB/RLS, and native/FFI audits must run in the main session (Primary Tier)**.
+Pin the fixed point (`git diff --merge-base <ref>` + untracked files via `git ls-files --others --exclude-standard`) and confirm the diff is non-empty. Keep both axes separate so neither masks the other. On large multi-file diffs, independent read-only subagents (inheriting the active model) may run Spec and Standards/Smells in parallel for fresh-eyes isolation, while **security, auth, DB/RLS, and native/FFI audits must run in the main session**.
 
 ### Axis 1: Spec Alignment
 - Missing or partially implemented requirements (quote the spec/issue line).
@@ -32,7 +32,7 @@ Pin the fixed point (`git diff --merge-base <ref>` + untracked files via `git ls
 
 ### Axis 2: Standards, Architecture, Performance & Security
 - **Repo standards first:** Documented project rules override general heuristics. Skip what linters/compilers already enforce.
-- **Fowler smells & architectural depth:** Flag Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, and Middle Man. Deepen shallow pass-through wrappers into cleaner seams.
+- **High-leverage architectural smells:** Flag duplicated logic, leaky module boundaries / feature envy, shotgun surgery, speculative generality, and shallow pass-through wrappers (deepen them into cleaner seams).
 - **Performance regressions:** When a diff touches hot paths, data fetching, DB queries, bundles, or rendering, **MUST read** [references/performance-playbook.md](references/performance-playbook.md).
 - **Security & secret-leak preflight:** Audit auth/RBAC, injection, PII/error leakage, and hardcoded credentials. When a diff touches auth, sessions, DB/RLS, native/FFI/IPC, file paths, CI/containers, or external input boundaries, **MUST read** [references/security-checklist.md](references/security-checklist.md).
 
@@ -43,8 +43,8 @@ Present findings under separate `## Spec` and `## Standards & Security` headings
 Run against the branch diff before every commit or PR:
 
 1. **Formal Comment Sweep:** Remove narration restating obvious code, decorative section banners, emojis, AI-slop chatter, stray `TODO`/`FIXME` noise, and comments excusing broken logic or workarounds. Preserve formal open-source public API docstrings, concise non-obvious *why* invariants, machine directives (`eslint-disable`, `@ts-expect-error` with brief reason), Rust `// SAFETY:` proofs, and license headers.
-2. **Ponytail Cut:** Delete dead branches, speculative abstractions, unused helpers/dependencies, redundant defensive checks on trusted internal types, `any` casts, and deep nesting (prefer early returns).
-3. **Prose & Git Hygiene:** Confirm zero `U+2014` em dashes and zero AI filler in edited docs or commit text (`sardine-prose`), and zero AI `Co-Authored-By` trailers (`sardine-github`).
+2. **Ponytail Cut (App Code Only):** Delete dead branches, speculative abstractions, unused helpers/dependencies, redundant defensive checks on trusted internal types, `any` casts, and deep nesting (prefer early returns). Respect `sardine-mode`'s Creative & Motion Craft Exemption: never strip intentional editorial typography, motion libraries, cinema grading, or banner/SVG craft.
+3. **Prose & Git Hygiene:** Run `python3 skills/sardine-prose/scripts/check-prose.py --readme <edited-docs>` to confirm zero `U+2014` em dashes and zero AI filler (`sardine-prose`), and confirm zero AI `Co-Authored-By` trailers (`sardine-github`).
 4. **Clean Ship Gate:** Confirm dedicated feature branch (never push directly to `main`/`master`), zero untracked temporary artifacts or secrets in `git status`, and 100% green lint, typecheck, production build, and `sardine-verify` proof after the final edit.
 
 **Iron Gate:** Always separate Spec from Standards, and never clear a diff with unfixed security/secret leaks or unverified claims.
