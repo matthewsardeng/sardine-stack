@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check prose files for em dashes, AI-slop filler, and broken relative links."""
+"""Check prose files and optional code comments for em dashes, AI-slop filler, and broken relative links."""
 
 from __future__ import annotations
 
@@ -50,9 +50,15 @@ HTML_SRC_RE = re.compile(r"""(?:src|srcset)=["']([^"']+)["']""", re.I)
 
 SKIP_DIRS = {".git", "node_modules", ".venv", "dist", "build", "target"}
 TEXT_EXTS = {".md", ".txt"}
+CODE_EXTS = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".py", ".rs", ".css", ".html"}
+
+C_STYLE_COMMENT_RE = re.compile(r"//[^\n]*|/\*[\s\S]*?\*/")
+HTML_COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
+PY_COMMENT_RE = re.compile(r"#[^\n]*|\"\"\"[\s\S]*?\"\"\"|'''[\s\S]*?'''")
 
 
-def iter_files(targets: list[str]) -> list[Path]:
+def iter_files(targets: list[str], include_code: bool) -> list[Path]:
+    allowed = TEXT_EXTS | CODE_EXTS if include_code else TEXT_EXTS
     files: list[Path] = []
     for raw in targets:
         path = Path(raw)
@@ -63,7 +69,7 @@ def iter_files(targets: list[str]) -> list[Path]:
                 dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
                 for name in sorted(names):
                     candidate = Path(root) / name
-                    if candidate.suffix.lower() in TEXT_EXTS:
+                    if candidate.suffix.lower() in allowed:
                         files.append(candidate)
         else:
             print(f"{raw}:0: [ERROR] path not found", file=sys.stderr)
@@ -78,7 +84,47 @@ def is_external_or_placeholder(target: str) -> bool:
     return False
 
 
-def check_file(path: Path, check_links: bool, strict: bool) -> tuple[int, int]:
+def check_code_comments(path: Path, strict: bool) -> tuple[int, int]:
+    errors = 0
+    warnings = 0
+    try:
+        content = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        print(f"{path}:0: [ERROR] could not read file: {exc}")
+        return 1, 0
+
+    ext = path.suffix.lower()
+    if ext == ".py":
+        pattern = PY_COMMENT_RE
+    elif ext == ".html":
+        pattern = HTML_COMMENT_RE
+    else:
+        pattern = C_STYLE_COMMENT_RE
+
+    for match in pattern.finditer(content):
+        block = match.group(0)
+        start_line = content.count("\n", 0, match.start()) + 1
+        for offset, line in enumerate(block.splitlines()):
+            lineno = start_line + offset
+            if "\u2014" in line:
+                print(f"{path}:{lineno}: [ERROR] literal U+2014 em dash in comment/docstring")
+                errors += 1
+            cleaned = INLINE_CODE_RE.sub("", line)
+            for word in HARD_WORD_RE.finditer(cleaned):
+                print(f"{path}:{lineno}: [ERROR] banned AI-slop word '{word.group(1)}' in comment/docstring")
+                errors += 1
+            for word in SOFT_WORD_RE.finditer(QUOTED_EXAMPLE_RE.sub("", cleaned)):
+                level = "ERROR" if strict else "WARN"
+                print(f"{path}:{lineno}: [{level}] review context-dependent word '{word.group(1)}' in comment")
+                if strict:
+                    errors += 1
+                else:
+                    warnings += 1
+
+    return errors, warnings
+
+
+def check_prose_file(path: Path, check_links: bool, strict: bool) -> tuple[int, int]:
     errors = 0
     warnings = 0
     in_fence = False
@@ -150,7 +196,7 @@ def check_file(path: Path, check_links: bool, strict: bool) -> tuple[int, int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Check prose files for em dashes, AI-slop filler, and broken relative links."
+        description="Check prose files and optional code comments for em dashes, AI-slop filler, and broken links."
     )
     parser.add_argument("paths", nargs="+", help="Files or directories to scan")
     parser.add_argument(
@@ -161,13 +207,18 @@ def main() -> int:
         help="Verify all relative Markdown links and HTML src/srcset paths",
     )
     parser.add_argument(
+        "--code",
+        action="store_true",
+        help="Also scan comments and docstrings inside source code files",
+    )
+    parser.add_argument(
         "--strict",
         action="store_true",
         help="Treat soft context-dependent word warnings as errors",
     )
     args = parser.parse_args()
 
-    files = iter_files(args.paths)
+    files = iter_files(args.paths, args.code)
     if not files:
         print("No matching files found.", file=sys.stderr)
         return 1
@@ -175,7 +226,10 @@ def main() -> int:
     total_errors = 0
     total_warnings = 0
     for fpath in files:
-        errs, warns = check_file(fpath, args.check_links, args.strict)
+        if fpath.suffix.lower() in CODE_EXTS:
+            errs, warns = check_code_comments(fpath, args.strict)
+        else:
+            errs, warns = check_prose_file(fpath, args.check_links, args.strict)
         total_errors += errs
         total_warnings += warns
 

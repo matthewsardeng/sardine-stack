@@ -3,7 +3,7 @@ name: sardine-mode
 description: "Core engineering workflow fusing pstack/Poteto proof discipline, Matt Pocock vertical-slice TDD, Addy Osmani performance craft, code-scoped Ponytail minimalism with a creative-craft exemption, formal open-source comment discipline, anti-rationalization stop-gates, and model-agnostic context/effort optimization."
 license: MIT
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 
 # Sardine Mode
@@ -62,7 +62,7 @@ Never preload sub-skills up front. Read the active phase skill before acting:
 - **Creating or polishing a `README.md` or banner** -> `sardine-readme`
 - **Git commits, branches, PRs, issues, releases, or repo metadata** -> `sardine-github`
 
-Also load project-local `verify-<app>` skills or `GRAPH_REPORT.md` when present.
+Also load project-local `verify-<app>` skills or `GRAPH_REPORT.md` when present. Resolve bundled `scripts/` paths from each skill's own installed directory (`<skill-dir>/scripts/...`), not the target repository.
 
 ## 6. Model-Agnostic Context, Effort & Isolation
 

@@ -3,7 +3,7 @@ name: sardine-github
 description: "Git and GitHub workflow discipline covering branches, atomic commits, PRs, reviews, issues, releases, repo About/topics metadata, and draft-first safety gates with zero AI slop and zero em dashes."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Sardine GitHub
@@ -53,11 +53,11 @@ Execute Git and GitHub workflows with atomic history, factual briefings, strict 
 
 ## 6. Releases, Tags & Changelogs
 
-- Follow SemVer (`vMAJOR.MINOR.PATCH`) and Keep a Changelog sections (`Added`, `Changed`, `Fixed`, `Removed`) derived strictly from commits since the previous tag (`git log <prev-tag>..HEAD`).
+- Follow SemVer (`vMAJOR.MINOR.PATCH`, or `<pkg>@vMAJOR.MINOR.PATCH` in monorepos matching existing `git tag --list`) and Keep a Changelog sections (`Added`, `Changed`, `Fixed`, `Removed`) derived strictly from commits since the previous tag (`git log <prev-tag>..HEAD`).
 - Lead with user-facing changes, omit internal churn, and include exact artifact filenames and SHA256 checksums when shipping binaries.
 
 ## 7. Security & Verification Preflight
 
-Before committing or pushing, run `git status -s && git diff --cached --stat` (plus `python3 skills/sardine-prose/scripts/check-prose.py` on edited docs) and confirm zero leaked tokens, secrets, or PII in staged diffs and Git/GitHub text, zero untracked scratch artifacts, zero `U+2014` em dashes, and green checks after the final edit.
+Before committing or pushing, run `git status -s && git diff --cached --stat`, `python3 <sardine-review-dir>/scripts/preflight-diff.py --repo <repo>`, and `python3 <sardine-prose-dir>/scripts/check-prose.py --readme <edited-docs>` to confirm zero leaked secrets or PII, zero untracked scratch artifacts, zero AI trailers, zero `U+2014` em dashes, and green checks after the final edit.
 
 **Iron Gate:** Never publish external GitHub writes without approval, never add AI co-author trailers, never fabricate verification evidence, and never ship em dashes or AI slop in Git or GitHub text.

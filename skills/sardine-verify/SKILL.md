@@ -3,7 +3,7 @@ name: sardine-verify
 description: "Vertical-slice behavior testing and surface-adaptive real-artifact verification across web UIs, print PDFs, APIs, CLIs, binaries, media, banners, and docs with strict VERIFIED | NOT VERIFIED | INCONCLUSIVE verdicts."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Sardine Verify
@@ -26,8 +26,8 @@ Prove every change works the way a real human experiences it. Compiles, mocked d
 | **Web UI / Print PDF** | Serve real production build (`vite preview`, `next start`, static file) and inspect via any installed browser tool (`playwright-cli`, Playwright/Cypress/Vitest browser, headless Chromium/Brave `--screenshot`/`--print-to-pdf`, or an interactive browser verification pass). | If no browser binary is available, run production build + semantic DOM/a11y seam tests and report `INCONCLUSIVE` for visual-only checks; never fake `VERIFIED`. |
 | **HTTP API / Backend / DB** | Boot real server/handler against an isolated test DB or fixture; send real requests (`curl` / integration harness); assert status codes, response schemas, and persisted state. | Never claim DB/auth behavior is verified from unit mocks alone. |
 | **CLI / Library / Binary** | Build real release/production target; invoke real binary/entrypoint in a temp dir on normal + edge-case inputs; assert stdout/stderr, exit code, and output files. | Always verify on clean temp paths, never dirty repo fixtures. |
-| **Video / Animation / Banner / Deck** | Run `sardine-motion`'s `scripts/validate-timeline.py` + `scripts/check-framing.mjs`, `sardine-readme`'s `scripts/render-banner.mjs` for SVG banners, and `sardine-motion`'s `references/qa-checklist.md` (Gate 2 stills, decoded MP4 frames, `earshot`/LUFS audio, deck print-PDF). | If no render or browser inspection ran, report `INCONCLUSIVE`; never claim media works from code alone. |
-| **Docs / Config / Skills** | Run `sardine-prose`'s `scripts/check-prose.py --readme` plus real schema, lint, or render checks where applicable. | Inspect actual command output, not assumptions. |
+| **Video / Animation / Banner / Deck** | Run `<sardine-motion-dir>/scripts/validate-timeline.py` + `check-framing.mjs --serve <dir>`, `<sardine-readme-dir>/scripts/render-banner.mjs` for SVG banners, and `sardine-motion`'s `references/qa-checklist.md` (Gate 2 stills, decoded MP4 frames, `earshot`/LUFS audio, deck print-PDF). | If no render or browser inspection ran, report `INCONCLUSIVE`; never claim media works from code alone. |
+| **Docs / Config / Skills** | Run `<sardine-prose-dir>/scripts/check-prose.py --readme` and `<sardine-review-dir>/scripts/preflight-diff.py` plus real schema, lint, or render checks where applicable. | Inspect actual command output, not assumptions. |
 
 ### Human-Like UI & Browser Craft Rules
 1. **Navigate like a human:** Locate elements by accessible roles, labels, and visible text (`data-testid` only when no semantic label exists). Exercise real clicks, forms, keyboard navigation (`Tab`, `Enter`/`Space`, `Escape` focus restoration), full reloads for persistence, and real network/storage side effects.

@@ -3,7 +3,7 @@ name: sardine-motion
 description: "Direct, animate, and verify product demos, launch films, animated README banners, SVG/character animations, and HTML slide decks with editorial taste, a hybrid HyperFrames/FFmpeg pipeline, zero-cutoff framing, and executable visual/audio QA."
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Sardine Motion
@@ -56,6 +56,6 @@ Load only what the active deliverable needs:
 - **60 fps organic SVG, logo & `reanimate` craft:** [references/web-svg-animation.md](references/web-svg-animation.md)
 - **16:9 HTML slide decks:** [references/presentations.md](references/presentations.md)
 - **Executable render, framing & audio QA:** [references/qa-checklist.md](references/qa-checklist.md) (hand off verdict to `sardine-verify`)
-- **Bundled scripts:** [scripts/validate-timeline.py](scripts/validate-timeline.py) and [scripts/check-framing.mjs](scripts/check-framing.mjs)
+- **Bundled scripts** (run from this skill's installed directory `<sardine-motion-dir>/scripts/`): [scripts/validate-timeline.py](scripts/validate-timeline.py) and [scripts/check-framing.mjs](scripts/check-framing.mjs) (`--serve <project-dir>` for multi-scene HyperFrames compositions)
 
 **Iron Gate:** Never ship a video, animated banner, or slide deck without running the applicable script/QA gates, inspecting real rendered stills or decoded MP4 frames, and verifying real audio or `prefers-reduced-motion`.

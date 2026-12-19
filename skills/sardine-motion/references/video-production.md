@@ -8,8 +8,8 @@ Complete cheap planning and look-proof gates before expensive 60 fps rendering:
 
 1. **Intake & Dials:** Lock surface, aesthetic direction, aspect ratio, duration, audio tier, real assets, and `take-one` vs `hyperframes` lead.
 2. **Treatment & Spec (`TREATMENT.md` / `SPEC.md`):** One-sentence core idea, 0-3s hook, beat sheet, and sound plan. One subject, one claim, one turn.
-3. **Numeric Timeline (`timeline.json`):** Define every scene, beat, and audio cue on one single clock, then validate with `python3 scripts/validate-timeline.py timeline.json`.
-4. **Gate 2 Full-Res Look Proof (Mandatory Pause):** Render one full-res still per distinct scene using real captures/code, pass `node scripts/check-framing.mjs`, inspect every still via `read_file`, and confirm human sign-off before 60 fps rendering.
+3. **Numeric Timeline (`timeline.json`):** Define every scene, beat, and audio cue on one single clock, then validate with `python3 <sardine-motion-dir>/scripts/validate-timeline.py timeline.json`.
+4. **Gate 2 Full-Res Look Proof (Mandatory Pause):** Render one full-res still per distinct scene using real captures/code, pass `node <sardine-motion-dir>/scripts/check-framing.mjs index.html --serve . --times <t1,t2,...>`, inspect every still via `read_file`, and confirm human sign-off before 60 fps rendering.
 5. **Shot Build & Transitions:** Build pure `f(t)` scenes with local fonts, unclipped captures, scrubbed clips/bursts, and purposeful transitions; inspect cut strips across every seam.
 6. **Real Sound & SFX (`real-sound` + `earshot`):** Place licensed BPM-aligned music, voiceover, and real foley/UI clicks from the same clock.
 7. **Master Render & Delivery:** Render master; when delivering for a GitHub README, also export a clean compressed MP4 (`H.264`, `yuv420p`, `+faststart`) via `ffmpeg`. Run [qa-checklist.md](qa-checklist.md).
