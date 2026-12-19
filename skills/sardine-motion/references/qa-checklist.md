@@ -5,14 +5,14 @@ Executable verification gates for rendered films, animated README banners, web m
 ## 1. Pre-Code Timeline Gate
 
 ```bash
-python3 skills/sardine-motion/scripts/validate-timeline.py timeline.json
+python3 <sardine-motion-dir>/scripts/validate-timeline.py timeline.json
 ```
 Confirm `0` errors (positive durations, zero gaps/overlaps, cue bounds intact, and static-hold warnings addressed).
 
 ## 2. Automated Framing & Gate 2 Look Proof (Before Full 60 fps Render)
 
 ```bash
-node skills/sardine-motion/scripts/check-framing.mjs <scene-url-or-file> --times 0,1.5,3 --margin 48 [--face-boxes face-boxes.json]
+node <sardine-motion-dir>/scripts/check-framing.mjs index.html --serve <project-dir> --times 0,1.5,3 --margin 48 [--face-boxes face-boxes.json]
 ```
 - Require `0` clipping, `0` scrollbar, `0` broken-image, `0` external-font, and `0` face-overlap violations.
 - Inspect one full-resolution Gate 2 still per distinct scene via `read_file` and confirm zero anti-clutter violations before running a full 60 fps render.
@@ -35,6 +35,6 @@ node skills/sardine-motion/scripts/check-framing.mjs <scene-url-or-file> --times
 
 ## 5. Animated SVG Banners, Web Motion & HTML Decks
 
-- **Animated SVG banners:** Run `node skills/sardine-readme/scripts/render-banner.mjs <svg> [dark.svg] --out /tmp/banner-verify` and inspect generated light, cool dark (`#0d1117`), and reduced-motion PNGs via `read_file`.
+- **Animated SVG banners:** Run `node <sardine-readme-dir>/scripts/render-banner.mjs <svg> [dark.svg] --out /tmp/banner-verify` and inspect generated light, cool dark (`#0d1117`), and reduced-motion PNGs via `read_file`.
 - **Web animations:** Verify 60 fps, `CLS = 0` at `1280x800` and `360px`, and clean `prefers-reduced-motion` static settle.
 - **HTML slide decks:** Verify `1920x1080` stage fit, keyboard nav (`ArrowRight`, `ArrowLeft`, `G`, `N`, `Escape`), URL hash persistence, and 1-slide-per-page `@media print` PDF output.

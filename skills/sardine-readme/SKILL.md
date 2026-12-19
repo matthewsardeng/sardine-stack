@@ -3,7 +3,7 @@ name: sardine-readme
 description: "Create or polish layman-first, scannable, asset-aware README.md files across apps, libraries, and GitHub profiles with curated flat action buttons, bespoke banner craft, video-only preview embeds, zero AI slop, and zero em dashes."
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Sardine README
@@ -12,7 +12,7 @@ Author or polish concise, scannable, layman-first `README.md` files grounded in 
 
 **Prerequisites:**
 - Follow `sardine-prose` (using the **User-Facing Layman Register** for top user-facing sections and **Engineering Spec Register** for local dev/build commands, with zero `U+2014` em dashes).
-- Read [references/banner-craft.md](references/banner-craft.md) whenever creating or upgrading a README header banner (and pair with `sardine-motion` for animated SVG banners).
+- Read [references/banner-craft.md](references/banner-craft.md) whenever creating or upgrading a README header banner (`banner-craft.md` is self-contained for pure-CSS SVG banners; pair with `sardine-motion` only for complex multi-part or mascot choreography).
 
 ## 1. Repo Scan & Optional-Asset Intake
 
@@ -27,7 +27,7 @@ Author or polish concise, scannable, layman-first `README.md` files grounded in 
 
 - **Banner or light/dark `<picture>` first (when present):** Render centered `<p align="center">` media at the top. Use `<picture>` with `<source media="(prefers-color-scheme: dark)" srcset="...">` when light/dark variants exist, or `<img src="..." width="100%" alt="...">` with accurate `alt` text.
 - **Text-first header (when no banner exists):** Start with `# <Project Name>` (or centered logo plus title), followed by a 1-2 sentence plain-English summary naming what the project does and who it helps.
-- **Curated flat action buttons (preferred for top navigation):** Render a single centered row of **3-5 purposeful flat `shields.io` action buttons** (`?style=flat&logo=...&logoColor=white`) linking to verified high-value destinations (for example: live app CTA, User Guide, Optional Cloud Setup, Third-Party Notices, or Profile contact links). Use the project's primary accent color for the lead CTA and clean charcoal/neutral tones for secondary buttons.
+- **Curated flat action buttons (preferred for top navigation):** Render a single centered row of **up to 5 purposeful flat `shields.io` action buttons** (`?style=flat&logo=...&logoColor=white`) linking to verified high-value destinations (for example: live app CTA, User Guide, Optional Cloud Setup, Third-Party Notices, or Profile contact links). Never pad low-value or redundant links (such as a `LICENSE` button when `## License` exists) just to fill a row. Use the project's primary accent color for the lead CTA and clean charcoal/neutral tones for secondary buttons.
 - **Strict anti-clutter policy:** Ban noisy status/CI/coverage/stars/version/visitor-counter badge walls, GitHub stats card widgets, emoji headings, decorative divider spam, and invented metrics.
 - **Video-only Preview / Demo embeds:** When a demo video is uploaded to GitHub (`https://github.com/user-attachments/assets/...`), place the bare asset URL on its own line under `## Preview` or `## Demo` with **zero redundant static thumbnail or image preview** above or beside it.
 
@@ -44,7 +44,7 @@ Light/dark `<picture>` banner:
 </p>
 ```
 
-Curated flat action buttons (3-5 verified links, 1 primary brand accent + neutral/dark secondaries):
+Curated flat action buttons (up to 5 verified links, 1 primary brand accent + neutral/dark secondaries):
 ```html
 <p align="center">
   <a href="<live-url>"><img src="https://img.shields.io/badge/Try%20App-<ACCENT_HEX>?style=flat&logo=vercel&logoColor=white" alt="Try App" /></a>
@@ -67,22 +67,23 @@ https://github.com/user-attachments/assets/<asset-uuid>
 Choose the mode that matches the repository and omit unused sections cleanly:
 
 ### Mode A: End-User App / Product
-1. **Header:** Banner (if present) + centered row of 3-5 flat action buttons.
-2. **Optional Concept / Status Callout:** One concise blockquote (`> **...**`) if users need an upfront prototype, safety, or scope notice.
+Use sentence-case section headings matching `sardine-prose`:
+1. **Header:** Banner (if present) + centered row of up to 5 flat action buttons.
+2. **Optional concept / status callout:** One concise blockquote (`> **...**`) if users need an upfront prototype, safety, or scope notice.
 3. **Preview / Demo:** Video-only GitHub embed (or 1-2 real screenshots if no video exists).
-4. **What `<Project>` Does:** 3-6 plain-English bullets with bold lead-ins (`- **<Outcome>:** <straightforward explanation>`), zero jargon stacks.
-5. **How to Try It** / **Download & Install:** Fastest verified path for an everyday user (live link steps or release installer with checksum note).
+4. **What `<Project>` does:** 3-6 plain-English bullets with bold lead-ins (`- **<Outcome>:** <straightforward explanation>`), zero jargon stacks.
+5. **How to try it** / **Download and install**: Fastest verified path for an everyday user (live link steps or release installer with checksum note).
 6. **Requirements:** Plain-English OS, browser, or hardware requirements (omit if none).
-7. **Guides & Docs:** Short bullet list linking to `docs/` files (`USER_GUIDE.md`, `TROUBLESHOOTING.md`, `ARCHITECTURE.md`, `NOTICE.md`).
-8. **Running Locally & Verification** / **Building from Source:** Exact verified developer commands tucked near the bottom.
+7. **Guides and docs:** Short bullet list linking to `docs/` files (`USER_GUIDE.md`, `TROUBLESHOOTING.md`, `ARCHITECTURE.md`, `NOTICE.md`).
+8. **Running locally** / **Building from source**: Exact verified developer commands tucked near the bottom.
 9. **License:** Exact SPDX identifier and relative link to `LICENSE`.
 
 ### Mode B: Library / CLI / Skill Pack
 1. **Header:** Banner/title + 1-2 sentence plain-English summary + optional flat action buttons.
 2. **Capabilities / Skills:** Compact plain-English table or 3-6 verb-first bullets grounded in real code (under ~15 words per row).
 3. **Install:** Fastest verified package manager or clone/copy command.
-4. **Quick Start / Usage:** 1-3 concrete runnable examples; wrap reference tables exceeding ~8 rows in `<details><summary>...</summary>...</details>`.
-5. **Requirements & Customization:** Non-obvious runtime/optional dependencies and clean override guidance.
+4. **Quick start / Usage:** 1-3 concrete runnable examples; wrap reference tables exceeding ~8 rows in `<details><summary>...</summary>...</details>`.
+5. **Requirements and customization:** Non-obvious runtime/optional dependencies and clean override guidance.
 6. **License:** Exact SPDX identifier and relative link to `LICENSE`.
 
 ### Mode C: GitHub Profile README (`<username>/<username>`)
@@ -93,9 +94,9 @@ Choose the mode that matches the repository and omit unused sections cleanly:
 
 ## 4. Verification Gate
 
-Before finishing a `README.md`:
-- Run `python3 skills/sardine-prose/scripts/check-prose.py --readme <path/to/README.md>` (verifies zero `U+2014` em dashes, zero AI-slop filler, and zero broken relative links/assets).
-- If a banner SVG was created or edited, run `node skills/sardine-readme/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify` and inspect generated light, cool dark (`#0d1117`), and reduced-motion PNGs via `read_file`.
+Before finishing a `README.md` (resolve `<skill-dir>` from each skill's installed directory):
+- Run `python3 <sardine-prose-dir>/scripts/check-prose.py --readme <path/to/README.md>` (verifies zero `U+2014` em dashes, zero AI-slop filler, and zero broken relative links/assets).
+- If a banner SVG was created or edited, run `node <sardine-readme-dir>/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify` ([scripts/render-banner.mjs](scripts/render-banner.mjs)) and inspect generated light, cool dark (`#0d1117`), and reduced-motion PNGs via `read_file`.
 - Check scannability: layman-first copy up top, dev details at bottom, typically 40-150 lines outside `<details>` blocks (30-60 lines for Profile READMEs), zero badge walls, and zero duplicate video+image previews.
 
 **Iron Gate:** Never leave placeholder media, broken relative links, clutter badge walls, duplicate video+image previews, unverified install commands, AI slop, or em dashes in a README.

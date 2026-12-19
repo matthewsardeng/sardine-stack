@@ -6,7 +6,7 @@ Reusable craft principles for designing clean, authentic README header banners (
 
 A README banner must immediately communicate what the project or profile is through its real visual language:
 - **Ground in real product UI or identity:** Use the exact app icon/logo mark, real surface tokens, and faithful simplified UI components or domain motifs.
-- **Zero AI-slop visuals:** Ban generic purple/blue gradient blobs, glowing orbs, decorative sparkles, fake terminal window dots, or invented sci-fi dashboards.
+- **Zero AI-slop visuals:** Ban generic purple/blue gradient blobs, glowing orbs, decorative sparkles, fake terminal window dots, decorative status-dot pills (`READY` / `LIVE`), ALL-CAPS micro-tag rows, or invented sci-fi dashboards.
 - **Clear two-zone architecture:** Place identity and plain-English copy on the left, separated by a crisp architectural hairline or deliberate negative space from a live product proof or geometric motif on the right.
 
 ## 2. Two Proven Banner Patterns
@@ -33,9 +33,9 @@ Best for GitHub Profile READMEs (`<username>/<username>`) and dual-theme reposit
 
 - **Pure SVG + CSS only:** GitHub strips `<script>` tags inside `<img>`-embedded SVGs. Drive all banner motion exclusively with CSS `@keyframes`.
 - **Safe offline typography:** GitHub CSP blocks external `@import` web fonts inside `<img>` SVGs. Use clean system font stacks (`system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`, `ui-monospace`, `Georgia, serif`) or outlined SVG paths so text never falls back unpredictably.
-- **Crisp geometry & accessibility:** Set `role="img"`, accurate `aria-label` or `<title>`/`<desc>`, and `shape-rendering="crispEdges"` on orthogonal `1px` hairlines.
-- **Mandatory visual verification:** Run the bundled zero-dependency verifier and inspect the generated PNGs via `read_file` before shipping:
+- **Crisp geometry, padding & accessibility:** Match explicit `width`/`height` to `viewBox` (e.g., `1600x400` or `1200x300`), keep `>= 48px` clean inner padding so text never crowds borders, set `role="img"`, accurate `aria-label` or `<title>`/`<desc>`, and `shape-rendering="crispEdges"` on orthogonal `1px` hairlines.
+- **Mandatory visual verification:** Run the bundled zero-dependency verifier (from this skill's installed directory `<sardine-readme-dir>/scripts/`) and inspect the generated PNGs via `read_file` before shipping:
   ```bash
-  node skills/sardine-readme/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify
+  node <sardine-readme-dir>/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify
   ```
   It audits `<script>` / external font CSP compliance, warns on missing `prefers-reduced-motion` or `role="img"`, and renders the banner on GitHub's exact light (`#ffffff`) and cool dark (`#0d1117`) backgrounds (plus reduced-motion static settle when animated).

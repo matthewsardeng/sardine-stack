@@ -3,7 +3,7 @@ name: sardine-prose
 description: "Formal, anti-slop technical writing standard with strict no-em-dash discipline for documentation, READMEs, RFCs, changelogs, commits, PRs, and user-facing copy."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Sardine Prose
@@ -44,9 +44,11 @@ Write direct, formal, technically exact documentation and project text with zero
 2. Verify every technical claim, file path, flag, command, and version against the repo.
 3. Cut filler phrases, hype adjectives, and redundant caveats.
 4. Replace every em dash or prose dash with clean punctuation (period, colon, comma, or parentheses).
-5. Run the bundled prose and link checker before finishing:
+5. Run the bundled prose, comment, and link checker (resolving `<sardine-prose-dir>` from this skill's installed directory) before finishing:
    ```bash
-   python3 skills/sardine-prose/scripts/check-prose.py --readme <edited-files-or-dir>
+   python3 <sardine-prose-dir>/scripts/check-prose.py --readme <edited-docs-or-dir>
+   python3 <sardine-prose-dir>/scripts/check-prose.py --code <edited-source-files>
    ```
+   See [scripts/check-prose.py](scripts/check-prose.py).
 
 **Iron Gate:** Never ship unverified technical claims, AI filler vocabulary, or em dashes in authored prose.
