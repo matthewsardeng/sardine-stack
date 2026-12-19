@@ -44,7 +44,7 @@ Light/dark `<picture>` banner:
 </p>
 ```
 
-Curated flat action buttons (3-5 verified links, 1 primary brand accent + neutral/dark secondaries):
+Curated flat action buttons (up to 5 verified links, 1 primary brand accent + neutral/dark secondaries):
 ```html
 <p align="center">
   <a href="<live-url>"><img src="https://img.shields.io/badge/Try%20App-<ACCENT_HEX>?style=flat&logo=vercel&logoColor=white" alt="Try App" /></a>
