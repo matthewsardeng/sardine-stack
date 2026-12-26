@@ -1,4 +1,10 @@
-# sardine-stack
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+    <img src="./assets/banner-light.svg" width="100%" alt="sardine-stack: modular engineering, design, motion, and verification skills for coding agents." />
+  </picture>
+</p>
 
 Portable agent skills for software engineering, UI design, motion graphics, verification, code review, technical writing, and GitHub workflows. Works in Antigravity, Claude Code, Codex, and Cursor, using optional browser, media, or subagent tools when available and falling back cleanly when they are not.
 
