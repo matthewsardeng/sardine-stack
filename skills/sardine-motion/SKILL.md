@@ -1,61 +1,77 @@
 ---
 name: sardine-motion
-description: "Direct, animate, and verify product demos, launch films, animated README banners, SVG/character animations, and HTML slide decks with editorial taste, a hybrid HyperFrames/FFmpeg pipeline, zero-cutoff framing, and executable visual/audio QA."
+description: "60 fps HyperFrames product demos (DOM, SVG, core GSAP), animated banners, SVG motion, HTML decks, continuous audio, and FFmpeg QA."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "8.1.0"
 ---
 
-# Sardine Motion
+# Sardine Motion (v8.1.0)
 
-Direct, animate, and verify product demos, launch films, animated README banners, web/SVG motion graphics, and 16:9 HTML slide decks with editorial restraint, deterministic timing, zero-cutoff framing, and executable QA.
+Build calm, smooth, clutter-free 60 fps product demos in **HyperFrames (pure DOM + SVG + core `gsap.min.js`)** using one unified palette, plain everyday English, real continuous music, sparse UI Foley, and FFmpeg.
 
-## 1. Scope, Creative Exemption & Boundaries
+## 1. Non-Negotiable Core Rules
 
-- **Creative & Motion Craft Exemption:** Governed by `sardine-mode`'s Creative & Motion Craft Exemption. Cut visual clutter and AI slop, never artistic craft or studio tooling (`@fontsource`, GSAP, HyperFrames, `ffmpeg`, `real-sound`, `earshot`).
-- **Boundary with `sardine-design`:** Standard app UI micro-interactions (`transform`/`opacity` only), app tokens, and A4 print PDFs stay in `sardine-design`. Film lighting, color grading curves, and rendered video belong here. HTML slide decks inherit `sardine-design` tokens unless a custom brand is specified.
-- **Boundary with `sardine-readme`:** Animated or editorial README banners pair this skill with `sardine-readme`'s `references/banner-craft.md`.
+- **Engine:** Pure GPU-composited **DOM + SVG + core `gsap.min.js`**. Register `window.__timelines["main"] = tl` synchronously. No Remotion, no `video-use`, no `<canvas>` redraws, no GSAP Club plugins.
+- **Smooth transitions only:** Keep each video on one cohesive home canvas (Sunlit Porcelain, Warm Paper, or Matte Obsidian) with overlapping `0.30-0.38 s` GPU `transform` + `opacity` glides. **No full-screen `clip-path` curtains, no per-frame animated `filter: blur()`, and no harsh black/white/red strobe cuts.**
+- **Unified 3-tone palette:** Lock **Light Studio + Obsidian + ONE Brand Accent** (plus neutral grays and one soft tint of that accent). Never add random secondary colors (no stray green, blue, purple, amber, or pink).
+- **Single-font plain English:** Use **`Plus Jakarta Sans` 800** (`-0.04em`) for every headline and highlighted word. Highlight strictly by accent color, soft accent tint, or clean accent underline (zero serif/italic swaps). Use plain everyday words only; ban jargon like `"hiss"`, `"dB floor"`, `"keyframes"`, `"pipeline"`. Reserve `JetBrains Mono` only for URLs or code inside app windows.
+- **Zero clutter & zero bloat:** No decorative badges, pills, eyebrow tags (`CURSOR ENGINE · 60 FPS`, `100% LOCAL`), slide counters (`01/05`), corner reticles, telemetry chips, or boxed URL pills. Every element must earn its space.
+- **Zero app-icon ripples:** Introduce icons with a quiet `scale 0.94 -> 1.0` + `opacity` lockup. Never draw expanding rings, halos, or pulses around app icons.
+- **Zero `U+2014` em dashes** anywhere in copy, notes, or scripts. Verify all platforms, license, and repo URL against the real repository.
 
-## 2. Intake Dials (One Round Max)
+## 2. Creative Variation Axes (No Two Demos Look Identical)
 
-Lock missing dials in at most one concise round before coding or rendering:
-1. **Surface:** Rendered video (MP4/WebM/GIF), animated README SVG banner, web/SVG/Canvas component, or 16:9 HTML slide deck.
-2. **Aesthetic Direction** (adapted to the active project's real tokens; details in [references/taste-and-framing.md](references/taste-and-framing.md)): *Editorial Cinema* (default), *Studio Product Film*, *Narrative / Brand Story Film*, or *Reference-Driven Custom*.
-3. **Format & duration:** `16:9` (`1920x1080`, 60 fps) default; vertical `9:16` is always a full recompose.
-4. **Audio tier:** Silent, SFX-only, real music + SFX, or voiceover + music + SFX.
-5. **Real assets first:** Capture real product UI, exact brand marks, and local fonts (`@fontsource/*`) first.
+Keep Section 1 invariants locked, then pick fresh combinations matched to each product so demos never clone one template:
 
-## 3. Tool Orchestration & Router
+- **Home canvas & mood (pick 1):** Sunlit Porcelain (`#FFFFFF` to `#F5F5F3`), Warm Archival Paper (`#F7F5F0`), or Matte Obsidian Darkroom (`#0B0B0E`), paired with the product's single real brand accent.
+- **Opening hook (vary per product):** Relatable UI friction preview (cross-fade to a *static* pre-blurred duplicate layer when showing blur, never tweening `filter: blur()`), short 2-3 bubble conversation, bold single-sentence problem statement, or direct product-in-action cold open.
+- **Proof layouts (mix 2-4 to fit real features, never copy-paste one sequence):** Grounded full-width app window, split 2-column verb + interactive card (headline untouched by inner zoom, cursor locked via `getPointAtLength()`), localized before/after slider, click-to-zoom focus view, simple toggle or state swap, bold tilted impact stamp, or calm 2-card comparison.
+- **Emphasis, pacing & outro variety:** Rotate single-font emphasis (accent color, symmetric soft-tint sweep, or descender-clear underline), vary pacing (`18-24 s` tight launch cut vs `30-40 s` walkthrough), and vary the quiet non-rippled outro (centered lockup, hairline 3-step strip, or split mark + one plain metadata line).
 
-**Ownership seam (`take-one` vs `hyperframes`):**
-- Let **`take-one` lead** when producing a story-driven brand/launch film that needs creative strategy, script/voiceover, generated cinema plates, and a local review room.
-- Let **`hyperframes` + GSAP lead** when building deterministic HTML/CSS/SVG/real-UI motion graphics, product showcases, typographic edits, and pixel-accurate camera/transition choreography.
-- **Combine them cleanly:** `take-one` owns treatment, cinema plates, and review room; `hyperframes` + GSAP owns deterministic UI/editorial scenes; `ffmpeg` handles grading, muxing, and GitHub compression; `real-sound` + `earshot` owns licensed music, foley, and audio QA.
+## 3. Smooth Real Audio (Never Stitch Tiny Notes)
 
-| Task | Primary Route | Portable Fallback |
-| :--- | :--- | :--- |
-| Flagship demos & launch films | Editorial HTML/CSS/GSAP + `hyperframes` + `ffmpeg` + `take-one` | Standalone timeline HTML + GSAP + CDP + `ffmpeg` |
-| Reference motion cloning | `reanimate` / `reverse-any-video` | `ffmpeg` contact sheets + measured timing trace |
-| Real music, foley & audio QA | `real-sound` + `earshot` | Licensed local audio + `ffmpeg` `ebur128` |
-| Animated README banners & 60 fps SVGs | [references/web-svg-animation.md](references/web-svg-animation.md) + `sardine-readme` | Pure CSS `@keyframes` SVG + `prefers-reduced-motion` |
-| Interactive 16:9 HTML slide decks | [references/presentations.md](references/presentations.md) | Single-file HTML/CSS/JS + print PDF |
+- **Use one real continuous music track matched to the product mood** (calm studio bed, warm acoustic bed, or upbeat continuous track, such as a user-provided track or licensed studio bed extended cleanly with a 120 ms equal-power crossfade on a bar boundary, a gentle dip before the brand reveal, and a `2.0-2.5 s` outro fade-out). Never commit third-party starter-kit `.mp3` files into public repos.
+- **Layer only 5-8 dry `earshot` UI Foley SFX** (`click/trackpad`, `toggle/rocker_on`, `whoosh/airy`, `tap/fingertip`, `stamp/press`, `open/lift`, `camera/shutter`) on the moments that matter. **Never stitch dozens of one-shot synth/drum notes into a choppy fake song.**
+- Master to **`-14.2 LUFS` / `<= -1.0 dBTP` (`0` clipped samples)** via 2-pass FFmpeg `loudnorm` -> `assets/master.wav`, then map single-pass AAC stereo `48 kHz` into the final MP4.
 
-## 4. Core Invariants (Single Source of Truth in References)
+## 4. Build, Encode & 5-Point QA
 
-1. **Deterministic single clock:** Every frame is a pure function `f(t)` of `timeline.json` with local fonts and seeded grain (zero `Date.now()` or unseeded `Math.random()`).
-2. **Zero-cutoff real UI & anti-clutter:** Show real unclipped captures with automated framing checks and zero decorative pills, eyebrow tags, 4-card telemetry grids, tilted 3D flat UI, or `U+2014` em dashes ([references/taste-and-framing.md](references/taste-and-framing.md)).
-3. **Motion physics split:** Landed editorial titles and product UI stay **dead still** while read (`>= 0.5s + 0.3s/word`); continuous subtle idle life belongs strictly to organic SVG illustrations, mascots, and icons.
-4. **Gate 2 Look Proof before 60 fps render:** Pause on full-resolution stills plus passing `scripts/check-framing.mjs` before encoding full video.
-5. **Fresh-eyes decoded-MP4 & real-audio QA:** Verify decoded final-MP4 frames and real licensed audio before delivery ([references/qa-checklist.md](references/qa-checklist.md)).
+```bash
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.local/share/mise/shims:$PATH"
+export HF_HOME="$HOME/.agents/external-repos/earshot/.cache/hf"
+export EARSHOT_THREADS=3
+EARSHOT="${EARSHOT_BIN:-$HOME/.agents/external-repos/earshot/.venv/bin/earshot}"
+EARSHOT_PY="${EARSHOT_PY:-$HOME/.agents/external-repos/earshot/.venv/bin/python}"
+OM_CLI="${OPEN_MOGRAPH_CLI:-$HOME/.gemini/config/skills/open-mograph/scripts/open_mograph_cli.py}"
 
-## 5. Reference & Script Map
+./node_modules/.bin/hyperframes lint
+./node_modules/.bin/hyperframes render --fps 60 --quality high --output out/master.mp4
 
-Load only what the active deliverable needs:
-- **Taste, anti-clutter, capture/framing & hybrid craft:** [references/taste-and-framing.md](references/taste-and-framing.md)
-- **8-phase pipeline & `timeline.json` schema:** [references/video-production.md](references/video-production.md)
-- **60 fps organic SVG, logo & `reanimate` craft:** [references/web-svg-animation.md](references/web-svg-animation.md)
-- **16:9 HTML slide decks:** [references/presentations.md](references/presentations.md)
-- **Executable render, framing & audio QA:** [references/qa-checklist.md](references/qa-checklist.md) (hand off verdict to `sardine-verify`)
-- **Bundled scripts** (run from this skill's installed directory `<sardine-motion-dir>/scripts/`): [scripts/validate-timeline.py](scripts/validate-timeline.py) and [scripts/check-framing.mjs](scripts/check-framing.mjs) (`--serve <project-dir>` for multi-scene HyperFrames compositions)
+ffmpeg -y -i out/master.mp4 -i assets/master.wav \
+  -map 0:v -map 1:a \
+  -vf "scale=in_range=tv:out_range=tv:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p" \
+  -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p \
+  -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -x264-params "colorprim=bt709:transfer=bt709:colormatrix=bt709" \
+  -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart \
+  out/final-1080p60.mp4
 
-**Iron Gate:** Never ship a video, animated banner, or slide deck without running the applicable script/QA gates, inspecting real rendered stills or decoded MP4 frames, and verifying real audio or `prefers-reduced-motion`.
+ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,pix_fmt,color_range,color_space,color_primaries,color_transfer,sample_rate,channels -show_entries format=duration,size -of default=noprint_wrappers=1 out/final-1080p60.mp4
+"$EARSHOT" measure out/final-1080p60.mp4 --json
+"$EARSHOT" critique out/final-1080p60.mp4
+"$EARSHOT_PY" "$OM_CLI" benchmark out/final-1080p60.mp4
+ffmpeg -y -i out/final-1080p60.mp4 -vf "fps=12/<dur>,scale=640:360,tile=4x3" -frames:v 1 out/contact-sheet.png
+```
+
+Verify before delivery:
+1. `hyperframes lint` `0` errors; `1920x1080`, `60/1` fps, `yuv420p`, `color_range=tv`, full `bt709`, `< 10 MB`, `+faststart`.
+2. `0` clipped samples, `-14.0` to `-14.8 LUFS`, `<= -1.0 dBTP`, `earshot critique` `launch-grade` (`0` critical, `0` major). Never replace a smooth continuous studio track with choppy stitched stems just to chase `p_real`.
+3. `open-mograph` `Black flashes: 0`, `Edge bleeds: 0` (calm readable holds are intentional; never add artificial jitter).
+4. Zero stray non-palette hexes, zero serif/italic swaps, zero badges/pills/eyebrows/counters, zero icon ripples, zero jargon, zero em dashes.
+5. Inspect decoded `out/contact-sheet.png` and key beat frames via `read_file`.
+
+## 5. Other Formats
+
+- **Animated README banners & 60 fps SVGs:** [references/web-svg-animation.md](references/web-svg-animation.md)
+- **Interactive 16:9 HTML slide decks:** [references/presentations.md](references/presentations.md)

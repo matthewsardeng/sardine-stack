@@ -1,6 +1,6 @@
 ---
 name: sardine-review
-description: "Tight-repro root-cause debugging loop, two-axis Spec vs Standards/Architecture diff review, performance and security preflight, and formal-comment Ponytail deslop gate."
+description: "Tight-repro debugging loop, two-axis Spec vs Standards/Architecture diff review, performance/security audit, and formal-comment deslop."
 license: MIT
 metadata:
   version: "2.4.0"
@@ -38,12 +38,12 @@ Pin the fixed point (`git diff --merge-base <ref>` + untracked files via `git ls
 
 Present findings under separate `## Spec` and `## Standards & Security` headings with a one-line count and worst finding per axis.
 
-## 3. Mode C: Formal-Comment & Ponytail Pre-Commit Deslop Gate
+## 3. Mode C: Formal-Comment & Pre-Commit Deslop Gate
 
 Run against the branch diff before every commit or PR:
 
 1. **Formal Comment Sweep:** Remove narration restating obvious code, decorative section banners, emojis, AI-slop chatter, stray `TODO`/`FIXME` noise, and comments excusing broken logic or workarounds. Preserve formal open-source public API docstrings, concise non-obvious *why* invariants, machine directives (`eslint-disable`, `@ts-expect-error` with brief reason), Rust `// SAFETY:` proofs, and license headers.
-2. **Ponytail Cut (App Code Only):** Delete dead branches, speculative abstractions, unused helpers/dependencies, redundant defensive checks on trusted internal types, `any` casts, and deep nesting (prefer early returns). Respect `sardine-mode`'s Creative & Motion Craft Exemption: never strip intentional editorial typography, motion libraries, cinema grading, or banner/SVG craft.
+2. **Dead-Code & AI-Slop Cut:** Delete dead branches, speculative abstractions, unused helpers, badge/pill walls, generic card stacks, redundant defensive checks on trusted internal types, `any` casts, and deep nesting (prefer early returns). Preserve intentional human-centered design craft, typography, motion libraries, and banner/SVG craft.
 3. **Deterministic Preflight & Prose Hygiene:** Run `<sardine-review-dir>/scripts/preflight-diff.py` ([scripts/preflight-diff.py](scripts/preflight-diff.py)) to catch `[DEBUG-*]` probes, secret leaks, `.env` files, AI `Co-Authored-By` trailers, and doc em dashes, plus `<sardine-prose-dir>/scripts/check-prose.py --readme <edited-docs>` (`sardine-prose`).
 4. **Clean Ship Gate:** Confirm dedicated feature branch (never push directly to `main`/`master`), zero untracked temporary artifacts or secrets in `git status`, and 100% green lint, typecheck, production build, and `sardine-verify` proof after the final edit.
 

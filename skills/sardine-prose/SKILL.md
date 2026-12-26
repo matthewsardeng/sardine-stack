@@ -1,6 +1,6 @@
 ---
 name: sardine-prose
-description: "Formal, anti-slop technical writing standard with strict no-em-dash discipline for documentation, READMEs, RFCs, changelogs, commits, PRs, and user-facing copy."
+description: "Formal, anti-slop technical writing with zero em dashes for docs, READMEs, RFCs, changelogs, commits, PRs, and copy."
 license: MIT
 metadata:
   version: "1.4.0"

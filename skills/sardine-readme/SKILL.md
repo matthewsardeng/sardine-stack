@@ -1,6 +1,6 @@
 ---
 name: sardine-readme
-description: "Create or polish layman-first, scannable, asset-aware README.md files across apps, libraries, and GitHub profiles with curated flat action buttons, bespoke banner craft, video-only preview embeds, zero AI slop, and zero em dashes."
+description: "Layman-first, scannable README.md files and bespoke banners for apps, libraries, and profiles with flat action buttons and video embeds."
 license: MIT
 metadata:
   version: "2.2.0"
@@ -29,7 +29,7 @@ Author or polish concise, scannable, layman-first `README.md` files grounded in 
 - **Text-first header (when no banner exists):** Start with `# <Project Name>` (or centered logo plus title), followed by a 1-2 sentence plain-English summary naming what the project does and who it helps.
 - **Curated flat action buttons (preferred for top navigation):** Render a single centered row of **up to 5 purposeful flat `shields.io` action buttons** (`?style=flat&logo=...&logoColor=white`) linking to verified high-value destinations (for example: live app CTA, User Guide, Optional Cloud Setup, Third-Party Notices, or Profile contact links). Never pad low-value or redundant links (such as a `LICENSE` button when `## License` exists) just to fill a row. Use the project's primary accent color for the lead CTA and clean charcoal/neutral tones for secondary buttons.
 - **Strict anti-clutter policy:** Ban noisy status/CI/coverage/stars/version/visitor-counter badge walls, GitHub stats card widgets, emoji headings, decorative divider spam, and invented metrics.
-- **Video-only Preview / Demo embeds:** When a demo video is uploaded to GitHub (`https://github.com/user-attachments/assets/...`), place the bare asset URL on its own line under `## Preview` or `## Demo` with **zero redundant static thumbnail or image preview** above or beside it.
+- **Video-only Preview / Demo embeds:** When a demo video is uploaded to GitHub (`https://github.com/user-attachments/assets/...`), place the bare asset URL on its own line under `## Preview` or `## Demo` with **zero redundant static thumbnail or image preview** above or beside it. When asked to upload a demo MP4 for a README embed, encode it under 10 MB (`yuv420p`, `bt709`, `+faststart`), stage it in `browser_sandbox/uploads/`, delegate to the `browser` subagent to upload into a discarded GitHub draft markdown field (such as `/issues/new`, never submitted) to capture the `user-attachments` URL, and commit that URL into `README.md` via PR.
 
 ### Reference Micro-Skeletons (Adapt to Active Repo)
 
