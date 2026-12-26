@@ -1,116 +1,77 @@
 ---
 name: sardine-motion
-description: "Direct, animate, and verify product demos, launch films, animated README banners, SVG/character animations, and HTML slide decks using the local Remotion studio (~/.sardine-motion-studio), the approved Bright Studio 60 fps go-to style, earshot sound design and QA, and ffmpeg finishing."
+description: "60 fps HyperFrames product demos (DOM, SVG, core GSAP), animated banners, SVG motion, HTML decks, continuous audio, and FFmpeg QA."
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "8.1.0"
 ---
 
-# Sardine Motion
+# Sardine Motion (v8.1.0)
 
-Produce crisp, human-centered 60 fps product demos and launch films using the permanent local Remotion studio at `~/.sardine-motion-studio`, matching the approved Lineproof V3 workflow, visual style, typography precision, and `earshot` audio pipeline.
+Build calm, smooth, clutter-free 60 fps product demos in **HyperFrames (pure DOM + SVG + core `gsap.min.js`)** using one unified palette, plain everyday English, real continuous music, sparse UI Foley, and FFmpeg.
 
-## 1. Permanent Local Studio & Companion Stack
+## 1. Non-Negotiable Core Rules
 
-- **Studio root:** `~/.sardine-motion-studio`
-- **Remotion engine:** `~/.sardine-motion-studio/engine/studio` (all `pnpm` and `remotion` commands run here; always pass `--browser-executable=/usr/bin/google-chrome-stable` on Linux and prepend `$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.local/share/mise/shims` to `PATH`).
-- **User style & rules (read first every run):**
-  - `~/.sardine-motion-studio/1 My Style/my-style.md`
-  - `~/.sardine-motion-studio/1 My Style/My Rules.md`
-  - `~/.sardine-motion-studio/1 My Style/VOICE.md`
-  - `~/.sardine-motion-studio/engine/kit/KIT.md` (use existing building blocks before inventing new ones)
-- **Media & project folders:**
-  - Built-in stock/gallery & base music/SFX: `0 What's Inside/` (`public/gallery/`, `public/sounds/`)
-  - Reusable personal assets: `3 My Stuff/` (`engine/STUFF-INDEX.md`)
-  - Reference study only (never embed inside videos): `2 Ideas I Like/` (`engine/library/INDEX.md`)
-  - One folder per video: `4 My Videos/<yyyy-mm-dd Video Name>/` (`Material/`, `Plan.md`, `Preview Pictures/`, `Notes.md`, `<slug>.mp4`)
-- **Companion skills & tools:**
-  - `remotion-best-practices` (Remotion timing, sequences, spring math, rendering)
-  - `remocn` / `desktop-kit` (optional prebuilt Remotion parts and Mac desktop scenes)
-  - `rea-video` / `reverse-engineer-anything` (study pacing and motion of reference videos without copying copyrighted media)
-  - `earshot` (`~/.agents/external-repos/earshot/.venv/bin/earshot`, `HF_HOME=~/.agents/external-repos/earshot/.cache/hf`, `EARSHOT_THREADS=3`) for generating cohesive dry SFX kits and measuring loudness, sync, and critique
-  - `ffmpeg` / `ffprobe` for `bt709` `yuv420p` `+faststart` compression, contact sheets, and decoded-frame verification
-- **License boundary:** Never copy Cash Kali's starter kit files or built-in backgrounds/sounds from `~/.sardine-motion-studio` into public repositories; keep them strictly in the local studio folder and commit only finished rendered videos.
+- **Engine:** Pure GPU-composited **DOM + SVG + core `gsap.min.js`**. Register `window.__timelines["main"] = tl` synchronously. No Remotion, no `video-use`, no `<canvas>` redraws, no GSAP Club plugins.
+- **Smooth transitions only:** Keep each video on one cohesive home canvas (Sunlit Porcelain, Warm Paper, or Matte Obsidian) with overlapping `0.30-0.38 s` GPU `transform` + `opacity` glides. **No full-screen `clip-path` curtains, no per-frame animated `filter: blur()`, and no harsh black/white/red strobe cuts.**
+- **Unified 3-tone palette:** Lock **Light Studio + Obsidian + ONE Brand Accent** (plus neutral grays and one soft tint of that accent). Never add random secondary colors (no stray green, blue, purple, amber, or pink).
+- **Single-font plain English:** Use **`Plus Jakarta Sans` 800** (`-0.04em`) for every headline and highlighted word. Highlight strictly by accent color, soft accent tint, or clean accent underline (zero serif/italic swaps). Use plain everyday words only; ban jargon like `"hiss"`, `"dB floor"`, `"keyframes"`, `"pipeline"`. Reserve `JetBrains Mono` only for URLs or code inside app windows.
+- **Zero clutter & zero bloat:** No decorative badges, pills, eyebrow tags (`CURSOR ENGINE · 60 FPS`, `100% LOCAL`), slide counters (`01/05`), corner reticles, telemetry chips, or boxed URL pills. Every element must earn its space.
+- **Zero app-icon ripples:** Introduce icons with a quiet `scale 0.94 -> 1.0` + `opacity` lockup. Never draw expanding rings, halos, or pulses around app icons.
+- **Zero `U+2014` em dashes** anywhere in copy, notes, or scripts. Verify all platforms, license, and repo URL against the real repository.
 
-## 2. Saved Go-To Style: Bright Studio Product Film
+## 2. Creative Variation Axes (No Two Demos Look Identical)
 
-Default preset: `MY_STYLE.preset = "lineproof"` in `engine/studio/src/system/theme.ts` (for other brands, override only the accent/highlight colors in `theme.ts` while preserving the exact studio lighting, typography, and motion feel).
+Keep Section 1 invariants locked, then pick fresh combinations matched to each product so demos never clone one template:
 
-- **Canvas & lighting:** `1920x1080`, `60 fps` native (`BeatSequence` + `useFrame()` 30-beat-fps clock scaling). Bright sunlit wall (`StudioBg variant="studio"`), frosted `glass-panel-wide-2.jpg` on reveal scenes, pure `#FFFFFF` floating `StudioUiCard` + `ContactShadow` framing real unclipped 2x UI captures and rendered PDF pages.
-- **Typography:**
-  - `Plus Jakarta Sans` 800 for headlines and clean UI labels (`#0A0A0A` ink, `#4A4A4A` secondary text).
-  - `Instrument Serif` italic (`1.08x`) for a single accent emphasis word per headline (`#16A34A` or active project accent).
-  - `JetBrains Mono` for metrics, timestamps, and technical tokens.
-- **Signature blocks (from `engine/studio/src/system/`):**
-  - `Headline` (`typography.tsx`): left-to-right sequential reading order (never delay middle `*accent*` words) using `overflow: clip` and `display: flex; alignItems: baseline` so italic serif words sit flush on the sans baseline.
-  - `Chat` (`blocks.tsx`): pre-reserved fixed top-down row slots (zero `return null` layout shifts), subtle sender labels, smooth typing-pill crossfades, single-line punchy copy.
-  - `WordReveal` (`typography.tsx`, `look="marker"`): trailing space outside highlight span, symmetric mint `#BBF7D0` pill padding, zero `skewX` slant, generous row gap (`lineHeight: 1.44`, `marginBottom: fs * 0.16`).
-  - `Checklist` + `StudioUiCard` + `ContactShadow`: progressive ticks beside real unclipped product UI.
-  - `Sticker`: restrained tilted pill callouts (`accent` emerald or `card` white with accent ink) for key takeaways only.
-  - `Compare`: Before/After cards (old way dims with red `x`; new way lifts with crisp accent border).
-  - `Steps`: locked in place via `enterAt` with single-line labels (`width: 240`, `margin: "0 120px"`).
-  - `StudioCursor` + ripple + spring modal overlay: when demonstrating a button click, measure the button's exact pixel center inside the screenshot, glide a crisp vector cursor to it, animate press scale + expanding accent ripple, and spring the modal in cleanly.
-- **Camera & transitions:** Overlapping 10-beat `SceneTransition` blur-melt cross-dissolves (`opacity`, subtle `blur`, gentle `scale`), subtle `<Camera>` + `<Layer>` 2.5D parallax/push-in keeping real UI above footer captions, and dead-still holds while titles or UI are read. Never use abrupt mid-scene boolean swaps.
-- **Audio signature:**
-  - Calm studio bed (`music-chill.mp3`) with a gentle volume dip before the reveal beat and a `~2.2 s` outro fade-out (`afade=t=out:st=<end-2.2>:d=2.2:curve=qsin`).
-  - Cohesive dry SFX kit generated via `earshot make` (e.g., `receive/cork` chat pop, `tick/wood` UI ticks, `click/trackpad` cursor click, `whoosh/airy` transition sweep, `tap/fingertip` card thump, `open/lift` felt piano brand resolve), measured with `earshot measure --json`, and placed with `CustomSfx` using each file's exact `peak_at` offset.
+- **Home canvas & mood (pick 1):** Sunlit Porcelain (`#FFFFFF` to `#F5F5F3`), Warm Archival Paper (`#F7F5F0`), or Matte Obsidian Darkroom (`#0B0B0E`), paired with the product's single real brand accent.
+- **Opening hook (vary per product):** Relatable UI friction preview (cross-fade to a *static* pre-blurred duplicate layer when showing blur, never tweening `filter: blur()`), short 2-3 bubble conversation, bold single-sentence problem statement, or direct product-in-action cold open.
+- **Proof layouts (mix 2-4 to fit real features, never copy-paste one sequence):** Grounded full-width app window, split 2-column verb + interactive card (headline untouched by inner zoom, cursor locked via `getPointAtLength()`), localized before/after slider, click-to-zoom focus view, simple toggle or state swap, bold tilted impact stamp, or calm 2-card comparison.
+- **Emphasis, pacing & outro variety:** Rotate single-font emphasis (accent color, symmetric soft-tint sweep, or descender-clear underline), vary pacing (`18-24 s` tight launch cut vs `30-40 s` walkthrough), and vary the quiet non-rippled outro (centered lockup, hairline 3-step strip, or split mark + one plain metadata line).
 
-## 3. Mandatory 3-Stop Studio Workflow
+## 3. Smooth Real Audio (Never Stitch Tiny Notes)
 
-1. **Stop 1, Plan (`Plan.md`):**
-   - Create `4 My Videos/<yyyy-mm-dd Video Name>/` (`Material/`, `Preview Pictures/`).
-   - Capture real 2x (`2560x1600`) UI screenshots and 200 dpi PDFs into `Material/`, then copy into `engine/studio/public/videos/<slug>/`.
-   - Write a short plain-English scene list (`8` scenes, `~35-45 s`, simple words, zero `U+2014` em dashes) into `Plan.md`. Wait for user OK if not already approved.
-2. **Stop 2, QC Preview Pictures & 1:1 Crops (Mandatory Before Full Render):**
-   - Build scenes in `engine/studio/src/videos/<slug>/` and register in `src/Root.tsx` at `fps={60}` (`durationInFrames={BEAT_FRAMES * 2}`).
-   - Run `pnpm run typecheck` inside `~/.sardine-motion-studio/engine/studio`.
-   - Render key QC stills (60 fps render frame = `beatFrame * 2`): chat arrival frames (verify zero bubble drift), headline mid-entrance + settled, `WordReveal` settled, transition overlap frame, cursor click contact frame, modal open, compare win, and outro stepper frames.
-   - Generate 1:1 `ffmpeg` crops of headline baseline, `WordReveal` highlighter spacing, and cursor tip contact, and inspect every image via `read_file`. Fix any drift, clipping, orphan wrap, or collision and re-verify before rendering.
-3. **Stop 3, Full 60 fps Render, Audio QA & Decoded-MP4 Verification:**
-   - Render master MP4, master loudness to `-14 LUFS`, apply outro fade + `-0.3 dB` true-peak headroom, verify via `earshot`, export GitHub-ready `< 10 MB` `yuv420p` `bt709` `+faststart` copy, extract a 4x3 contact sheet + decoded key frames from the final MP4, and inspect them via `read_file`.
-   - Save fresh stills to `Preview Pictures/`, update `Notes.md`, and keep prior video versions backed up (`*V1.tsx`, `*V2.tsx`).
+- **Use one real continuous music track matched to the product mood** (calm studio bed, warm acoustic bed, or upbeat continuous track, such as a user-provided track or licensed studio bed extended cleanly with a 120 ms equal-power crossfade on a bar boundary, a gentle dip before the brand reveal, and a `2.0-2.5 s` outro fade-out). Never commit third-party starter-kit `.mp3` files into public repos.
+- **Layer only 5-8 dry `earshot` UI Foley SFX** (`click/trackpad`, `toggle/rocker_on`, `whoosh/airy`, `tap/fingertip`, `stamp/press`, `open/lift`, `camera/shutter`) on the moments that matter. **Never stitch dozens of one-shot synth/drum notes into a choppy fake song.**
+- Master to **`-14.2 LUFS` / `<= -1.0 dBTP` (`0` clipped samples)** via 2-pass FFmpeg `loudnorm` -> `assets/master.wav`, then map single-pass AAC stereo `48 kHz` into the final MP4.
 
-## 4. Exact Command Reference
+## 4. Build, Encode & 5-Point QA
 
 ```bash
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.local/share/mise/shims:$PATH"
 export HF_HOME="$HOME/.agents/external-repos/earshot/.cache/hf"
 export EARSHOT_THREADS=3
-EARSHOT="$HOME/.agents/external-repos/earshot/.venv/bin/earshot"
-STUDIO="$HOME/.sardine-motion-studio/engine/studio"
+EARSHOT="${EARSHOT_BIN:-$HOME/.agents/external-repos/earshot/.venv/bin/earshot}"
+EARSHOT_PY="${EARSHOT_PY:-$HOME/.agents/external-repos/earshot/.venv/bin/python}"
+OM_CLI="${OPEN_MOGRAPH_CLI:-$HOME/.gemini/config/skills/open-mograph/scripts/open_mograph_cli.py}"
 
-# 1. Typecheck & QC still (frame = beatFrame * 2 at 60 fps)
-(cd "$STUDIO" && pnpm run typecheck)
-(cd "$STUDIO" && ./node_modules/.bin/remotion still <CompId> out/qc.png --frame=<N> --browser-executable=/usr/bin/google-chrome-stable --log=error)
+./node_modules/.bin/hyperframes lint
+./node_modules/.bin/hyperframes render --fps 60 --quality high --output out/master.mp4
 
-# 2. Full 60 fps master render & loudness mastering
-(cd "$STUDIO" && ./node_modules/.bin/remotion render <CompId> "../../4 My Videos/<Folder>/<slug>.mp4" --browser-executable=/usr/bin/google-chrome-stable --crf=19 --pixel-format=yuv420p --log=error)
-(cd "$STUDIO" && node scripts/master.mjs "../../4 My Videos/<Folder>/<slug>.mp4")
+ffmpeg -y -i out/master.mp4 -i assets/master.wav \
+  -map 0:v -map 1:a \
+  -vf "scale=in_range=tv:out_range=tv:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p" \
+  -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p \
+  -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -x264-params "colorprim=bt709:transfer=bt709:colormatrix=bt709" \
+  -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart \
+  out/final-1080p60.mp4
 
-# 3. Outro fade + true yuv420p bt709 faststart web copy (< 10 MB for GitHub)
-ffmpeg -y -i "<mastered.mp4>" \
-  -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" \
-  -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
-  -af "afade=t=out:st=<dur-2.2>:d=2.2:curve=qsin,volume=-0.3dB" -c:a aac -b:a 192k \
-  -movflags +faststart "<dest.mp4>"
-
-# 4. Audio QA (require 0 clipped samples, ~-14 to -14.6 LUFS, launch-grade)
-"$EARSHOT" measure --json "<dest.mp4>"
-"$EARSHOT" timeline "<dest.mp4>" --cues cues.json --detail low
-"$EARSHOT" critique "<dest.mp4>" --fast
-
-# 5. Stream probe & decoded contact sheet
-ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,nb_frames,duration,sample_rate,channels -of default=noprint_wrappers=1 "<dest.mp4>"
-ffmpeg -y -i "<dest.mp4>" -vf "fps=12/<dur>,scale=640:-1,tile=4x3:padding=8:margin=8:color=0xEEEEEE" -frames:v 1 -update 1 /tmp/contact-sheet.png
+ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,pix_fmt,color_range,color_space,color_primaries,color_transfer,sample_rate,channels -show_entries format=duration,size -of default=noprint_wrappers=1 out/final-1080p60.mp4
+"$EARSHOT" measure out/final-1080p60.mp4 --json
+"$EARSHOT" critique out/final-1080p60.mp4
+"$EARSHOT_PY" "$OM_CLI" benchmark out/final-1080p60.mp4
+ffmpeg -y -i out/final-1080p60.mp4 -vf "fps=12/<dur>,scale=640:360,tile=4x3" -frames:v 1 out/contact-sheet.png
 ```
 
-## 5. Non-Video Surfaces & References
+Verify before delivery:
+1. `hyperframes lint` `0` errors; `1920x1080`, `60/1` fps, `yuv420p`, `color_range=tv`, full `bt709`, `< 10 MB`, `+faststart`.
+2. `0` clipped samples, `-14.0` to `-14.8 LUFS`, `<= -1.0 dBTP`, `earshot critique` `launch-grade` (`0` critical, `0` major). Never replace a smooth continuous studio track with choppy stitched stems just to chase `p_real`.
+3. `open-mograph` `Black flashes: 0`, `Edge bleeds: 0` (calm readable holds are intentional; never add artificial jitter).
+4. Zero stray non-palette hexes, zero serif/italic swaps, zero badges/pills/eyebrows/counters, zero icon ripples, zero jargon, zero em dashes.
+5. Inspect decoded `out/contact-sheet.png` and key beat frames via `read_file`.
 
-- **Studio production steps:** [references/video-production.md](references/video-production.md)
-- **Go-to style, framing & typography rules:** [references/taste-and-framing.md](references/taste-and-framing.md)
-- **Executable render & audio QA checklist:** [references/qa-checklist.md](references/qa-checklist.md)
-- **Animated README banners & 60 fps SVGs:** [references/web-svg-animation.md](references/web-svg-animation.md) + `sardine-readme`
+## 5. Other Formats
+
+- **Animated README banners & 60 fps SVGs:** [references/web-svg-animation.md](references/web-svg-animation.md)
 - **Interactive 16:9 HTML slide decks:** [references/presentations.md](references/presentations.md)
-- **Bundled portable helpers** (when working outside Remotion): [scripts/validate-timeline.py](scripts/validate-timeline.py) and [scripts/check-framing.mjs](scripts/check-framing.mjs)
-
-**Iron Gate:** Never deliver a video without passing `tsc --noEmit`, inspecting full-res QC stills and 1:1 typography/cursor crops before rendering, verifying decoded frames from the final encoded MP4, and confirming measured `earshot` loudness, sync, and critique metrics.

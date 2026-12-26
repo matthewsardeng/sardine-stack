@@ -6,3 +6,6 @@ Thumbs.db
 .antigravity/
 *.log
 *.tmp
+backups/
+__pycache__/
+*.pyc

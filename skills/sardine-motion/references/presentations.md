@@ -6,7 +6,7 @@ Build calm, legible, zero-dependency 16:9 HTML slide decks that present smoothly
 
 - **Single self-contained file:** Author as one portable `.html` file (inline CSS/JS, local relative assets only if needed) unless the project already uses a slide framework.
 - **16:9 viewport-scaled stage:** Design on a `1920x1080` logical canvas scaled cleanly to fit any viewport with zero scrollbars and zero horizontal overflow (`overflow: hidden` in presentation mode).
-- **Token inheritance:** Inherit `sardine-design` Tactile Paper tokens by default (crisp paper or dark charcoal stage, `1px` hairlines, restrained accent, zero decorative glows or badge walls), or override with the project's brand palette.
+- **Token inheritance:** Inherit `sardine-design` Airy Editorial tokens by default (crisp paper or dark charcoal stage, `1px` hairlines, restrained accent, zero decorative glows or badge walls), or override with the project's brand palette.
 
 ## 2. Navigation & Presenter Ergonomics
 

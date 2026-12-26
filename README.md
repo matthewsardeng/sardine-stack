@@ -8,21 +8,23 @@ Portable agent skills for software engineering, UI design, motion graphics, veri
 | :--- | :--- | :--- |
 | [sardine-mode](skills/sardine-mode/SKILL.md) | Automatic (core workflow) | Default engineering workflow: keeps app diffs small (with a creative-craft exemption), tests behavior first, blocks shortcuts, optimizes context without model hardcoding, and routes to specialist skills. |
 | [sardine-design](skills/sardine-design/SKILL.md) | UI, CSS, or PDF work | Designs clean, accessible web UIs and printable A4 PDFs with zero visual clutter. |
-| [sardine-motion](skills/sardine-motion/SKILL.md) | Videos, banners, animations, or decks | Directs and verifies launch films, demos, animated README banners, SVG animations, and HTML decks with editorial taste, zero-cutoff framing, and real audio QA. |
+| [sardine-motion](skills/sardine-motion/SKILL.md) | Videos, banners, animations, or decks | Builds 60 fps HyperFrames product demos (pure DOM + SVG + core GSAP), animated README banners, SVG motion, and HTML decks with continuous audio and FFmpeg mastering. |
 | [sardine-verify](skills/sardine-verify/SKILL.md) | Tests or proving a change | Proves changes work against the real built app, API, binary, banner, or video before claiming done. |
 | [sardine-review](skills/sardine-review/SKILL.md) | Debugging or PR review | Debugs hard bugs from a tight repro, reviews diffs for spec and security issues, and strips AI slop. |
 | [sardine-prose](skills/sardine-prose/SKILL.md) | Docs, RFCs, or prose cleanup | Keeps docs, RFCs, and copy clear, factual, audience-appropriate, and free of AI filler or em dashes. |
 | [sardine-readme](skills/sardine-readme/SKILL.md) | Creating or polishing a README | Writes or polishes layman-first `README.md` files and bespoke banners for apps, libraries, and GitHub profiles. |
 | [sardine-github](skills/sardine-github/SKILL.md) | Git commits, PRs, or GitHub actions | Manages branches, commits, PRs, issues, releases, and repo metadata safely with zero AI slop. |
+| [sardine-launch](skills/sardine-launch/SKILL.md) | Starting a new project or roadmap | Guides idea intake, visual storyboard approval, private repo bootstrap, `state.json`, Milestone Cards, and a repeatable Loop Prompt with Draft PR gates. |
 
 Skill dependencies:
 
-- `sardine-mode` routes into all 7 specialist skills.
+- `sardine-mode` routes into all 8 specialist skills.
 - `sardine-design` hands off to `sardine-verify`.
 - `sardine-motion` hands off media and deck checks to `sardine-verify` and inherits `sardine-design` tokens for HTML decks.
 - `sardine-review` references `sardine-verify`, `sardine-prose`, and `sardine-github` in its pre-commit gate.
 - `sardine-readme` builds on `sardine-prose`.
 - `sardine-github` builds on `sardine-prose` and `sardine-review`.
+- `sardine-launch` integrates `sardine-mode`, `sardine-design`, `sardine-verify`, `sardine-review`, `sardine-prose`, and `sardine-github`.
 
 ## Bundled Scripts (Zero Dependencies)
 
@@ -33,6 +35,7 @@ Skill dependencies:
 | [render-banner.mjs](skills/sardine-readme/scripts/render-banner.mjs) | Audits README SVG banners for GitHub CSP safety and renders light, dark (`#0d1117`), and reduced-motion PNGs. |
 | [validate-timeline.py](skills/sardine-motion/scripts/validate-timeline.py) | Validates `timeline.json` durations, gaps/overlaps, cue bounds, and static-hold thresholds. |
 | [check-framing.mjs](skills/sardine-motion/scripts/check-framing.mjs) | Runs zero-dep CDP framing audits (`--serve` multi-scene iframe support, scrollbars, clipping, broken images, remote fonts, face clearance). |
+| [validate-roadmap.py](skills/sardine-launch/scripts/validate-roadmap.py) | Validates `docs/roadmap/state.json`, dependency graphs, disjoint parallel `files_owned` boundaries, and referenced milestone cards. |
 
 ## Install
 

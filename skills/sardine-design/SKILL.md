@@ -1,61 +1,61 @@
 ---
 name: sardine-design
-description: "Reversible Tactile Paper UI and formal A4 print/PDF design system: domain presets, WCAG 2.2 AA accessibility, composite-only micro-interactions, and anti-slop visual craft."
+description: "Airy Editorial daylight UI and A4 print/PDF baseline: unboxed hairlines, monochrome headers, vector charts, zero status dots, WCAG 2.2 AA."
 license: MIT
 metadata:
-  version: "2.4.0"
+  version: "4.0.0"
 ---
 
 # Sardine Design
 
-Craft calm, tactile, accessible web UIs and printable A4 PDF documents built on reversible `:root` tokens, crisp `1px` hairlines, and zero decorative AI slop.
+Craft calm, architectural, accessible daylight web/desktop UIs and formal A4 printable PDF documents using **Airy Editorial Precision (`airy-editorial`)**: porcelain canvas, darker-white hairline-divided utility bands, bold monochrome display headers, detailed daylight vector graphs, proportional pipeline diagrams, and **zero blinking or static circular status/bullet dots**.
 
-## 1. Reversible Base & Customization Intake
+## 1. Companion Pairing & Intake
 
-- **Reversible foundation, not a rigid skin:** Never ship identical-looking apps across unrelated domains.
-- **Customization Intake (new apps/sites/documents):** Unless a visual direction or existing brand system is already locked, ask concisely on 3 choices (offering defaults for speed):
-  1. **Aesthetic Direction / Preset:** *Tactile Paper* (default utilitarian), *Editorial Ink* (serif-led reading), *Technical Blueprint* (dense console/data), *Swiss Monochrome* (formal/executive), *Obsidian Studio* (dark-first precision tools), or custom brand.
-  2. **Surface & Accent:** Light, Dark, or Both + primary accent hue.
-  3. **Typography & Density:** System sans/mono vs serif display; focused single-column vs dense workspace vs A4 print document.
-- **Existing repos with locked brands:** Preserve the project's established palette, tokens, and styling stack. Accessibility, keyboard operation, contrast, `prefers-reduced-motion`, zero overflow, and `CLS = 0` (Sections 5-6) remain non-negotiable.
-- **Reference files (load on demand):**
-  - Base tokens & invariants: [references/tactile-paper-tokens.css](references/tactile-paper-tokens.css)
-  - Domain presets & WCAG overrides: [references/aesthetic-presets.md](references/aesthetic-presets.md)
+- **Optional companion skills (when installed):** `better-interface` (cross-discipline UI audit) or `impeccable` (deep visual redesign/critique).
+- **Customization Intake (new projects):** Unless a brand system or reference is given, align concisely on: (1) Preset (`airy-editorial` default, or opt-in preset), (2) Theme scope (Light, Dark, Dual) + brand accent, (3) Offline bundled fonts & uniform icon style.
+- **References (load on demand):**
+  - Token starter: [references/tactile-paper-tokens.css](references/tactile-paper-tokens.css)
+  - Presets & contrast rules: [references/aesthetic-presets.md](references/aesthetic-presets.md)
   - Formal A4 print/PDF starter: [references/document-template.html](references/document-template.html)
 
-## 2. Token Architecture & Surface Roles
+## 2. Surface-Mode Routing & `airy-editorial` Rules
 
-Define all colors, radii, and typefaces in `:root` / `[data-preset]` tokens (exact values in `references/tactile-paper-tokens.css` and `references/aesthetic-presets.md`):
-- **Neutral surface ladder:** `--canvas`, `--panel`, `--panel-sunken`, `--ink`, `--ink-muted`, `--hairline`, `--hairline-strong` across light, dark, and optional pure-black OLED standby modes.
-- **Platform-native cool dark (GitHub banners/assets):** Use `#0d1117` canvas, `#30363d` hairline, `#f0f6fc` ink, and `#8b949e` muted ink so embedded assets blend naturally with GitHub dark mode.
-- **Charcoal contrast blocks & single accent:** Use flat `--stage` charcoal blocks for terminal/code panels without glows. Pair bright accent fills on light paper with `1px solid var(--accent-border)` or a dark `--stage` backdrop so non-text UI contrast stays `>= 3:1` (WCAG 2.2 AA). Reserve semantic danger and success hues strictly for meaning.
-- **Geometry & typography:** Crisp `1px` hairlines over muddy drop shadows; concentric radii (`--radius-inner` -> `--radius-sheet`); calm focused measure (`max-width: 720px` for focused tools); progressive disclosure via sheets (`max-height: 90dvh`, `overscroll-behavior: contain`, `contain: layout paint`); system sans/mono default, `tabular-nums` on numbers/dates, `text-wrap: balance` on headings, sentence-case microcopy.
+Pick the layout architecture that fits the product's primary task:
+- **`Persuade` (websites & launches):** `#FFFFFF` top nav -> **centered single-spine editorial hero** (avoid awkward asymmetric splits) -> full-width unboxed precision vector chart between `1px` rules -> unboxed proportional pipeline & ledger bands.
+- **`Operate` (desktop apps & utilities):** **`#FFFFFF` top tab navigation bar (no left sidebar unless requested)** -> unboxed `#F7F8FA` hairline-divided KPI strip -> full-width `#FCFBF9` precision chart -> unboxed `#F7F8FA` 16-tick status footer.
+- **`Experience` (canvas-first creative/3D/media):** Let the live artifact fill `100vw x 100vh`; keep controls tucked into lightweight floating popovers.
 
-## 3. Formal & Print Documents (HTML -> PDF)
+### Core Visual Rules (D5 `airy-editorial`)
+- **Porcelain daylight palette:** Primary canvas `#FCFBF9`, header and physical A4 sheets `#FFFFFF`, subtle darker-white utility bands `#F7F8FA`, staging backdrop behind elevated A4 paper `#F2F3F5`, ink `#0F172A`, secondary `#475569`, hairlines `#E2E8F0`/`#CBD5E1`, brand accent `#0B7A6E`. Semantic emerald (`#16A34A`), amber (`#D97706`), and crimson (`#DC2626`) belong **strictly inside data, charts, and fault states**.
+- **Unboxed hairline architecture:** Replace nested rounded card boxes with crisp `1px` horizontal and vertical structural rules directly on `#FCFBF9`/`#F7F8FA`. Reserve a single soft offset shadow **exclusively for elevated physical document/A4 sheets** (`0 22px 48px -18px rgba(15,23,42,0.16), 0 2px 6px rgba(15,23,42,0.05)`).
+- **Bold monochrome display headers:** Bundle `Plus Jakarta Sans` (`700-800`, `-0.03em` to `-0.04em` tracking) offline via `@fontsource-variable/plus-jakarta-sans`. Keep headers **strictly monochrome** (no colored highlight words, no italic serif swaps, no gradient text). Reserve `JetBrains Mono` (`tabular-nums`) for telemetry values, hashes, CLI commands, and URLs.
+- **Detailed daylight graphs & diagrams:** Build full-width vector charts with subtle `4-6%` `HIGH/SLOW/FAST` washes, calibrated Y-axis ticks, dashed rules, shaded incident bands, curve-locked peak callout leaders, proportional latency/watt bars in pipelines, strikethrough-to-masked redaction ledgers, and 16-tick segmented meters.
+- **Zero circular status or bullet dots:** Never place blinking or static circular indicator dots next to titles, brand names, nav items, or ledger/hash lists (no `• Live` dots, no colored circle bullets). Communicate state using crisp text labels, tabular alignment, inline `#`/`seq` indexes, uniform geometric icons, or thin hairline rules.
 
-Start from [references/document-template.html](references/document-template.html) for specs, handover packs, or reports:
-- **Pure-white A4 page:** `#ffffff` `.page` (`@page { size: A4; margin: 0; }`, `794px x 1123px`, `-webkit-print-color-adjust: exact`), stacking responsively below `840px`.
-- **Header & footer contract:** Left brand/project name + right 2-column tabular metadata grid (`Document`, `Version`, `Date`); pinned footer (`margin-top: auto`, `1px` top hairline, attribution, reference/URL, `page / total`).
-- **Structural blocks & pagination:** Plain-text context line, bold `h1` + concise lede (`<= 60ch`), tabular metrics strip, `[1]` numbered section badges, 2-column hairline KV lists, 3-step setup strips, and flat charcoal terminal blocks (zero fake macOS dots). Edit copy for density rather than shrinking type; verify rendered A4 PDF output.
+## 3. Elevation, Tokens & Anti-Slop Floor
 
-## 4. Anti-Slop Visual Floor (App UI & Print Documents)
+- **Centralized tokens:** Define all colors, surfaces, borders, radii, shadows, and typography as `:root` CSS custom properties.
+- **Zero AI-template clichés:** No dark obsidian defaults on daylight tools, no neon blur orbs, no decorative gradient text or gradient washes, no fake macOS three-dot code headers, no emoji-as-icons, no `3px` one-sided accent stripes on rounded cards, no colored headline words, no italic serif gimmick words, no circular status/bullet dots, no invented metrics, and zero `U+2014` em dashes.
+- **Plain-English purposeful UI:** Every band, chart, and label answers a real user question (sentence-case, 1-2 word button labels).
+- **Platform-native GitHub dark assets:** Use `#0d1117` canvas, `#30363d` hairline, `#f0f6fc` ink, `#8b949e` muted.
 
-- **Zero decorative gradients, glow orbs, or background halos** (`linear-gradient`, `radial-gradient`, `conic-gradient`) on app UI or print documents. (Film lighting, color grading curves, and studio camera lighting in rendered videos belong to `sardine-motion`.)
-- **Zero status-dot clutter, fake window chrome, or badge walls:** No blinking/static dots before section headers, no three-dot macOS code headers, no ALL-CAPS micro-labels (`text-transform: uppercase`), no eyebrow fluff, no emoji-as-icons, no card-inside-card nesting, and no invented metrics or logo walls.
-- **Token-only styling & native platform first:** No hardcoded color/`font-family` literals past `:root` and no inline `style=` overrides in templates. Prefer `<dialog>`, `<details>`, and CSS Grid/Flex over wrapper libraries; query Baseline guidance via `pnpm dlx modern-web-guidance@latest search "<topic>"` when needed.
+## 4. Formal & Print Documents (HTML -> PDF)
 
-## 5. Accessibility, Forms, State & Performance
+Start from [references/document-template.html](references/document-template.html):
+- **Pure-white A4 page:** `#ffffff` `.page` (`@page { size: A4; margin: 0; }`, `794px x 1123px`, `-webkit-print-color-adjust: exact`), stacking below `840px`.
+- **Header & footer contract:** Left brand/project + right 2-column tabular metadata (`Document`, `Version`, `Date`); pinned footer (`margin-top: auto`, `1px` top hairline, attribution, URL, `page / total`).
+- **Structure:** Context line, bold `h1` + lede (`<= 60ch`), tabular metrics strip, `[1]` section badges, 2-column hairline KV lists, daylight incident chart, flat light code/script blocks.
 
-- **WCAG 2.2 AA:** `--touch-target: 44px` minimum; `>= 4.5:1` body contrast (`>= 3:1` large text/controls); instant `2px solid var(--focus-ring)` `:focus-visible` (`outline-offset: 2px`); `scroll-padding-block-start` for sticky headers; never convey state by color or motion alone.
-- **Full keyboard operation:** Every pointer flow works via `Tab`, `Enter`/`Space`, and `Escape`; closing any sheet/dialog restores focus to its trigger.
-- **Layout & perf:** `overflow-x: clip`, `100dvh`, `env(safe-area-inset-*)`, logical CSS properties, zero horizontal overflow at `360px`, `1280px`, and `200%` zoom, native `autocomplete`, inline validation, async submit lock, no-flash theme init, explicit media dimensions (`CLS = 0`), and virtualization above `100` rows.
+## 5. Accessibility, Desktop Ergonomics & Performance
 
-## 6. Tactile Composite-Only Motion
+- **WCAG 2.2 AA:** `>= 44px` interactive targets; `>= 4.5:1` text contrast (`>= 3:1` large text & UI controls); `2px solid var(--focus-ring)` `:focus-visible` (`outline-offset: 2px`); never convey state by color or motion alone.
+- **Keyboard & focus:** Full `Tab`, `Enter`/`Space`, arrow, and `Escape` operation; closing dialogs restores trigger focus.
+- **Native Desktop WebView:** `user-select: none` and `-webkit-user-drag: none` on chrome/nav/buttons/SVGs; `user-select: text` on inputs, `<pre>`, `<code>`, and `[data-selectable="true"]`; guard accidental zoom and non-editable context menus.
+- **Responsive & fast:** `overflow-x: clip`, `100dvh`, `env(safe-area-inset-*)`, zero overflow at `360px` and `1280px`, `CLS = 0`, explicit media dimensions, inline validation, virtualize `> 100` rows.
 
-- Animate ONLY `transform` and `opacity` (never `transition: all`, `width`, `height`, `top`, `left`); `160ms` press feedback (`scale(0.97)`), `180-280ms` fades/sheets.
-- Gate hover rules in `@media (hover: hover) and (pointer: fine)` and zero durations/transforms under `@media (prefers-reduced-motion: reduce)`.
-- Route product demos, launch videos, animated banners, SVG/character motion, and HTML slide decks to `sardine-motion`.
+## 6. Composite Motion & Verification Handoff
 
-## 7. Verification Handoff
-
-Hand off every UI and document build to `sardine-verify` to confirm `1280x800` + `360px` zero overflow (or exact A4 fit), anti-slop compliance, WCAG 2.2 AA keyboard checks, and real screenshot/PDF inspection.
+- Animate only `transform` and `opacity` (plus lightweight color/border transitions; never `transition: all`, `width`, `height`, `top`, `left`): `140-160ms` press (`scale(0.98)`), `180-260ms` fades/sheets. Gate hovers inside `@media (hover: hover) and (pointer: fine)` and honor `@media (prefers-reduced-motion: reduce)`.
+- Route launch films, animated banners, SVG motion, and slide decks to `sardine-motion`.
+- Hand off every UI/PDF build to `sardine-verify` for `1280x800` + `360px` overflow checks, contrast verification, keyboard/focus restoration, and visual screenshot/PDF inspection.

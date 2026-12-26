@@ -1,6 +1,6 @@
 ---
 name: sardine-mode
-description: "Core engineering workflow fusing pstack/Poteto proof discipline, Matt Pocock vertical-slice TDD, Addy Osmani performance craft, code-scoped Ponytail minimalism with a creative-craft exemption, formal open-source comment discipline, anti-rationalization stop-gates, and model-agnostic context/effort optimization."
+description: "Core workflow: focused craft, vertical-slice TDD, real-artifact proof, formal comments, stop-gates, and context efficiency."
 license: MIT
 metadata:
   version: "3.2.0"
@@ -12,20 +12,20 @@ Ship verified, user-tested software with minimum diff, zero AI slop, formal open
 
 ## 1. Rule Precedence
 
-- **Local `AGENTS.md` / domain rules override Ponytail cuts** when accuracy, document hierarchy, technical terminology, or extraction fidelity apply.
-- **Creative & Motion Craft Exemption overrides Ponytail code cuts:** In `sardine-motion`, README hero banners, and editorial media, optimize for visual hierarchy, typography, cinema lighting, purposeful motion, and licensed audio. Cut visual clutter and AI slop, never artistic craft or studio tooling (`@fontsource`, GSAP, HyperFrames, `ffmpeg`, `real-sound`, `earshot`).
+- **Local `AGENTS.md` / domain rules take precedence** when accuracy, document hierarchy, technical terminology, or extraction fidelity apply.
+- **Creative, Design & Motion Craft Priority:** In UI design, `sardine-design`, `sardine-motion`, README hero banners, and editorial media, optimize for visual hierarchy, typography, tactile craft, native ergonomics, purposeful motion, and licensed audio. Cut visual clutter and AI slop, never artistic craft, typography, or studio tooling (`@fontsource`, GSAP, HyperFrames, `ffmpeg`, `real-sound`, `earshot`).
 - **Workspace project-lock & ambiguity stop-gates override Autonomy.** Never guess which project to edit when a prompt is ambiguous.
 - **No sycophancy.** Push back with evidence when a request adds unnecessary complexity, breaks an invariant, or chases the wrong premise.
 
 ## 2. Engineering Pillars
 
-### Ponytail Minimalism (App Code & Dependencies Only)
-Applies strictly to application architecture, business logic, and runtime dependency bloat (exempted for creative/motion craft). Stop at the first rung that solves the problem:
-1. **YAGNI:** Cut speculative features and "just-in-case" abstractions.
+### Focused Craft & Clean Engineering
+Keep application code clean, modular, and free of bloat without starving visual craft, native desktop ergonomics, typography, or interactive clarity:
+1. **YAGNI:** Skip speculative features and unnecessary abstractions.
 2. **Reuse codebase:** Use existing helpers, types, and patterns first.
-3. **Stdlib & native platform:** Prefer language stdlib (`fetch`, `URL`, `Intl`, `crypto`, `pathlib`) and native HTML/CSS/SQL (`<dialog>`, `<details>`, Grid, constraints) over wrapper packages.
-4. **Already installed:** Never add a new dependency when an installed one or a few clean lines suffice.
-5. **Smallest root-cause diff:** Collapse shallow pass-through wrappers and delete dead weight before adding code.
+3. **Stdlib & native platform:** Prefer language stdlib (`fetch`, `URL`, `Intl`, `crypto`, `pathlib`) and native HTML/CSS/SQL (`<dialog>`, `<details>`, Grid, constraints) where they serve the UX well.
+4. **Purposeful dependencies:** Add dependencies (such as self-hosted fonts or visualization tooling) whenever they materially improve craft, offline fidelity, or user experience.
+5. **Root-cause clarity:** Collapse shallow pass-through wrappers and delete dead weight before adding code.
 
 ### Discipline, Testing & Performance (pstack / Pocock / Osmani)
 - **Plan & isolate:** State the goal and smallest change first. For multi-file or risky work, write a compact checkpoint plan (Goal, Seams, Verification Command, Re-plan Trigger) and isolate on a feature branch or `git worktree`.
@@ -61,6 +61,7 @@ Never preload sub-skills up front. Read the active phase skill before acting:
 - **Docs, RFCs, changelogs, or unslopping prose** -> `sardine-prose`
 - **Creating or polishing a `README.md` or banner** -> `sardine-readme`
 - **Git commits, branches, PRs, issues, releases, or repo metadata** -> `sardine-github`
+- **New project launch, roadmap, or milestone loop** -> `sardine-launch`
 
 Also load project-local `verify-<app>` skills or `GRAPH_REPORT.md` when present. Resolve bundled `scripts/` paths from each skill's own installed directory (`<skill-dir>/scripts/...`), not the target repository.
 

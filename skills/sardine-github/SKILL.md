@@ -1,6 +1,6 @@
 ---
 name: sardine-github
-description: "Git and GitHub workflow discipline covering branches, atomic commits, PRs, reviews, issues, releases, repo About/topics metadata, and draft-first safety gates with zero AI slop and zero em dashes."
+description: "Git and GitHub discipline: branches, atomic commits, PRs, reviews, issues, releases, repo metadata, and draft-first safety gates."
 license: MIT
 metadata:
   version: "1.4.0"
