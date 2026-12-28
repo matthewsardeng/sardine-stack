@@ -1,12 +1,12 @@
-# Aesthetic Presets & Contrast Contract (`sardine-design` v4.0.0)
+# Aesthetic Presets & Contrast Contract (`sardine-design` v5.1.0)
 
-Override `:root` tokens to fit the product domain while keeping WCAG 2.2 AA contrast and anti-slop discipline. Default is **`airy-editorial`** (D5 Airy Editorial Precision: porcelain daylight canvas, unboxed hairline bands, top-tab app nav, zero circular status/bullet dots).
+Override `:root` tokens to fit the product domain while keeping WCAG 2.2 AA contrast and anti-slop discipline. Default is **`airy-editorial`** (v5.1 Solid High-Contrast: pure `#FFFFFF` light / `#0A0A0A` dark ground, crisp `1px` hairlines, hover-only `#F4F4F5` shifts, zero circular status/bullet dots).
 
 ## Domain-Grounding Guide
 
 | Product Domain | Preset | Fonts | Surface Pattern |
 | :--- | :--- | :--- | :--- |
-| Daylight apps, telemetry, launches (Default) | **Airy Editorial** | `Plus Jakarta Sans` + `JetBrains Mono` | `#FCFBF9` porcelain, `#F7F8FA` hairline bands, top tabs, elevated A4 paper |
+| Daylight apps, telemetry, launches (Default) | **Airy Editorial** | `Plus Jakarta Sans` + `JetBrains Mono` | Solid `#FFFFFF` ground, `#09090B`/`#3F3F46` ink, `#F4F4F5` hover-only shift |
 | Card-framed daylight tools (opt-in) | Airy Studio | `Plus Jakarta Sans` + `JetBrains Mono` | `#FFFFFF`/`#F9FAFC` framed light cards |
 | Alternating dark/paper launches (opt-in) | Obsidian Paper | `Plus Jakarta Sans` + `JetBrains Mono` | Alternating `#0D0E0D` obsidian & `#F5F4F0` paper (`sardine-motion` look) |
 | Hardware-calm utilities (opt-in) | Tactile Instrument | `Bricolage Grotesque` + `Figtree` + `IBM Plex Mono` | Slim charcoal rail + hairline panels |
@@ -16,30 +16,31 @@ Override `:root` tokens to fit the product domain while keeping WCAG 2.2 AA cont
 ## WCAG-Verified Token Overrides
 
 ```css
-/* Default: airy-editorial v4.0.0 (D5 Airy Editorial Precision) */
+/* Default: airy-editorial v5.1.0 (Solid High-Contrast) */
 :root,
 :root[data-preset='airy-editorial'] {
-  --canvas: #fcfbf9;
+  --canvas: #ffffff;
   --panel: #ffffff;
-  --panel-sunken: #f7f8fa;
-  --paper-stage: #f2f3f5;
-  --ink: #0f172a;
-  --ink-muted: #475569;
-  --ink-subtle: #64748b;
-  --hairline: #e2e8f0;
-  --hairline-strong: #cbd5e1;
+  --panel-sunken: #ffffff;
+  --surface-hover: #f4f4f5;
+  --paper-stage: #f4f4f5;
+  --ink: #09090b;
+  --ink-muted: #3f3f46;
+  --ink-subtle: #52525b;
+  --hairline: #e4e4e7;
+  --hairline-strong: #d4d4d8;
   --accent: #0b7a6e;
   --accent-hover: #09645a;
   --accent-soft: #ecf8f6;
-  --accent-ink: #09645a;
+  --accent-ink: #085c53;
   --accent-on: #ffffff;
-  --data-ok: #16a34a;
+  --data-ok: #15803d;
   --data-ok-soft: #f0fdf4;
-  --data-warn: #d97706;
+  --data-warn: #b45309;
   --data-warn-soft: #fffbeb;
-  --data-danger: #dc2626;
+  --data-danger: #b91c1c;
   --data-danger-soft: #fef2f2;
-  --shadow-paper: 0 22px 48px -18px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-paper: 0 22px 48px -18px rgba(9, 9, 11, 0.16), 0 2px 6px rgba(9, 9, 11, 0.05);
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 }
@@ -112,3 +113,4 @@ Override `:root` tokens to fit the product domain while keeping WCAG 2.2 AA cont
 - **Monochrome headers:** Solid `--ink` (`#0F172A`), weight `700-800`, `-0.03em` to `-0.04em` tracking. Reserve semantic colors (`--data-ok`, `--data-warn`, `--data-danger`) strictly for charts, proportional bars, ticks, and metric deltas.
 - **Daylight chart washes:** Keep threshold zone bands subtle (`4-6%` opacity on `#FCFBF9`/`#FFFFFF`) with crisp `#CBD5E1` dashed rules, `#0F172A` axis baseline, `>= 4.5:1` axis labels, and explicit text labels on states.
 - **Physical paper exception:** Reserve `--shadow-paper` solely for printable A4 sheets and native modal dialogs; keep workspace sections flat and hairline-divided.
+- **Anti-slop layout & Logo-Cover Test:** Load [anti-slop-craft.md](anti-slop-craft.md) to eliminate muddy gray bands, calm-AI defaults, left accent stripes, icon tiles, decorative numbering, eyebrow spam, and nested modals.
