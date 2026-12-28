@@ -56,6 +56,8 @@ Keep application code clean, modular, and free of bloat without starving visual 
 Never preload sub-skills up front. Read the active phase skill before acting:
 - **UI, CSS/tokens, or A4 print/PDF** -> `sardine-design`
 - **Demos, launch films, animated banners, SVG motion, or HTML decks** -> `sardine-motion`
+- **App icons, logos, or brand marks (3-version trio)** -> `sardine-icon`
+- **Catching up on unsettled chats, notes, or PRs** -> `sardine-catchup`
 - **Tests or proving a change works** -> `sardine-verify`
 - **Hard debugging, diff/PR review, perf/security audit, or deslop** -> `sardine-review`
 - **Docs, RFCs, changelogs, or unslopping prose** -> `sardine-prose`
