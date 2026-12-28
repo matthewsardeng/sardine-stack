@@ -43,6 +43,7 @@ ffmpeg -y -i renders/master-raw.mp4 -i assets/master.wav \
 
 ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,pix_fmt,color_range,color_space,color_primaries,color_transfer,sample_rate,channels -show_entries format=duration,size -of default=noprint_wrappers=1 renders/final-1080p60.mp4
 "$EARSHOT" measure renders/final-1080p60.mp4 --json
+# Default OM_CLI: $HOME/.agents/external-repos/Chrixtia__open-mograph/skills/open-mograph/scripts/open_mograph_cli.py
 "$EARSHOT_PY" "$OM_CLI" benchmark renders/final-1080p60.mp4
 ffmpeg -y -i renders/final-1080p60.mp4 -vf "fps=12/<dur>,scale=640:360,tile=4x3" -frames:v 1 qa/contact-sheet.png
 ```

@@ -11,6 +11,8 @@ Portable agent skills for software engineering, UI design, motion graphics, veri
 | [sardine-mode](skills/sardine-mode/SKILL.md) | Automatic (core workflow) | Default engineering workflow: keeps app diffs small (with a creative-craft exemption), tests behavior first, blocks shortcuts, optimizes context without model hardcoding, and routes to specialist skills. |
 | [sardine-design](skills/sardine-design/SKILL.md) | UI, CSS, or PDF work | Solid `#FFFFFF`/`#0A0A0A` high-contrast UI, unboxed hairlines, A4 print/PDF, and lean anti-slop craft/QA. |
 | [sardine-motion](skills/sardine-motion/SKILL.md) | Videos, banners, animations, or decks | Cream Studio + Sardine Motion (`cream-sardine-parked`): 60 fps HyperFrames demos (DOM + SVG + core GSAP), static Liquid Glass, blocky creamy Foley + drop-aligned music, SVG banners, HTML decks, and FFmpeg QA. |
+| [sardine-icon](skills/sardine-icon/SKILL.md) | App icons, logos, or favicons | Always builds a 3-version trio (`App-Icon Craft`, `Logo-Design Vector`, `Sardine Hybrid`), renders a side-by-side proof sheet, and waits for selection before export. |
+| [sardine-catchup](skills/sardine-catchup/SKILL.md) | Explicit `catch up` / `/sardine-catchup` | Read-only recovery across recent chats, open notes, roadmaps, dirty branches, and open PRs in one 15-second ELI5 brief. |
 | [sardine-verify](skills/sardine-verify/SKILL.md) | Tests or proving a change | Proves changes work against the real built app, API, binary, banner, or video before claiming done. |
 | [sardine-review](skills/sardine-review/SKILL.md) | Debugging or PR review | Debugs hard bugs from a tight repro, reviews diffs for spec and security issues, and strips AI slop. |
 | [sardine-prose](skills/sardine-prose/SKILL.md) | Docs, RFCs, or prose cleanup | Keeps docs, RFCs, and copy clear, factual, audience-appropriate, and free of AI filler or em dashes. |
@@ -20,9 +22,11 @@ Portable agent skills for software engineering, UI design, motion graphics, veri
 
 Skill dependencies:
 
-- `sardine-mode` routes into all 8 specialist skills.
+- `sardine-mode` routes into all 10 specialist skills.
 - `sardine-design` hands off to `sardine-verify`.
 - `sardine-motion` hands off media and deck checks to `sardine-verify` and inherits `sardine-design` tokens for HTML decks.
+- `sardine-icon` combines app-icon layering craft, geometric logo design, and `sardine-design` high-contrast discipline.
+- `sardine-catchup` runs on explicit user request only and performs read-only recovery across chats, notes, roadmaps, and git/PRs.
 - `sardine-review` references `sardine-verify`, `sardine-prose`, and `sardine-github` in its pre-commit gate.
 - `sardine-readme` builds on `sardine-prose`.
 - `sardine-github` builds on `sardine-prose` and `sardine-review`.
@@ -35,6 +39,10 @@ Skill dependencies:
 | [check-prose.py](skills/sardine-prose/scripts/check-prose.py) | Scans Markdown/text (`--readme`) and source comments (`--code`) for `U+2014` em dashes, AI-slop filler, and broken relative links. |
 | [preflight-diff.py](skills/sardine-review/scripts/preflight-diff.py) | Scans git diffs and commits for `[DEBUG-*]` probes, secret leaks, `.env` files, AI `Co-Authored-By` trailers, and doc em dashes. |
 | [render-banner.mjs](skills/sardine-readme/scripts/render-banner.mjs) | Audits README SVG banners for GitHub CSP safety and renders light, dark (`#0d1117`), and reduced-motion PNGs. |
+| [audit-readme.py](skills/sardine-readme/scripts/audit-readme.py) | Audits `README.md` for em dashes, AI-slop filler, broken links, badge walls (`> 5`), mixed video+image previews, and leftover placeholders. |
+| [trio-sheet.py](skills/sardine-icon/scripts/trio-sheet.py) | Renders a 3-version side-by-side icon comparison board (`192px`, `64px`, `16px` light/dark) with SVG hygiene stats. |
+| [scan-unsettled.py](skills/sardine-catchup/scripts/scan-unsettled.py) | Scans open notes, dirty/unpushed repos, `state.json` milestones, optional open PRs, and the last 8 chat summaries. |
+| [init-roadmap.py](skills/sardine-launch/scripts/init-roadmap.py) | Bootstraps `state.json`, `LOOP_PROMPT.md`, `.antigravity/state.md`, and milestone cards from JSON spec, then runs `validate-roadmap.py`. |
 | [validate-timeline.py](skills/sardine-motion/scripts/validate-timeline.py) | Validates `timeline.json` durations, gaps/overlaps, cue bounds, and static-hold thresholds. |
 | [check-framing.mjs](skills/sardine-motion/scripts/check-framing.mjs) | Runs zero-dep CDP framing audits (`--serve` multi-scene iframe support, scrollbars, clipping, broken images, remote fonts, face clearance). |
 | [validate-roadmap.py](skills/sardine-launch/scripts/validate-roadmap.py) | Validates `docs/roadmap/state.json`, dependency graphs, disjoint parallel `files_owned` boundaries, and referenced milestone cards. |
