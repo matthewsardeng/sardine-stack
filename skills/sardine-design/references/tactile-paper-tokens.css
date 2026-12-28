@@ -1,39 +1,42 @@
 :root {
   color-scheme: light;
 
-  --canvas: #fcfbf9;
+  --canvas: #ffffff;
   --panel: #ffffff;
-  --panel-sunken: #f7f8fa;
-  --paper-stage: #f2f3f5;
-  --ink: #0f172a;
-  --ink-muted: #475569;
-  --hairline: #e2e8f0;
-  --hairline-strong: #cbd5e1;
+  --panel-sunken: #ffffff;
+  --surface-hover: #f4f4f5;
+  --paper-stage: #f4f4f5;
+  --ink: #09090b;
+  --ink-muted: #3f3f46;
+  --ink-subtle: #52525b;
+  --hairline: #e4e4e7;
+  --hairline-strong: #d4d4d8;
   --focus-ring: #0b7a6e;
   --on-ink: #ffffff;
 
-  --stage: #f7f8fa;
-  --stage-ink: #0f172a;
-  --stage-muted: #475569;
-  --stage-hairline: #e2e8f0;
+  --stage: #ffffff;
+  --stage-ink: #09090b;
+  --stage-muted: #3f3f46;
+  --stage-hairline: #e4e4e7;
 
   --accent: #0b7a6e;
-  --accent-ink: #09645a;
+  --accent-hover: #09645a;
+  --accent-ink: #085c53;
   --accent-soft: #ecf8f6;
   --accent-on: #ffffff;
   --accent-border: color-mix(in srgb, var(--accent) 35%, var(--hairline));
 
-  --data-ok: #16a34a;
+  --data-ok: #15803d;
   --data-ok-soft: #f0fdf4;
-  --data-warn: #d97706;
+  --data-warn: #b45309;
   --data-warn-soft: #fffbeb;
-  --data-danger: #dc2626;
+  --data-danger: #b91c1c;
   --data-danger-soft: #fef2f2;
-  --danger: #dc2626;
+  --danger: #b91c1c;
   --danger-soft: #fef2f2;
   --success: #15803d;
   --success-soft: #f0fdf4;
-  --shadow-paper: 0 22px 48px -18px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-paper: 0 22px 48px -18px rgba(9, 9, 11, 0.16), 0 2px 6px rgba(9, 9, 11, 0.05);
 
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
@@ -71,20 +74,22 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #111110;
-  --panel: #1b1b19;
-  --panel-sunken: #161614;
-  --ink: #ededea;
-  --ink-muted: #a3a29c;
-  --hairline: #2c2c29;
-  --hairline-strong: #44443f;
-  --focus-ring: #ededea;
-  --on-ink: #111110;
+  --canvas: #0a0a0a;
+  --panel: #0a0a0a;
+  --panel-sunken: #0a0a0a;
+  --surface-hover: #18181b;
+  --ink: #fafafa;
+  --ink-muted: #a1a1aa;
+  --ink-subtle: #a1a1aa;
+  --hairline: #27272a;
+  --hairline-strong: #3f3f46;
+  --focus-ring: #fafafa;
+  --on-ink: #0a0a0a;
 
-  --stage: #1b1b19;
-  --stage-ink: #ededea;
-  --stage-muted: #a3a29c;
-  --stage-hairline: #2c2c29;
+  --stage: #0a0a0a;
+  --stage-ink: #fafafa;
+  --stage-muted: #a1a1aa;
+  --stage-hairline: #27272a;
 
   --accent: #c8f560;
   --accent-ink: #c8f560;
@@ -96,6 +101,12 @@
   --danger-soft: color-mix(in srgb, #f87171 18%, var(--panel));
   --success: #4ade80;
   --success-soft: color-mix(in srgb, #4ade80 18%, var(--panel));
+}
+
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] option {
+  background-color: var(--panel);
+  color: var(--ink);
 }
 
 :root[data-standby='true'] {
@@ -143,6 +154,72 @@ h1, h2, h3, h4, h5, h6, label, legend, summary {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+.focus-group:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+h1[id], h2[id], h3[id] {
+  scroll-margin-top: calc(var(--topbar-height) + var(--space-4));
+}
+
+button, a, input, select, summary {
+  touch-action: manipulation;
+}
+
+.truncate-flex {
+  min-width: 0;
+}
+
+.break-token {
+  overflow-wrap: anywhere;
+}
+
+.shrink-0 {
+  flex-shrink: 0;
+}
+
+.row-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--duration-press) var(--ease-out);
+}
+
+.row-link:focus-visible {
+  background-color: var(--surface-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row-link:hover {
+    background-color: var(--surface-hover);
+  }
+}
+
+.popover-panel {
+  transform-origin: top right;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    transform 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+.popover-panel[data-state='closed'] {
+  opacity: 0;
+  transform: scale(0.95);
+  transition-duration: 140ms;
+  pointer-events: none;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
 }
 
 .pressable {

@@ -1,61 +1,54 @@
 ---
 name: sardine-design
-description: "Airy Editorial daylight UI and A4 print/PDF baseline: unboxed hairlines, monochrome headers, vector charts, zero status dots, WCAG 2.2 AA."
+description: "Solid high-contrast UI and A4 print/PDF baseline: pure #FFFFFF/#0A0A0A ground, unboxed hairlines, monochrome headers, zero status dots, anti-slop craft, WCAG 2.2 AA."
 license: MIT
 metadata:
-  version: "4.0.0"
+  version: "5.1.0"
 ---
 
 # Sardine Design
 
-Craft calm, architectural, accessible daylight web/desktop UIs and formal A4 printable PDF documents using **Airy Editorial Precision (`airy-editorial`)**: porcelain canvas, darker-white hairline-divided utility bands, bold monochrome display headers, detailed daylight vector graphs, proportional pipeline diagrams, and **zero blinking or static circular status/bullet dots**.
+Build crisp, high-contrast, accessible web/desktop UIs, native mobile screens, and A4 PDFs with **zero muddy off-white or gray section washes**.
 
-## 1. Companion Pairing & Intake
+## 1. Solid High-Contrast Ground (`airy-editorial` v5.1)
 
-- **Optional companion skills (when installed):** `better-interface` (cross-discipline UI audit) or `impeccable` (deep visual redesign/critique).
-- **Customization Intake (new projects):** Unless a brand system or reference is given, align concisely on: (1) Preset (`airy-editorial` default, or opt-in preset), (2) Theme scope (Light, Dark, Dual) + brand accent, (3) Offline bundled fonts & uniform icon style.
-- **References (load on demand):**
-  - Token starter: [references/tactile-paper-tokens.css](references/tactile-paper-tokens.css)
-  - Presets & contrast rules: [references/aesthetic-presets.md](references/aesthetic-presets.md)
-  - Formal A4 print/PDF starter: [references/document-template.html](references/document-template.html)
+- **Solid ground:** Pure `#FFFFFF` (light) or `#0A0A0A` (dark) across the canvas, top nav, panels, utility strips, sidebars, table headers, and footers. Separate regions with `1px` hairlines (`#E4E4E7`/`#D4D4D8` light, `#27272A`/`#3F3F46` dark), never alternating gray/off-white bands.
+- **High-contrast ink:** `#09090B` primary (~20:1), `#3F3F46` secondary (~10.4:1), `#52525B` muted (~7.5:1) on `#FFFFFF`; `#FAFAFA` / `#A1A1AA` on `#0A0A0A`. Accent `#0B7A6E` (hover `#09645A`, text `#085C53`).
+- **Selective surface shifts only:** Change fill color **solely** on primary CTA buttons (`#0B7A6E` or `#09090B` with `#FFFFFF` text), subtle hover/pressed/selected states (`#F4F4F5` light / `#18181B` dark), exception badges, semantic chart/diff highlights, and elevated modals or A4 paper previews.
+- **Typography & icons:** Bundle `Plus Jakarta Sans` (`700-800`, `-0.03em` to `-0.04em`, strictly monochrome headers) and `JetBrains Mono` (`tabular-nums` for telemetry, prices, hashes, CLI, URLs). Zero blinking or static circular status/bullet dots anywhere.
 
-## 2. Surface-Mode Routing & `airy-editorial` Rules
+## 2. Surface Modes & Intake
 
-Pick the layout architecture that fits the product's primary task:
-- **`Persuade` (websites & launches):** `#FFFFFF` top nav -> **centered single-spine editorial hero** (avoid awkward asymmetric splits) -> full-width unboxed precision vector chart between `1px` rules -> unboxed proportional pipeline & ledger bands.
-- **`Operate` (desktop apps & utilities):** **`#FFFFFF` top tab navigation bar (no left sidebar unless requested)** -> unboxed `#F7F8FA` hairline-divided KPI strip -> full-width `#FCFBF9` precision chart -> unboxed `#F7F8FA` 16-tick status footer.
-- **`Experience` (canvas-first creative/3D/media):** Let the live artifact fill `100vw x 100vh`; keep controls tucked into lightweight floating popovers.
+- **`Persuade` (Marketing/launches):** Solid top nav -> single-spine editorial hero grounded above the fold (`1280x800`) with real UI/spec -> hairline-divided vector charts/sections sized to content.
+- **`Operate` (Apps/checkout):** Solid top tab bar (no left sidebar unless requested) -> fast task density, quiet chrome, hairline tables, no hero/greeting banners.
+- **`Experience` (Canvas-first 3D/media):** Full `100vw x 100vh` live artifact; lightweight floating controls.
+- **`Native Mobile`:** Bottom tabs (3-5), sheets/pushed views over centered modals, safe areas, native back gestures, zero in-app breadcrumbs or marketing chrome.
+- **New-project intake:** Confirm preset (`airy-editorial` default), Light/Dark/Dual + accent, and offline fonts/icons. Companions: `better-interface`, `impeccable` (when installed).
 
-### Core Visual Rules (D5 `airy-editorial`)
-- **Porcelain daylight palette:** Primary canvas `#FCFBF9`, header and physical A4 sheets `#FFFFFF`, subtle darker-white utility bands `#F7F8FA`, staging backdrop behind elevated A4 paper `#F2F3F5`, ink `#0F172A`, secondary `#475569`, hairlines `#E2E8F0`/`#CBD5E1`, brand accent `#0B7A6E`. Semantic emerald (`#16A34A`), amber (`#D97706`), and crimson (`#DC2626`) belong **strictly inside data, charts, and fault states**.
-- **Unboxed hairline architecture:** Replace nested rounded card boxes with crisp `1px` horizontal and vertical structural rules directly on `#FCFBF9`/`#F7F8FA`. Reserve a single soft offset shadow **exclusively for elevated physical document/A4 sheets** (`0 22px 48px -18px rgba(15,23,42,0.16), 0 2px 6px rgba(15,23,42,0.05)`).
-- **Bold monochrome display headers:** Bundle `Plus Jakarta Sans` (`700-800`, `-0.03em` to `-0.04em` tracking) offline via `@fontsource-variable/plus-jakarta-sans`. Keep headers **strictly monochrome** (no colored highlight words, no italic serif swaps, no gradient text). Reserve `JetBrains Mono` (`tabular-nums`) for telemetry values, hashes, CLI commands, and URLs.
-- **Detailed daylight graphs & diagrams:** Build full-width vector charts with subtle `4-6%` `HIGH/SLOW/FAST` washes, calibrated Y-axis ticks, dashed rules, shaded incident bands, curve-locked peak callout leaders, proportional latency/watt bars in pipelines, strikethrough-to-masked redaction ledgers, and 16-tick segmented meters.
-- **Zero circular status or bullet dots:** Never place blinking or static circular indicator dots next to titles, brand names, nav items, or ledger/hash lists (no `• Live` dots, no colored circle bullets). Communicate state using crisp text labels, tabular alignment, inline `#`/`seq` indexes, uniform geometric icons, or thin hairline rules.
+## 3. The 12 Hard Invariants
 
-## 3. Elevation, Tokens & Anti-Slop Floor
+1. **Solid ground & no `edge-stripe`:** Pure `#FFFFFF`/`#0A0A0A` ground; no gray section bands; no thick colored `border-left` stripes on cards/rows (exempt blockquotes, alerts, toasts, focus rings, active nav rails, timeline rails).
+2. **Never nest modals:** Use inline chip/combobox inputs, progressive disclosure, sheets/drawers, dedicated routes, or undo toasts.
+3. **Badges for exceptions only:** Flag anomalies (`Delayed`, `Failed`, `Overdue`); strip nominal pills (`Active`, `Delivered`, `On time`). Exempt peer-lifecycle workflow tables (`Draft`/`Published`).
+4. **Full-row clickable nav lists:** Make master-detail rows semantic `<a href>`/`<button>` (`min-height: 44px`) with a subtle trailing `>`. Exempt copyable/editable data grids.
+5. **One unified skeleton:** Match exact loaded row geometry; never flash empty before fetch resolves, never render piecemeal bars or generic spinners for known shapes.
+6. **Zero CLS:** Reserve `width`/`height` or `aspect-ratio` on all media/slots; never animate layout geometry.
+7. **Zero em dashes (`U+2014`):** In UI copy, docs, and code. Use colons, parentheses, commas, periods, or `-`.
+8. **Cap eyebrows:** `0` in apps, max `1-2` on marketing pages; drop when the heading names the section.
+9. **Plain copy & verb+object CTAs:** Delete narrating text and reassurance clutter; use literal nouns and specific buttons (`Save API key`, `Export CSV`).
+10. **Zero fake proof or disguised errors:** No invented stats, logos, testimonials, or AI cast names; failed fetch != empty state; honest timestamps and pagination totals.
+11. **Web a11y floor:** `<button>`/`<a href>` only, `:focus-visible`/`:focus-within`, `>= 4.5:1`/`3:1` contrast, `>= 44px` targets, clickable `<label>`, `>= 16px` mobile inputs, zoom enabled, `Intl.*`, `color-scheme: dark`, visible at rest without JS.
+12. **Motion budget:** Skip blocking/entrance motion on 100+/day or keyboard flows; `< 300ms`, exit faster than entrance, custom `ease-out` (never `ease-in`), compositor-only (`transform`, `opacity`, `clip-path`), gate hovers in `@media (hover: hover) and (pointer: fine)`, honor `prefers-reduced-motion: reduce`.
 
-- **Centralized tokens:** Define all colors, surfaces, borders, radii, shadows, and typography as `:root` CSS custom properties.
-- **Zero AI-template clichés:** No dark obsidian defaults on daylight tools, no neon blur orbs, no decorative gradient text or gradient washes, no fake macOS three-dot code headers, no emoji-as-icons, no `3px` one-sided accent stripes on rounded cards, no colored headline words, no italic serif gimmick words, no circular status/bullet dots, no invented metrics, and zero `U+2014` em dashes.
-- **Plain-English purposeful UI:** Every band, chart, and label answers a real user question (sentence-case, 1-2 word button labels).
-- **Platform-native GitHub dark assets:** Use `#0d1117` canvas, `#30363d` hairline, `#f0f6fc` ink, `#8b949e` muted.
+## 4. 5-Phase Execution Loop
 
-## 4. Formal & Print Documents (HTML -> PDF)
+1. **Ground in real apps:** Match proven mental models (e.g., checkout total directly above `Place order`).
+2. **Real primitives:** Native HTML (`<dialog>`, `popover`, `<details>`, `<button>`, `<a href>`, `<select>`).
+3. **Two-pass distillation:** Delete structural chrome, then row/copy noise; run the Logo-Cover Test.
+4. **5-state stress test:** Cycle `Demo` | `Worst-case` | `Empty` | `One` | `1,000 rows` on data-driven views.
+5. **Browser & keyboard QA:** Check `320`-`1920px`, Light/Dark, 200% zoom, reduced motion, address-bar Tab walk, and hand off to `sardine-verify`.
 
-Start from [references/document-template.html](references/document-template.html):
-- **Pure-white A4 page:** `#ffffff` `.page` (`@page { size: A4; margin: 0; }`, `794px x 1123px`, `-webkit-print-color-adjust: exact`), stacking below `840px`.
-- **Header & footer contract:** Left brand/project + right 2-column tabular metadata (`Document`, `Version`, `Date`); pinned footer (`margin-top: auto`, `1px` top hairline, attribution, URL, `page / total`).
-- **Structure:** Context line, bold `h1` + lede (`<= 60ch`), tabular metrics strip, `[1]` section badges, 2-column hairline KV lists, daylight incident chart, flat light code/script blocks.
+## 5. Print PDF, Platform Assets & References
 
-## 5. Accessibility, Desktop Ergonomics & Performance
-
-- **WCAG 2.2 AA:** `>= 44px` interactive targets; `>= 4.5:1` text contrast (`>= 3:1` large text & UI controls); `2px solid var(--focus-ring)` `:focus-visible` (`outline-offset: 2px`); never convey state by color or motion alone.
-- **Keyboard & focus:** Full `Tab`, `Enter`/`Space`, arrow, and `Escape` operation; closing dialogs restores trigger focus.
-- **Native Desktop WebView:** `user-select: none` and `-webkit-user-drag: none` on chrome/nav/buttons/SVGs; `user-select: text` on inputs, `<pre>`, `<code>`, and `[data-selectable="true"]`; guard accidental zoom and non-editable context menus.
-- **Responsive & fast:** `overflow-x: clip`, `100dvh`, `env(safe-area-inset-*)`, zero overflow at `360px` and `1280px`, `CLS = 0`, explicit media dimensions, inline validation, virtualize `> 100` rows.
-
-## 6. Composite Motion & Verification Handoff
-
-- Animate only `transform` and `opacity` (plus lightweight color/border transitions; never `transition: all`, `width`, `height`, `top`, `left`): `140-160ms` press (`scale(0.98)`), `180-260ms` fades/sheets. Gate hovers inside `@media (hover: hover) and (pointer: fine)` and honor `@media (prefers-reduced-motion: reduce)`.
-- Route launch films, animated banners, SVG motion, and slide decks to `sardine-motion`.
-- Hand off every UI/PDF build to `sardine-verify` for `1280x800` + `360px` overflow checks, contrast verification, keyboard/focus restoration, and visual screenshot/PDF inspection.
+- **A4 PDF:** Pure `#ffffff` `.page` (`794x1123`, `@page { size: A4; margin: 0; }`, right 2-col metadata, pinned footer). **GitHub dark:** `#0d1117` canvas, `#30363d` hairline, `#f0f6fc` ink. **Desktop WebView:** `user-select: none` on chrome, `text` on inputs/code/`[data-selectable="true"]`. Route motion/video/decks to `sardine-motion`.
+- **References (load on demand):** [tactile-paper-tokens.css](references/tactile-paper-tokens.css) · [aesthetic-presets.md](references/aesthetic-presets.md) · [document-template.html](references/document-template.html) · [anti-slop-craft.md](references/anti-slop-craft.md) · [interaction-a11y-qa.md](references/interaction-a11y-qa.md)
