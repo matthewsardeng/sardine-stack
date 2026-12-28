@@ -3,16 +3,16 @@ name: sardine-readme
 description: "Layman-first, scannable README.md files and bespoke banners for apps, libraries, and profiles with flat action buttons and video embeds."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Sardine README
 
-Author or polish concise, scannable, layman-first `README.md` files grounded in real repository state, with curated flat action buttons, authentic banner craft, clean video embeds, zero AI slop, and zero em dashes.
+Author or polish concise, scannable, layman-first `README.md` files grounded in real repository state, with curated flat action buttons, default Dark Tactile Studio README banners (`1600x533`), Luminous Mist Diagonal website embed previews (`1200x630`), clean video embeds, zero AI slop, and zero em dashes.
 
 **Prerequisites:**
 - Follow `sardine-prose` (using the **User-Facing Layman Register** for top user-facing sections and **Engineering Spec Register** for local dev/build commands, with zero `U+2014` em dashes).
-- Read [references/banner-craft.md](references/banner-craft.md) whenever creating or upgrading a README header banner (`banner-craft.md` is self-contained for pure-CSS SVG banners; pair with `sardine-motion` only for complex multi-part or mascot choreography).
+- Read [references/banner-craft.md](references/banner-craft.md) whenever creating or upgrading a README header banner or website embed preview (both defaults can be overridden if the user requests another style).
 
 ## 1. Repo Scan & Optional-Asset Intake
 
@@ -25,7 +25,7 @@ Author or polish concise, scannable, layman-first `README.md` files grounded in 
 
 ## 2. Header, Action Buttons & Media Policy
 
-- **Banner or light/dark `<picture>` first (when present):** Render centered `<p align="center">` media at the top. Use `<picture>` with `<source media="(prefers-color-scheme: dark)" srcset="...">` when light/dark variants exist, or `<img src="..." width="100%" alt="...">` with accurate `alt` text.
+- **Banner or light/dark `<picture>` first (when present):** Render centered `<p align="center">` media at the top. Default project README banners use a `1600x533` Dark Tactile Studio PNG (`<img src="<banner-path>" width="100%" alt="...">`), paired with a `1200x630` Luminous Mist Diagonal `og-preview.png` for web apps and social previews (both overridable on request). Use `<picture>` with `<source media="(prefers-color-scheme: dark)" srcset="...">` when light/dark SVG variants exist (such as Profile READMEs).
 - **Text-first header (when no banner exists):** Start with `# <Project Name>` (or centered logo plus title), followed by a 1-2 sentence plain-English summary naming what the project does and who it helps.
 - **Curated flat action buttons (preferred for top navigation):** Render a single centered row of **up to 5 purposeful flat `shields.io` action buttons** (`?style=flat&logo=...&logoColor=white`) linking to verified high-value destinations (for example: live app CTA, User Guide, Optional Cloud Setup, Third-Party Notices, or Profile contact links). Never pad low-value or redundant links (such as a `LICENSE` button when `## License` exists) just to fill a row. Use the project's primary accent color for the lead CTA and clean charcoal/neutral tones for secondary buttons.
 - **Strict anti-clutter policy:** Ban noisy status/CI/coverage/stars/version/visitor-counter badge walls, GitHub stats card widgets, emoji headings, decorative divider spam, and invented metrics.
@@ -96,7 +96,7 @@ Use sentence-case section headings matching `sardine-prose`:
 
 Before finishing a `README.md` (resolve `<skill-dir>` from each skill's installed directory):
 - Run `python3 <sardine-prose-dir>/scripts/check-prose.py --readme <path/to/README.md>` (verifies zero `U+2014` em dashes, zero AI-slop filler, and zero broken relative links/assets).
-- If a banner SVG was created or edited, run `node <sardine-readme-dir>/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify` ([scripts/render-banner.mjs](scripts/render-banner.mjs)) and inspect generated light, cool dark (`#0d1117`), and reduced-motion PNGs via `read_file`.
+- If a PNG banner or OG preview was created or edited, verify exact dimensions (`1600x533` / `1200x630`) and visually inspect every PNG via `read_file`. If an SVG banner was created or edited, run `node <sardine-readme-dir>/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify` ([scripts/render-banner.mjs](scripts/render-banner.mjs)) and inspect generated light, cool dark (`#0d1117`), and reduced-motion PNGs via `read_file`.
 - Check scannability: layman-first copy up top, dev details at bottom, typically 40-150 lines outside `<details>` blocks (30-60 lines for Profile READMEs), zero badge walls, and zero duplicate video+image previews.
 
 **Iron Gate:** Never leave placeholder media, broken relative links, clutter badge walls, duplicate video+image previews, unverified install commands, AI slop, or em dashes in a README.

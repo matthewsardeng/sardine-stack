@@ -1,41 +1,31 @@
-# README Banner Craft Guide
+# README Banner & Website Embed Craft Guide
 
-Reusable craft principles for designing clean, authentic README header banners (static or animated SVG, single-theme or light/dark `<picture>` pairs) that match the real product or person's visual system. Adapt colors, marks, and motifs to each project rather than hardcoding a single brand.
+Final default visual system for repository README banners and website OpenGraph / social preview cards. Both defaults can be overridden anytime when the user requests another style or a project requires a different format.
 
-## 1. Core Standard
+## 1. Two Final Defaults
 
-A README banner must immediately communicate what the project or profile is through its real visual language:
-- **Ground in real product UI or identity:** Use the exact app icon/logo mark, real surface tokens, and faithful simplified UI components or domain motifs.
-- **Zero AI-slop visuals:** Ban generic purple/blue gradient blobs, glowing orbs, decorative sparkles, fake terminal window dots, decorative status-dot pills (`READY` / `LIVE`), ALL-CAPS micro-tag rows, or invented sci-fi dashboards.
-- **Clear two-zone architecture:** Place identity and plain-English copy on the left, separated by a crisp architectural hairline or deliberate negative space from a live product proof or geometric motif on the right.
+### Default A: README Header Banner (`1600x533`, `3:1` PNG): Dark Tactile Studio
+Used by default at the top of project `README.md` files:
+- **Canvas:** Deep brand-tinted charcoal backdrop (`#140606`, `#041412`, `#04140A`, or project-matched near-black) with a soft brand radial wash behind the hero stage and subtle grain (`0.025`).
+- **Tactile Domain Prop:** One sculpted, brand-colored physical motif sweeping diagonally behind the floating white UI window (e.g., anodized shutter ribbon, frosted linen/glass sheet, 3D voxel cube cluster, acoustic soundwaves, fiber trace arcs, superellipse tiles, or stacked architecture plates).
+- **Left Zone (`~41%`):** Glossy squircle app icon + bold white wordmark lockup **on top**, followed below by a bold geometric white **sentence-case** headline stating the core outcome.
+- **Right Zone (`~57%`):** Crisp white floating app window/stage honoring real platform flexibility (desktop window, desktop + overlapping mobile phone, real 3D WebGL/Three.js rig, specimen catalog, or modular graph).
 
-## 2. Two Proven Banner Patterns
+### Default B: Website Embed Preview / OG Card (`1200x630`, `1.91:1` PNG): Luminous Mist Diagonal
+Used by default for `<meta property="og:image">`, Twitter/X `summary_large_image` cards, and GitHub Repository Social Previews:
+- **Canvas:** `164deg` top-left-to-bottom-right diagonal gradient moving from an airy luminous brand mist at top-left (plus a vibrant saturated upper-right glow), through rich mid-to-dark brand tones behind the headline for strong contrast, into deep obsidian black (`#060608`) grounding the bottom, with subtle film grain (`0.045`).
+- **Left Zone (`~44%`):** **Standalone glossy squircle app icon** (`72px`, no wordmark beside it) top-left, heavy bold white **ALL-CAPS** display headline middle-left, and tracked uppercase descriptor with app-name prefix (`APPNAME: ...`) bottom-left.
+- **Right Zone:** Layered light-mode product UI mockups/devices bleeding cleanly off the bottom and right edges with soft depth shadows.
 
-### Pattern A: Product Showcase Banner (Static or Animated SVG, e.g., `1600x400`)
-Best for end-user apps, web tools, and flagship repositories:
-- **Canvas:** Single flat rounded brand surface (`rx="20-24"`) with a crisp `1px` architectural border (`stroke-width="1"`).
-- **Left Zone (Identity + Value):** Exact app icon/mark inside a clean crisp tile (`fill="#ffffff"` or brand surface + `1px` border), bold wordmark, and a straightforward 1-2 line plain-English subtitle stating what the app does.
-- **Divider:** Subtle vertical `1px` hairline separating identity from live product proof.
-- **Right Zone (Faithful Product Micro-Loop):** A clean, accurate simplified rendering of the product's signature behavior (such as a live waveform + real alert/status card cycling smoothly via pure CSS `@keyframes`, zero JavaScript).
-  - Use smooth decisive curves (`cubic-bezier(0.23, 1, 0.32, 1)`) on one shared loop clock.
-  - Keep subtle organic life (such as a mascot blink) gentle and natural while keeping typography steady.
-  - Always include `@media (prefers-reduced-motion: reduce)` settling cleanly onto one readable static state.
+### Exceptions & Overrides
+- **GitHub Profile READMEs (`<username>/<username>`):** Continue to support light/dark `<picture>` editorial SVG pairs (`1200x300`, `#fafaf8` light + `#0d1117` cool GitHub dark) unless the user asks for Dark Tactile Studio.
+- **Animated pure-CSS SVG banners:** Available on explicit request (zero `<script>`, zero external `@import` fonts, `prefers-reduced-motion: reduce`, verified via `scripts/render-banner.mjs`).
 
-### Pattern B: Light/Dark `<picture>` Editorial Banner (e.g., `1200x300`)
-Best for GitHub Profile READMEs (`<username>/<username>`) and dual-theme repositories:
-- **Paired theme variants:** Render via `<picture>` with `<source media="(prefers-color-scheme: dark)" srcset="...">` and `<source media="(prefers-color-scheme: light)" srcset="...">`:
-  - `banner-light.svg`: Clean warm or neutral paper surface (`#fafaf8` / `#ffffff`) with `#e4e1d8` hairline and crisp dark ink (`#111110`).
-  - `banner-dark.svg`: **Cool GitHub-native dark surface (`#0d1117` canvas, `#30363d` hairline, `#f0f6fc` primary ink, `#8b949e` muted ink)** so the banner integrates cleanly with GitHub's dark theme rather than clashing with warm brown-black tones.
-- **Left Zone (Typographic Hierarchy):** Compact monospace context line with crisp `1px` vertical separators, bold display name, concise tagline, subtle horizontal `1px` hairline, and 3-4 concise domain pillars.
-- **Right Zone (Bespoke Domain Motif):** A restrained geometric or schematic panel (e.g., clean grid nodes, signal bars, or structured blocks) using 1 disciplined accent color paired with crisp hairlines.
+## 2. Deterministic Rendering & Verification Standards
 
-## 3. GitHub SVG Technical Invariants & Verification
-
-- **Pure SVG + CSS only:** GitHub strips `<script>` tags inside `<img>`-embedded SVGs. Drive all banner motion exclusively with CSS `@keyframes`.
-- **Safe offline typography:** GitHub CSP blocks external `@import` web fonts inside `<img>` SVGs. Use clean system font stacks (`system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`, `ui-monospace`, `Georgia, serif`) or outlined SVG paths so text never falls back unpredictably.
-- **Crisp geometry, padding & accessibility:** Match explicit `width`/`height` to `viewBox` (e.g., `1600x400` or `1200x300`), keep `>= 48px` clean inner padding so text never crowds borders, set `role="img"`, accurate `aria-label` or `<title>`/`<desc>`, and `shape-rendering="crispEdges"` on orthogonal `1px` hairlines.
-- **Mandatory visual verification:** Run the bundled zero-dependency verifier (from this skill's installed directory `<sardine-readme-dir>/scripts/`) and inspect the generated PNGs via `read_file` before shipping:
-  ```bash
-  node <sardine-readme-dir>/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify
-  ```
-  It audits `<script>` / external font CSP compliance, warns on missing `prefers-reduced-motion` or `role="img"`, and renders the banner on GitHub's exact light (`#ffffff`) and cool dark (`#0d1117`) backgrounds (plus reduced-motion static settle when animated).
+- **Render deterministically, never invent garbled UI text:** Prefer headless Chromium/Brave (`2x` Retina supersampling -> `ffmpeg` Lanczos downscale to exact `1600x533` / `1200x630`) using bundled local fonts (e.g., `@fontsource/figtree`), exact project icon SVGs, and Three.js WebGL for 3D models.
+- **Wire web metadata:** On web apps, place `og-preview.png` under `public/` and add `og:title`, `og:description`, `og:type`, `og:image`, `og:image:width` (`1200`), `og:image:height` (`630`), `twitter:card` (`summary_large_image`), and `twitter:image`.
+- **Zero AI-slop visuals:** Ban generic purple/blue blobs, decorative status-dot pills (`READY`/`LIVE`), invented telemetry claims, fake watermarks, and copyrighted third-party assets.
+- **Verification Gate:**
+  - PNG banners & OG previews: verify exact pixel dimensions (`1600x533` or `1200x630`) and visually inspect every generated PNG via `read_file` for contrast, legibility, clipping, and accurate product representation.
+  - SVG banners (Profile or explicit SVG override): run `node <sardine-readme-dir>/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify` and inspect light, cool dark (`#0d1117`), and reduced-motion PNGs.
