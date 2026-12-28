@@ -10,7 +10,7 @@ Portable agent skills for software engineering, UI design, motion graphics, veri
 | :--- | :--- | :--- |
 | [sardine-mode](skills/sardine-mode/SKILL.md) | Automatic (core workflow) | Default engineering workflow: keeps app diffs small (with a creative-craft exemption), tests behavior first, blocks shortcuts, optimizes context without model hardcoding, and routes to specialist skills. |
 | [sardine-design](skills/sardine-design/SKILL.md) | UI, CSS, or PDF work | Solid `#FFFFFF`/`#0A0A0A` high-contrast UI, unboxed hairlines, A4 print/PDF, and lean anti-slop craft/QA. |
-| [sardine-motion](skills/sardine-motion/SKILL.md) | Videos, banners, animations, or decks | Builds 60 fps HyperFrames product demos (pure DOM + SVG + core GSAP), animated README banners, SVG motion, and HTML decks with continuous audio and FFmpeg mastering. |
+| [sardine-motion](skills/sardine-motion/SKILL.md) | Videos, banners, animations, or decks | Cream Studio + Sardine Motion (`cream-sardine-parked`): 60 fps HyperFrames demos (DOM + SVG + core GSAP), static Liquid Glass, blocky creamy Foley + drop-aligned music, SVG banners, HTML decks, and FFmpeg QA. |
 | [sardine-verify](skills/sardine-verify/SKILL.md) | Tests or proving a change | Proves changes work against the real built app, API, binary, banner, or video before claiming done. |
 | [sardine-review](skills/sardine-review/SKILL.md) | Debugging or PR review | Debugs hard bugs from a tight repro, reviews diffs for spec and security issues, and strips AI slop. |
 | [sardine-prose](skills/sardine-prose/SKILL.md) | Docs, RFCs, or prose cleanup | Keeps docs, RFCs, and copy clear, factual, audience-appropriate, and free of AI filler or em dashes. |
