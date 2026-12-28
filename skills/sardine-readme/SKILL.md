@@ -3,12 +3,12 @@ name: sardine-readme
 description: "Layman-first, scannable README.md files and bespoke banners for apps, libraries, and profiles with flat action buttons and video embeds."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Sardine README
 
-Author or polish concise, scannable, layman-first `README.md` files grounded in real repository state, with curated flat action buttons, default Dark Tactile Studio README banners (`1600x533`), Luminous Mist Diagonal website embed previews (`1200x630`), clean video embeds, zero AI slop, and zero em dashes.
+Author or polish concise, scannable, layman-first `README.md` files grounded in real repository state, with curated flat action buttons, default Luminous Mist Diagonal README banners (`1600x533`) and website embed previews (`1200x630`), saved Dark Tactile Studio alternative, clean video embeds, zero AI slop, and zero em dashes.
 
 **Prerequisites:**
 - Follow `sardine-prose` (using the **User-Facing Layman Register** for top user-facing sections and **Engineering Spec Register** for local dev/build commands, with zero `U+2014` em dashes).
@@ -25,7 +25,7 @@ Author or polish concise, scannable, layman-first `README.md` files grounded in 
 
 ## 2. Header, Action Buttons & Media Policy
 
-- **Banner or light/dark `<picture>` first (when present):** Render centered `<p align="center">` media at the top. Default project README banners use a `1600x533` Dark Tactile Studio PNG (`<img src="<banner-path>" width="100%" alt="...">`), paired with a `1200x630` Luminous Mist Diagonal `og-preview.png` for web apps and social previews (both overridable on request). Use `<picture>` with `<source media="(prefers-color-scheme: dark)" srcset="...">` when light/dark SVG variants exist (such as Profile READMEs).
+- **Banner or light/dark `<picture>` first (when present):** Render centered `<p align="center">` media at the top. Default project README banners (`1600x533`) and website embed previews (`1200x630`) both use Luminous Mist Diagonal PNG (`<img src="<banner-path>" width="100%" alt="...">`), with Dark Tactile Studio saved as an alternative and both overridable on request. Use `<picture>` with `<source media="(prefers-color-scheme: dark)" srcset="...">` when light/dark SVG variants exist (such as Profile READMEs).
 - **Text-first header (when no banner exists):** Start with `# <Project Name>` (or centered logo plus title), followed by a 1-2 sentence plain-English summary naming what the project does and who it helps.
 - **Curated flat action buttons (preferred for top navigation):** Render a single centered row of **up to 5 purposeful flat `shields.io` action buttons** (`?style=flat&logo=...&logoColor=white`) linking to verified high-value destinations (for example: live app CTA, User Guide, Optional Cloud Setup, Third-Party Notices, or Profile contact links). Never pad low-value or redundant links (such as a `LICENSE` button when `## License` exists) just to fill a row. Use the project's primary accent color for the lead CTA and clean charcoal/neutral tones for secondary buttons.
 - **Strict anti-clutter policy:** Ban noisy status/CI/coverage/stars/version/visitor-counter badge walls, GitHub stats card widgets, emoji headings, decorative divider spam, and invented metrics.
