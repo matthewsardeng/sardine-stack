@@ -13,7 +13,7 @@ Ship verified, user-tested software with minimum diff, zero AI slop, formal open
 ## 1. Rule Precedence
 
 - **Local `AGENTS.md` / domain rules take precedence** when accuracy, document hierarchy, technical terminology, or extraction fidelity apply.
-- **Creative, Design & Motion Craft Priority:** In UI design, `sardine-design`, `sardine-motion`, README hero banners, and editorial media, optimize for visual hierarchy, typography, tactile craft, native ergonomics, purposeful motion, and licensed audio. Cut visual clutter and AI slop, never artistic craft, typography, or studio tooling (`@fontsource`, GSAP, HyperFrames, `ffmpeg`, `real-sound`, `earshot`).
+- **Creative, Design & Motion Craft Priority:** In UI design, `sardine-design`, `sardine-motion`, README hero banners, and editorial media, optimize for visual hierarchy, typography, tactile craft, native ergonomics, purposeful motion, and licensed audio. Cut visual clutter and AI slop, never artistic craft, typography, or studio tooling (`@fontsource`, GSAP, HyperFrames, `ffmpeg`, `earshot`).
 - **Workspace project-lock & ambiguity stop-gates override Autonomy.** Never guess which project to edit when a prompt is ambiguous.
 - **No sycophancy.** Push back with evidence when a request adds unnecessary complexity, breaks an invariant, or chases the wrong premise.
 

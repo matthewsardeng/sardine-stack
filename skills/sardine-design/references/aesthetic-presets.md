@@ -1,6 +1,6 @@
-# Aesthetic Presets & Contrast Contract (`sardine-design` v5.1.0)
+# Aesthetic Presets & Contrast Contract (`sardine-design` v5.2.0)
 
-Override `:root` tokens to fit the product domain while keeping WCAG 2.2 AA contrast and anti-slop discipline. Default is **`airy-editorial`** (v5.1 Solid High-Contrast: pure `#FFFFFF` light / `#0A0A0A` dark ground, crisp `1px` hairlines, hover-only `#F4F4F5` shifts, zero circular status/bullet dots).
+Override `:root` tokens to fit the product domain while keeping WCAG 2.2 AA contrast and anti-slop discipline. Default is **`airy-editorial`** (v5.2 Solid High-Contrast: pure `#FFFFFF` light / `#0A0A0A` dark ground, generous whitespace, zero badges/pills, visual-first widgets, zero circular status/bullet dots).
 
 ## Domain-Grounding Guide
 
@@ -107,8 +107,10 @@ Override `:root` tokens to fit the product domain while keeping WCAG 2.2 AA cont
 }
 ```
 
-## Unboxed Hairline & Zero-Dot Contract
+## Zero-Dot, Zero-Pill & Visual-First Contract
 
+- **Zero badges or pill clutter:** Do not wrap statuses, provenance labels, counts, or tags in bordered pills or chips (`Active`, `Beta`, `8/10`, `API Header`). Use plain aligned typography, inline semantic color paired with text, Pebblicons icons, or compact data visuals (rings, step meters, proportional bars).
+- **Generous breathing space & widgets:** Maintain `>= 28-40px` outer padding and `>= 20-28px` gutters around 3 to 5 cohesive widget-like visual modules per view so the screen reads in 2 seconds without text walls.
 - **Zero circular status/bullet dots:** Do not render blinking or static circular dots next to titles (`Live`), inside status labels, or as list/ledger bullets (`SHA-256` rows). Use plain text/mono labels, `#seq` right-aligned tags, hairline rules, or clean geometric icons.
 - **Monochrome headers:** Solid `--ink` (`#0F172A`), weight `700-800`, `-0.03em` to `-0.04em` tracking. Reserve semantic colors (`--data-ok`, `--data-warn`, `--data-danger`) strictly for charts, proportional bars, ticks, and metric deltas.
 - **Daylight chart washes:** Keep threshold zone bands subtle (`4-6%` opacity on `#FCFBF9`/`#FFFFFF`) with crisp `#CBD5E1` dashed rules, `#0F172A` axis baseline, `>= 4.5:1` axis labels, and explicit text labels on states.
