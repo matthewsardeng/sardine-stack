@@ -30,7 +30,7 @@ Build bold, ultra-dynamic, clutter-free 60 fps product demos in **HyperFrames (p
   - On scene headlines, emphasize keywords using **plain accent ink** OR a **soft behind-text highlight sweep** (`.hl-wrap` with `isolation: isolate; z-index: 1` and `.hl-em` at `z-index: -1` animating `scaleX: 0 -> 1` in `rgba(accent, 0.18-0.24)`).
   - **Reserve bottom underlines (`.ul-em`) strictly for rare/outro tagline emphasis.** Never underline every scene headline.
 - **Icons (Pebblicons default):** Pull UI, device, and brand icons from **Pebblicons** (`/home/matt/Documents/Work/Pebblicons`, `node bin/pebblicons.mjs add <names> --variant <line|solid|two-tone|colour|hybrid|bulk> --format svg`) whenever icons are needed in motion shots, banners, or HTML decks so stroke weight and rounded geometry stay consistent across scenes.
-- **Strict cleanliness:** Shared `1600px` centered grid (`left: 160px` on `1920x1080`), zero decorative eyebrows, zero slide counters (`01/05`), zero decorative pills/badges, zero circular status/bullet dots, zero icon halos/ripples, zero `U+2014` em dashes.
+- **Strict cleanliness:** Shared `1600px` centered grid (`left: 160px` on `1920x1080`), zero colored `border-top`/`border-left`/side accent stripes on cards, panels, or callouts (use uniform neutral hairlines or whitespace instead), zero decorative eyebrows, zero slide counters (`01/05`), zero decorative pills/badges, zero circular status/bullet dots, zero icon halos/ripples, zero `U+2014` em dashes.
 
 ## 3. Kinetic Craft & Motion Rules
 

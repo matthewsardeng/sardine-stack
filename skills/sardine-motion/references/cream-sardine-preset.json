@@ -50,7 +50,8 @@
     "allow_slide_counters": false,
     "allow_macos_traffic_lights": false,
     "allow_status_dots": false,
-    "allow_icon_ripples": false
+    "allow_icon_ripples": false,
+    "allow_card_accent_stripes": false
   },
   "motion": {
     "fps": 60,

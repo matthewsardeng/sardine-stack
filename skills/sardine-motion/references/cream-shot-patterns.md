@@ -2,7 +2,7 @@
 
 Mix, invent, and combine these non-template building blocks to give every product a distinct, high-energy 60 fps film inside one unified Cream Studio visual language. Never repeat the same opening hook or act order across sibling videos.
 
-All recipes assume a `1920x1080` `#main` canvas driven by a paused GSAP timeline (`gsap.timeline({ paused: true })`) exposed on `window.__timelines["main"]`. Initialize all hidden and starting transform states with immediate `gsap.set(...)` calls **outside** `tl` so frame 0 is exact with zero lint warnings. Zero blur tweens, zero `clip-path` curtains, zero traffic-light dots, zero status dots, zero decorative pills, zero `U+2014` em dashes.
+All recipes assume a `1920x1080` `#main` canvas driven by a paused GSAP timeline (`gsap.timeline({ paused: true })`) exposed on `window.__timelines["main"]`. Initialize all hidden and starting transform states with immediate `gsap.set(...)` calls **outside** `tl` so frame 0 is exact with zero lint warnings. Zero blur tweens, zero `clip-path` curtains, zero colored `border-top`/`border-left`/side accent stripes on cards or callouts, zero traffic-light dots, zero status dots, zero decorative pills, zero `U+2014` em dashes.
 
 ## 1. Unified Warm Cream Canvas (Swappable Brand Accent)
 ```css

@@ -13,7 +13,7 @@ Lean, modular skills for coding agents that keep diffs focused, interfaces clean
 
 ## Preview
 
-https://github.com/user-attachments/assets/fb79df2a-d259-4714-aad2-1a7703809fa6
+https://github.com/user-attachments/assets/d34b6d81-15fc-45c7-a3b0-5b781ffb7107
 
 ## Built with sardine-stack
 
