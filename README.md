@@ -1,57 +1,59 @@
 <p align="center">
-  <img src="./assets/banner.png" width="100%" alt="sardine-stack: modular engineering, design, motion, and verification skills for coding agents." />
+  <img src="./assets/banner.png" width="100%" alt="sardine-stack: modular skills for coding agents" />
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/Quick%20Install-0B7A6E?style=flat&logo=terminal&logoColor=white" alt="Quick Install" /></a>
-  <a href="#skills"><img src="https://img.shields.io/badge/Skills-161616?style=flat&logo=buffer&logoColor=white" alt="Skills" /></a>
-  <a href="#bundled-scripts-zero-dependencies"><img src="https://img.shields.io/badge/Bundled%20Scripts-595854?style=flat&logo=python&logoColor=white" alt="Bundled Scripts" /></a>
+  <a href="#built-with-sardine-stack">Showcases</a> &nbsp;&middot;&nbsp;
+  <a href="#skills">Skills</a> &nbsp;&middot;&nbsp;
+  <a href="#install">Install</a> &nbsp;&middot;&nbsp;
+  <a href="./LICENSE">MIT License</a>
 </p>
 
-Lean, portable agent skills for **Claude Code**, **Codex**, **Cursor**, and **Antigravity**. Covers vertical-slice TDD workflow, high-contrast UI design, 60 fps motion graphics, 3-version app icons and logos, real-artifact QA, code review, technical writing, and GitHub PR discipline with zero framework lock-in.
+Lean, modular skills for coding agents that keep diffs focused, interfaces clean, and changes verified against real builds. Designed for Claude Code, Codex, Cursor, and Antigravity with zero framework lock-in.
+
+## Built with sardine-stack
+
+https://github.com/user-attachments/assets/db71c506-7ef1-4424-8b81-52f299b8ee67
+
+<details>
+<summary>More demos: Lineproof and Obelus</summary>
+
+**Lineproof** (internet lag monitor and tamper-evident ISP proof dossier)
+
+https://github.com/user-attachments/assets/d2ecee1a-50bd-4536-8fa2-24947ab15aa0
+
+**Obelus** (offline edit spotter for PDFs, Word files, images, and scans)
+
+https://github.com/user-attachments/assets/541989b5-360c-4fbb-8e07-bee292a64776
+
+</details>
+
+| Project | What it is | Skills used | Repo |
+| :--- | :--- | :--- | :--- |
+| **Pebblicons** | 1,150+ rounded icons in six matched styles | `sardine-design`, `sardine-motion`, `sardine-cover` | [View](https://github.com/matthewsardeng/pebblicons) |
+| **Lineproof** | Private internet lag monitor and ISP proof exporter | `sardine-launch`, `sardine-design`, `sardine-verify` | [View](https://github.com/matthewsardeng/Lineproof) |
+| **Obelus** | Offline diff tool for PDFs, Word files, and scans | `sardine-launch`, `sardine-design`, `sardine-review` | [View](https://github.com/matthewsardeng/Obelus) |
+| **Mimicube** | 3D Minecraft-skin VTuber stage and pose studio | `sardine-launch`, `sardine-design`, `sardine-motion` | [View](https://github.com/matthewsardeng/Mimicube) |
+| **Acuta** | Cross-platform screen recorder with sharp click zoom | `sardine-motion`, `sardine-verify`, `sardine-readme` | [View](https://github.com/matthewsardeng/Acuta) |
 
 ## Skills
 
-| Skill | Trigger | What it does |
-| :--- | :--- | :--- |
-| [sardine-mode](skills/sardine-mode/SKILL.md) | Automatic (core workflow) | Default engineering workflow: keeps app diffs small (with a creative-craft exemption), tests behavior first, blocks shortcuts, optimizes context without model hardcoding, and routes to specialist skills. |
-| [sardine-design](skills/sardine-design/SKILL.md) | UI, CSS, or PDF work | Solid `#FFFFFF`/`#0A0A0A` high-contrast UI, unboxed hairlines, A4 print/PDF, and lean anti-slop craft/QA. |
-| [sardine-motion](skills/sardine-motion/SKILL.md) | Videos, banners, animations, or decks | Cream Studio + Sardine Motion (`cream-sardine-parked`): 60 fps HyperFrames demos (DOM + SVG + core GSAP), static Liquid Glass, blocky creamy Foley + drop-aligned music, SVG banners, HTML decks, and FFmpeg QA. |
-| [sardine-icon](skills/sardine-icon/SKILL.md) | App icons, logos, or favicons | Always builds a 3-version trio (`App-Icon Craft`, `Logo-Design Vector`, `Sardine Hybrid`), renders a side-by-side proof sheet, and waits for selection before export. |
-| [sardine-catchup](skills/sardine-catchup/SKILL.md) | Explicit `catch up` / `/sardine-catchup` | Read-only recovery across recent chats, open notes, roadmaps, dirty branches, and open PRs in one 15-second ELI5 brief. |
-| [sardine-verify](skills/sardine-verify/SKILL.md) | Tests or proving a change | Proves changes work against the real built app, API, binary, banner, or video before claiming done. |
-| [sardine-review](skills/sardine-review/SKILL.md) | Debugging or PR review | Debugs hard bugs from a tight repro, reviews diffs for spec and security issues, and strips AI slop. |
-| [sardine-prose](skills/sardine-prose/SKILL.md) | Docs, RFCs, or prose cleanup | Keeps docs, RFCs, and copy clear, factual, audience-appropriate, and free of AI filler or em dashes. |
-| [sardine-cover](skills/sardine-cover/SKILL.md) | README banners or OG previews | Builds high-contrast Luminous Mist Diagonal README banners (`1600x533`), website OG/embed preview cards (`1200x630`), and dual-theme profile SVGs with deterministic checks. |
-| [sardine-readme](skills/sardine-readme/SKILL.md) | Creating or polishing a README | Writes or polishes layman-first `README.md` files with flat action buttons and video-only embeds; delegates banners and OG previews to `sardine-cover`. |
-| [sardine-github](skills/sardine-github/SKILL.md) | Git commits, PRs, or GitHub actions | Manages branches, commits, PRs, issues, releases, and repo metadata safely with zero AI slop. |
-| [sardine-launch](skills/sardine-launch/SKILL.md) | Starting a new project or roadmap | Guides idea intake, visual storyboard approval, private repo bootstrap, `state.json`, Milestone Cards, and a repeatable Loop Prompt with Draft PR gates. |
-
-Skill dependencies:
-
-- `sardine-mode` routes into all 11 specialist skills.
-- `sardine-design` hands off to `sardine-verify`.
-- `sardine-motion` hands off media and deck checks to `sardine-verify` and inherits `sardine-design` tokens for HTML decks.
-- `sardine-icon` combines app-icon layering craft, geometric logo design, and `sardine-design` high-contrast discipline.
-- `sardine-catchup` runs on explicit user request only and performs read-only recovery across chats, notes, roadmaps, and git/PRs.
-- `sardine-review` references `sardine-verify`, `sardine-prose`, and `sardine-github` in its pre-commit gate.
-- `sardine-cover` pairs with `sardine-readme` and `sardine-verify` for README hero banners, website OG/embed previews, and profile SVGs.
-- `sardine-readme` builds on `sardine-prose` and delegates banner and OG/embed preview design to `sardine-cover`.
-- `sardine-github` builds on `sardine-prose` and `sardine-review`.
-- `sardine-launch` integrates `sardine-mode`, `sardine-design`, `sardine-verify`, `sardine-review`, `sardine-prose`, and `sardine-github`.
-
-## Bundled Scripts (Zero Dependencies)
-
-| Script | Purpose |
+| Skill | What it does |
 | :--- | :--- |
-| [check-prose.py](skills/sardine-prose/scripts/check-prose.py) | Scans Markdown/text (`--readme`) and source comments (`--code`) for `U+2014` em dashes, AI-slop filler, and broken relative links. |
-| [preflight-diff.py](skills/sardine-review/scripts/preflight-diff.py) | Scans git diffs and commits for `[DEBUG-*]` probes, secret leaks, `.env` files, AI `Co-Authored-By` trailers, and doc em dashes. |
-| [render-banner.mjs](skills/sardine-cover/scripts/render-banner.mjs) | Audits README SVG banners for GitHub CSP safety and renders light, dark (`#0d1117`), and reduced-motion PNGs. |
-| [audit-readme.py](skills/sardine-readme/scripts/audit-readme.py) | Audits `README.md` for em dashes, AI-slop filler, broken links, badge walls (`> 5`), mixed video+image previews, and leftover placeholders. |
-| [trio-sheet.py](skills/sardine-icon/scripts/trio-sheet.py) | Renders a 3-version side-by-side icon comparison board (`192px`, `64px`, `16px` light/dark) with SVG hygiene stats. |
-| [scan-unsettled.py](skills/sardine-catchup/scripts/scan-unsettled.py) | Scans open notes, dirty/unpushed repos, `state.json` milestones, optional open PRs, and the last 8 chat summaries. |
-| [init-roadmap.py](skills/sardine-launch/scripts/init-roadmap.py) | Bootstraps `state.json`, `LOOP_PROMPT.md`, `.antigravity/state.md`, and milestone cards from JSON spec, then runs `validate-roadmap.py`. |
-| [validate-roadmap.py](skills/sardine-launch/scripts/validate-roadmap.py) | Validates `docs/roadmap/state.json`, dependency graphs, disjoint parallel `files_owned` boundaries, and referenced milestone cards. |
+| `sardine-mode` | Core workflow, vertical-slice TDD, formal comments, and routing |
+| `sardine-design` | Solid `#FFFFFF`/`#0A0A0A` high-contrast UI and A4 print baseline |
+| `sardine-motion` | 60 fps Cream Studio demos, Liquid Glass, and creamy Foley QA |
+| `sardine-icon` | 3-version app icon and logo trio with visual selection gate |
+| `sardine-cover` | Luminous Mist README banners, OG cards, and profile SVGs |
+| `sardine-verify` | Real-artifact checks across UI, APIs, binaries, and media |
+| `sardine-review` | Tight-repro debugging, two-axis PR review, and deslop |
+| `sardine-prose` | Direct technical writing with zero AI filler or em dashes |
+| `sardine-readme` | Minimal typographic READMEs with deterministic audits |
+| `sardine-github` | Safe branches, atomic commits, PRs, and repo metadata |
+| `sardine-launch` | Idea grill, storyboard gate, and milestone loop bootstrap |
+| `sardine-catchup` | Explicit-only recovery across chats, notes, and open PRs |
+
+All skill definitions live inside [`skills/`](./skills).
 
 ## Install
 
@@ -59,7 +61,8 @@ Skill dependencies:
 npx skills add matthewsardeng/sardine-stack
 ```
 
-Or clone and copy directly:
+<details>
+<summary>Manual clone and copy</summary>
 
 ```bash
 git clone https://github.com/matthewsardeng/sardine-stack
@@ -69,17 +72,34 @@ cp -R sardine-stack/skills/* ~/.codex/skills/    # Codex
 cp -R sardine-stack/skills/* .cursor/skills/     # Cursor
 ```
 
+</details>
+
+<details>
+<summary>Bundled zero-dependency scripts (8)</summary>
+
+| Script | Purpose |
+| :--- | :--- |
+| `audit-readme.py` | Checks badges, link walls, stuffing, links, and em dashes |
+| `check-prose.py` | Scans prose and source comments for filler and em dashes |
+| `preflight-diff.py` | Flags debug markers, secrets, `.env` files, and AI trailers |
+| `render-banner.mjs` | Checks SVG CSP safety and renders light/dark banner PNGs |
+| `trio-sheet.py` | Renders isolated 3-version icon sheets at 192, 64, and 16 px |
+| `scan-unsettled.py` | Summarizes open notes, dirty repos, PRs, and recent chats |
+| `init-roadmap.py` | Generates `state.json`, loop prompt, state note, and cards |
+| `validate-roadmap.py` | Validates roadmap schemas, dependencies, and track ownership |
+
+</details>
+
 ## Requirements
 
-- None for the core workflow, writing standards, GitHub discipline, design tokens, or code review.
-- Optional headless Chromium/Brave or Playwright (`playwright-cli`) for visual screenshots and A4 PDF proof in `sardine-verify` and `sardine-design`.
-- Optional `ffmpeg` (plus external tools such as `hyperframes` and `earshot` when installed) for 60 fps video rendering and audio QA in `sardine-motion`.
-- Optional subagent delegation in your harness for `sardine-mode` context isolation and fresh-eyes review.
+- Core workflow, writing, design tokens, review, and GitHub skills need zero extra tools.
+- Optional headless Chromium or Playwright (`playwright-cli`) for visual and PDF checks.
+- Optional `ffmpeg`, `hyperframes`, and `earshot` for 60 fps demos and audio mastering.
 
 ## Customization
 
-Keep personal settings (workspace rules, temporary preferences, or project overrides) in your `AGENTS.md` or `CLAUDE.md` so upstream skill updates remain clean.
+Keep workspace rules and personal preferences in your `AGENTS.md` or `CLAUDE.md` so upstream updates stay clean.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](./LICENSE)
