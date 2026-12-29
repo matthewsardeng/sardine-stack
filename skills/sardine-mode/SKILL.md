@@ -61,7 +61,8 @@ Never preload sub-skills up front. Read the active phase skill before acting:
 - **Tests or proving a change works** -> `sardine-verify`
 - **Hard debugging, diff/PR review, perf/security audit, or deslop** -> `sardine-review`
 - **Docs, RFCs, changelogs, or unslopping prose** -> `sardine-prose`
-- **Creating or polishing a `README.md` or banner** -> `sardine-readme`
+- **README banners, website OG / embed preview cards, or profile header SVGs** -> `sardine-cover`
+- **Creating or polishing a `README.md`** -> `sardine-readme`
 - **Git commits, branches, PRs, issues, releases, or repo metadata** -> `sardine-github`
 - **New project launch, roadmap, or milestone loop** -> `sardine-launch`
 

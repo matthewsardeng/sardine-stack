@@ -16,19 +16,21 @@ Portable agent skills for software engineering, UI design, motion graphics, veri
 | [sardine-verify](skills/sardine-verify/SKILL.md) | Tests or proving a change | Proves changes work against the real built app, API, binary, banner, or video before claiming done. |
 | [sardine-review](skills/sardine-review/SKILL.md) | Debugging or PR review | Debugs hard bugs from a tight repro, reviews diffs for spec and security issues, and strips AI slop. |
 | [sardine-prose](skills/sardine-prose/SKILL.md) | Docs, RFCs, or prose cleanup | Keeps docs, RFCs, and copy clear, factual, audience-appropriate, and free of AI filler or em dashes. |
-| [sardine-readme](skills/sardine-readme/SKILL.md) | Creating or polishing a README | Writes or polishes layman-first `README.md` files and bespoke banners for apps, libraries, and GitHub profiles. |
+| [sardine-cover](skills/sardine-cover/SKILL.md) | README banners or OG previews | Builds high-contrast Luminous Mist Diagonal README banners (`1600x533`), website OG/embed preview cards (`1200x630`), and dual-theme profile SVGs with deterministic checks. |
+| [sardine-readme](skills/sardine-readme/SKILL.md) | Creating or polishing a README | Writes or polishes layman-first `README.md` files with flat action buttons and video-only embeds; delegates banners and OG previews to `sardine-cover`. |
 | [sardine-github](skills/sardine-github/SKILL.md) | Git commits, PRs, or GitHub actions | Manages branches, commits, PRs, issues, releases, and repo metadata safely with zero AI slop. |
 | [sardine-launch](skills/sardine-launch/SKILL.md) | Starting a new project or roadmap | Guides idea intake, visual storyboard approval, private repo bootstrap, `state.json`, Milestone Cards, and a repeatable Loop Prompt with Draft PR gates. |
 
 Skill dependencies:
 
-- `sardine-mode` routes into all 10 specialist skills.
+- `sardine-mode` routes into all 11 specialist skills.
 - `sardine-design` hands off to `sardine-verify`.
 - `sardine-motion` hands off media and deck checks to `sardine-verify` and inherits `sardine-design` tokens for HTML decks.
 - `sardine-icon` combines app-icon layering craft, geometric logo design, and `sardine-design` high-contrast discipline.
 - `sardine-catchup` runs on explicit user request only and performs read-only recovery across chats, notes, roadmaps, and git/PRs.
 - `sardine-review` references `sardine-verify`, `sardine-prose`, and `sardine-github` in its pre-commit gate.
-- `sardine-readme` builds on `sardine-prose`.
+- `sardine-cover` pairs with `sardine-readme` and `sardine-verify` for README hero banners, website OG/embed previews, and profile SVGs.
+- `sardine-readme` builds on `sardine-prose` and delegates banner and OG/embed preview design to `sardine-cover`.
 - `sardine-github` builds on `sardine-prose` and `sardine-review`.
 - `sardine-launch` integrates `sardine-mode`, `sardine-design`, `sardine-verify`, `sardine-review`, `sardine-prose`, and `sardine-github`.
 
@@ -38,7 +40,7 @@ Skill dependencies:
 | :--- | :--- |
 | [check-prose.py](skills/sardine-prose/scripts/check-prose.py) | Scans Markdown/text (`--readme`) and source comments (`--code`) for `U+2014` em dashes, AI-slop filler, and broken relative links. |
 | [preflight-diff.py](skills/sardine-review/scripts/preflight-diff.py) | Scans git diffs and commits for `[DEBUG-*]` probes, secret leaks, `.env` files, AI `Co-Authored-By` trailers, and doc em dashes. |
-| [render-banner.mjs](skills/sardine-readme/scripts/render-banner.mjs) | Audits README SVG banners for GitHub CSP safety and renders light, dark (`#0d1117`), and reduced-motion PNGs. |
+| [render-banner.mjs](skills/sardine-cover/scripts/render-banner.mjs) | Audits README SVG banners for GitHub CSP safety and renders light, dark (`#0d1117`), and reduced-motion PNGs. |
 | [audit-readme.py](skills/sardine-readme/scripts/audit-readme.py) | Audits `README.md` for em dashes, AI-slop filler, broken links, badge walls (`> 5`), mixed video+image previews, and leftover placeholders. |
 | [trio-sheet.py](skills/sardine-icon/scripts/trio-sheet.py) | Renders a 3-version side-by-side icon comparison board (`192px`, `64px`, `16px` light/dark) with SVG hygiene stats. |
 | [scan-unsettled.py](skills/sardine-catchup/scripts/scan-unsettled.py) | Scans open notes, dirty/unpushed repos, `state.json` milestones, optional open PRs, and the last 8 chat summaries. |

@@ -55,7 +55,7 @@ Omit unused sections cleanly; keep every README scannable (typically 40-150 line
 6. **License:** Exact SPDX identifier and relative link to `LICENSE`.
 
 ### Mode C: GitHub Profile README (`<username>/<username>`)
-1. **Header:** Light/dark `<picture>` banner (warm/neutral light + cool GitHub `#0d1117` dark) via [banner-craft.md](banner-craft.md).
+1. **Header:** Light/dark `<picture>` banner (warm/neutral light + cool GitHub `#0d1117` dark) via `sardine-cover`.
 2. **Personal Bio:** 2-3 authentic, straightforward sentences grounding background, focus, and craft.
 3. **Contact Buttons:** Single row of flat `shields.io` contact links matching verified destinations only.
 4. **Compact Scannable Tables:** Short high-substance sections (for example, `## Focus`, `## Recognition & credentials`, `## Roles & stack`), ~30-60 lines total, zero third-party stats widget clutter.

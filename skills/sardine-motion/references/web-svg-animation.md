@@ -1,6 +1,6 @@
 # Web, SVG, Logo & Character 60 fps Animation Craft
 
-Craft rules for alive 60 fps organic SVG motion and reference-matched micro-animations (`reanimate`). For animated README banner layout and GitHub SVG constraints, read `sardine-readme`'s `references/banner-craft.md`.
+Craft rules for alive 60 fps organic SVG motion and reference-matched micro-animations (`reanimate`). For animated README banner layout and GitHub SVG constraints, read `sardine-cover`'s `references/cover-craft.md`.
 
 ## 1. Alive 60 fps Physics (Organic Subjects, Mascots & Icons Only)
 

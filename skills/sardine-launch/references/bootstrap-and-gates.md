@@ -47,4 +47,4 @@ Never hardcode vendor model names inside reusable skills; assign abstract role t
 Parallel execution rules:
 - **Phase A (Sequential Foundation):** Build foundational slices (`M1`, `M2`: schema, domain types, storage, API contracts) sequentially until shared contracts are frozen and merged to `main`.
 - **Phase B (Controlled Parallelism, max 2 tracks):** Only after contracts are frozen, run at most 2 strictly disjoint tracks in parallel (validated by `validate-roadmap.py` for zero overlapping `files_owned`). Run the second track in `git worktree add ../<Project>-wt-<track> -b feat/<id>` using the same Loop Prompt with `track=<name>`.
-- **Phase C (Integration & Release Gate):** Merge parallel Draft PRs into `main`, then run dedicated Integration and Release milestones (`sardine-verify`, `sardine-review`, `sardine-readme`).
+- **Phase C (Integration & Release Gate):** Merge parallel Draft PRs into `main`, then run dedicated Integration and Release milestones (`sardine-verify`, `sardine-review`, `sardine-cover`, `sardine-readme`).

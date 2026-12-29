@@ -1,14 +1,14 @@
 ---
 name: sardine-readme
-description: "Layman-first README.md files, flat action buttons, Luminous Mist banners, video-only embeds, and deterministic audit-readme.py QA."
+description: "Layman-first README.md files, flat action buttons, video-only embeds, and deterministic audit-readme.py QA."
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
-# Sardine README (v3.0.0)
+# Sardine README (v3.1.0)
 
-Build crisp, scannable, layman-first `README.md` files grounded in verified repository facts. Follow `sardine-prose` (plain everyday English up top, exact specs at bottom, zero `U+2014` em dashes). Load [references/banner-craft.md](references/banner-craft.md) for banners/OG cards and [references/readme-templates.md](references/readme-templates.md) for skeletons and mode outlines.
+Build crisp, scannable, layman-first `README.md` files grounded in verified repository facts. Follow `sardine-prose` (plain everyday English up top, exact specs at bottom, zero `U+2014` em dashes). Delegate banner and website OG/embed preview art creation and verification to `sardine-cover`. Load [references/readme-templates.md](references/readme-templates.md) for skeletons and mode outlines.
 
 ## 1. Fact-First Repo Scan
 
@@ -17,7 +17,7 @@ Build crisp, scannable, layman-first `README.md` files grounded in verified repo
 
 ## 2. 5-Second Above-the-Fold & Media Policy
 
-- **Header:** Default project banners (`1600x533`) and website OG cards (`1200x630`) use Luminous Mist Diagonal PNG (`Dark Tactile Studio` saved as alternative). Use `<picture>` (`prefers-color-scheme: dark`) for dual-theme SVG pairs. Text-first fallback: `# <Project>` + 1-2 sentence plain-English summary.
+- **Header:** Embed existing project banners (`assets/banner.png`), `<picture>` (`prefers-color-scheme: dark`) dual-theme SVG pairs, or text-first `# <Project>` + 1-2 sentence plain-English summary. When creating or refreshing a banner or website OG preview card, invoke `sardine-cover`.
 - **Curated flat action buttons:** Single centered row of **at most 5** flat `shields.io` buttons (`?style=flat&logo=...&logoColor=white`) linking only to verified destinations (primary accent CTA + charcoal/neutral secondaries). Never pad redundant links (`LICENSE` button when `## License` exists).
 - **Zero clutter:** Ban CI/coverage/stars/version/visitor badge walls, GitHub stats widgets, emoji headings, divider spam, and invented stats.
 - **Video-only Preview / Demo embeds:** Place the bare `https://github.com/user-attachments/assets/<uuid>` URL on its own line under `## Preview` or `## Demo` with **zero redundant static thumbnail**. To upload: encode `< 10 MB` (`yuv420p`, `bt709`, `+faststart`), stage in `browser_sandbox/uploads/`, upload via classic GitHub `<file-attachment>` draft comment box (never submitted) with the `browser` subagent, verify live playback, and commit via PR.
@@ -35,7 +35,6 @@ A first-time non-technical reader must understand what the project does and how 
 python3 <sardine-readme-dir>/scripts/audit-readme.py <path/to/README.md>
 python3 <sardine-prose-dir>/scripts/check-prose.py --readme <path/to/README.md>
 ```
-- **PNG banners / OG cards:** Verify exact dimensions (`1600x533` / `1200x630`) and visually inspect via `read_file`.
-- **SVG banners:** Run `node <sardine-readme-dir>/scripts/render-banner.mjs <banner.svg> [banner-dark.svg] --out /tmp/banner-verify` and inspect light, `#0d1117` dark, and reduced-motion PNGs.
+- **Banners / OG cards:** Verify generated PNG banners (`1600x533`), OG cards (`1200x630`), and SVG banners via `sardine-cover`.
 
 **Iron Gate:** Never ship placeholders, broken relative links, badge walls (`> 5`), mixed video+image previews, unverified commands, AI slop, or em dashes.
