@@ -9,6 +9,8 @@ Use this module when designing, auditing, or distilling UI layouts and copy on t
   - **Muddy off-white / gray section washes:** Tinting page grounds `#FCFBF9` or alternating `#F7F8FA` gray bands instead of solid `#FFFFFF` (`#0A0A0A` dark) with crisp `1px` hairlines and high-contrast ink.
   - **Uniform card soup:** Identical rounded cards with `shadow-sm` everywhere; use unboxed `1px` hairlines directly on solid ground.
   - **Left accent stripes (`edge-stripe`):** Thick colored `border-left` bars on cards/rows (exempt blockquotes, alerts, toasts, focus rings, active nav rails, timeline rails).
+  - **Pill & badge soup:** Bordered status pills, tag chips, provenance boxes, and category/count capsules anywhere in tables, headers, or cards. Use plain typography, inline color-paired text, Pebblicons icons, or visual gauges instead.
+  - **Cramped text-wall dashboards:** Wall-to-wall multi-column text spreadsheets lacking outer whitespace (`>= 28-40px`), open gutters (`>= 20-28px`), focal hierarchy, or real-data visual encoding.
   - **Icon tiles on rows, decorative `01/02/03` numbering, circular status/bullet dots:** Strictly banned. Use plain text, `tabular-nums`, `#seq` indexes, or uniform geometric icons.
   - **Eyebrow / kicker spam & accent-word headlines:** `0` eyebrows in apps, max `1-2` on sites. Keep headers monochrome (no colored or italic-serif gimmick words).
   - **Template punctuation & cliché chrome:** Middle-dot metadata chains, trailing `->` arrows on every button, `"Welcome back, <Name>!"` + 3 sparkline KPI cards with no baseline (`+12%` vs what?), fake macOS 3-dot code headers, arbitrary pixel nudges, and subtitles restating headings.
@@ -17,7 +19,7 @@ Use this module when designing, auditing, or distilling UI layouts and copy on t
 ## 2. Structural Patterns & Distillation
 
 - **Never nest modals:** Replace stacked dialogs with inline searchable token/combobox inputs, `<details>` progressive disclosure, drawers/sheets, dedicated routes, or non-blocking undo toasts.
-- **Exceptions-only badges:** Strip `Active`, `On time`, `Delivered` from healthy rows; highlight only anomalies (`Delayed`, `Failed`, `Overdue`). Exempt peer-lifecycle workflow tables (`Draft`/`Scheduled`/`Published`). Always pair color with text.
+- **Zero pills & visual-first encoding:** Communicate status, provenance, and comparisons using clean typographic scale, inline semantic color + plain text, Pebblicons icons, and modular widget-like data visuals (radial arcs, Bézier flow diagrams, Pareto/scatter charts, proportional bars, stepped timelines) separated by generous negative space (`>= 20-28px`). Reserve bordered callout containers strictly for actionable system alerts or errors. Always pair color with text.
 - **Full-row clickable nav lists:** Wrap master-detail rows in semantic `<a href>`/`<button>` (`min-height: 44px`) with a trailing `>`. Keep secondary actions (delete/menu) as distinct siblings. Exempt copyable/editable data grids.
 - **Two-pass distillation:**
   - *Pass 1 (chrome):* Remove greeting banners, filler KPI rows, wrapper cards, duplicate actions, and dead margins.
