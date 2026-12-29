@@ -1,4 +1,6 @@
-# Cream Studio + Obelus Hybrid (`v9.1.0`): Shot Patterns
+# Cream Studio Bespoke (`v9.2.0`): Kinetic Building Blocks
+
+Mix, invent, and combine these non-template building blocks to give every product a distinct, high-energy 60 fps film inside one unified Cream Studio visual language. Never repeat the same opening hook or act order across sibling videos.
 
 All recipes assume a `1920x1080` `#main` canvas driven by a paused GSAP timeline (`gsap.timeline({ paused: true })`) exposed on `window.__timelines["main"]`. Initialize all hidden and starting transform states with immediate `gsap.set(...)` calls **outside** `tl` so frame 0 is exact with zero lint warnings. Zero blur tweens, zero `clip-path` curtains, zero traffic-light dots, zero status dots, zero decorative pills, zero `U+2014` em dashes.
 
@@ -11,7 +13,7 @@ All recipes assume a `1920x1080` `#main` canvas driven by a paused GSAP timeline
     #F5F4EE;
 }
 ```
-Stick to a strict 3-tone palette: warm cream `#F5F4EE`, matte obsidian `#141518` (strictly inside bezels/CLI windows), neutral grays, and **ONE** real brand accent (+ one soft tint).
+Stick to a strict 3-tone palette: warm cream `#F5F4EE`, matte obsidian `#141518` (strictly inside bezels/CLI/editor windows), neutral grays, and **ONE** real brand accent (+ one soft tint).
 
 ## 2. Soft Behind-Text Sweep (`.hl-em`) vs Outro-Only Underline (`.ul-em`)
 Keep `Montserrat 900` (`-0.04em`) on the entire headline. **Do not underline every scene headline.** Use `isolation: isolate; z-index: 1` on `.hl-wrap` so `.hl-em` paints cleanly behind text with zero HyperFrames `negative_z_index` warning:
@@ -46,14 +48,34 @@ Keep `Montserrat 900` (`-0.04em`) on the entire headline. **Do not underline eve
 }
 ```
 
-## 3. 2-Bubble Human Friction Hook
-Left white bubble (`border-radius: 26px 26px 26px 8px`) with sender + relatable quote + muted mono file reference, followed at `~1.35s` by a crisp right dark bubble (`#141518`, `#F5F4EE` text, `border-radius: 26px 26px 8px 26px`). Morph the top headline cleanly via `y` + `opacity`.
+## 3. Cold-Open Live SVG Blueprint / Vector Genesis (`stroke-dashoffset`)
+Draw crisp geometric gridlines, keylines, or wireframe paths directly on frame 0 using exact `path.getTotalLength()` values initialized with `gsap.set(line, { strokeDasharray: len, strokeDashoffset: len })`. Pair the line draw with an oversized focal mark morphing or snapping onto the grid on each beat before compressing magnetically into the music drop.
 
-## 4. Split Live Inspector + Scan Beam + `getPointAtLength()` Cursor
-Stationary left headline (`left: 160px; width: 540px`) paired with right interactive `#FFFFFF` window (`left: 760px; width: 1000px`). Sweep a `2px` accent scan beam vertically (`y: 0 -> rowBottom`), tweening each row's `backgroundColor`, `color`, strikethrough `scaleX`, and new value `opacity`/`x` sequentially as the beam passes. Glide a crisp SVG cursor along a quadratic `<path>` via `cursorPath.getPointAtLength(t * pathLen)` and tap the target item with a tactile `scale: 0.95 -> 1.0` bounce.
+## 4. Radial Orbital Burst & Counter-Scrolling Parallax Ribbons
+On the music drop, launch pre-mounted tiles outward from center using polar offsets (`x: Math.cos(a) * r, y: Math.sin(a) * r`) with `ease: "expo.out"`, then hand off immediately into 2 to 3 full-width horizontal ribbons drifting in alternating directions (`x` tweens, GPU-only `transform`, zero DOM cloning during scrub) to sustain silky kinetic depth behind the hero lockup.
 
-## 5. Dark-Bezel GPU Curtain Wipe (Open Gutter Alignment)
-Frame the sheet inside a `#141518` bezel (`#282A31` border, zero macOS traffic lights). Format content as **strict 2-column rows** (labels on the left, values on the right) so the sweeping `#14B8A6`/accent divider stops in the **open center gutter** (`~42%`) and never slices characters in half. Mask purely with synchronized GPU `translateX`:
+## 5. Diagonal Wave-Ripple Multi-Variant Grid (`stagger: { grid, from }`)
+Pre-mount every variant layer inside an absolute stack so zero `innerHTML` mutations happen during scrubbing. On each style switch, sweep opacity and spring lift (`y: -6 -> 0`, `scale: 0.96 -> 1.0`) diagonally across the matrix using GSAP grid stagger:
+```js
+tl.fromTo(nextCells,
+  { opacity: 0, y: 10, scale: 0.92 },
+  { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(1.4)",
+    stagger: { amount: 0.24, grid: [rows, cols], from: "start" } },
+  tc
+);
+```
+
+## 6. Optical Loupe Magnifier Over Precision Grid
+Frame a circular static Liquid Glass lens (`border-radius: 50%`) translating smoothly across a showcase item while revealing an enlarged copy of the focal SVG over crisp hairline coordinates (`0`, `12`, `24` axes). Keep the glass blur static; animate only `x`, `y`, and `scale`.
+
+## 7. Live SVG Bezier Signal-Router Node Graph
+Connect a core hub node to downstream specialist nodes using quadratic or cubic `<path>` conduits. Keep subtle static base strokes in `#CFCBC0`, and overlay bright accent pulse paths whose `strokeDasharray: "64 " + len` sweeps `strokeDashoffset` from `64` to `-len` on each beat. Sync destination node glow (`borderColor`, `backgroundColor`, `scale: 1.0 -> 1.03 -> 1.0`) exactly to pulse arrival.
+
+## 8. Parallel Concurrent Pipeline Lanes
+Frame 3 to 4 horizontal lanes inside a matte `#141518` runner bezel. Drive each lane's `scaleX` progress bar concurrently with slightly offset durations (`0.9-1.4 s`), stagger crisp result telemetry on completion, and punctuate the finished run with a tilted border stamp (`scale: 1.38 -> 1.0, rotation: -6, ease: "back.out(1.5)"`).
+
+## 9. Dark-Bezel GPU Curtain Wipe (Open Gutter Alignment)
+Frame the sheet inside a `#141518` bezel (`#282A31` border, zero macOS traffic lights). Format content as **strict column grids or 2-column rows** so the sweeping accent divider stops cleanly in an **open gutter** (`~40-44%`) and never slices icons or characters in half. Mask purely with synchronized GPU `translateX`:
 ```js
 const shift = x - STAGE_W;
 gsap.set(maskEl, { x: shift });
@@ -61,17 +83,11 @@ gsap.set(maskInnerEl, { x: -shift });
 gsap.set(dividerEl, { x });
 ```
 
-## 6. Calm 2-Card Proof (Toggle + Table Swap or CLI)
-Two equal `#FFFFFF` cards (or one `#141518` terminal card + one `#FFFFFF` card) side-by-side (`1600px` centered grid). Glide the cursor onto a rocker switch (`backgroundColor` + knob `x` tween) and bounce key `0` metrics smoothly in accent ink. Type CLI commands cleanly on one line via `textContent = cmd.slice(0, Math.round(n))`.
+## 10. Spatial Match-Cut Continuity & Ambient Finale
+Instead of fading every act to blank cream, carry one anchor element across acts (e.g., zoom a hero tile into the grid wall, collapse a code window into the router hub, converge distributed harness nodes back into the wordmark emblem). Finish on a calm, centered lockup with gentle continuous ambient life (orbiting brand marks, hairline progress strip, or `scale: 1.0 -> 1.02` breath) through the exact end frame.
 
-## 7. Proof Report / Dossier + Tilted Stamp + Filling Progress Bar
-Centered elevated `#FFFFFF` card displaying staggered finding rows, monospace SHA-256 hashes or summary stats, a crisp `scaleX: 0 -> 1` accent progress bar (`0% -> 100%`), and a tilted border stamp landing with `scale: 1.38 -> 1.0, rotation: -6, ease: "back.out(1.5)"`.
-
-## 8. Quiet 3-Step Hairline Outro (Living Breath)
-Top hairline strip with 3 short verbs (`Compare / Verify / Export`) and a sliding accent indicator bar (`x` tween), quiet centered emblem (`scale 0.94 -> 1.0`, zero ripple) + `Montserrat 900` wordmark + tagline with the single `.ul-em` underline + unboxed `JetBrains Mono` repo URL. Wrap inner content in `#outro-breath` and apply a gentle `scale: 1.0 -> 1.02` (`sine.inOut`) through the exact end frame.
-
-## 9. Static Liquid Glass Overlay (Optional)
-Use strictly as a **static** frosted lens over crisp moving tiles (never animate blur):
+## 11. Static Liquid Glass Overlay (Optional)
+Use strictly as a **static** frosted lens or dock over crisp moving tiles (never animate blur):
 ```css
 .liquid-glass-lens {
   background: linear-gradient(152deg, rgba(255, 255, 255, 0.62) 0%, rgba(245, 244, 238, 0.38) 55%, rgba(var(--accent-rgb), 0.08) 100%);

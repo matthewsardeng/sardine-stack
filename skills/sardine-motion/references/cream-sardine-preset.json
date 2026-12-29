@@ -1,6 +1,6 @@
 {
-  "id": "cream-sardine-hybrid",
-  "name": "Cream Studio + Obelus Hybrid (v9.1.0)",
+  "id": "cream-sardine-bespoke",
+  "name": "Cream Studio Bespoke (v9.2.0)",
   "status": "default",
   "saved_date": "2026-12-29",
   "sources": [
@@ -8,6 +8,8 @@
     "obelus-demo-v8",
     "sardine-motion"
   ],
+  "anti_template_rule": "bespoke_product_native_choreography_required",
+  "motion_density": "high_continuous_micro_life",
   "palette": {
     "background": "#F5F4EE",
     "background_glow_primary": "rgba(11, 122, 110, 0.12)",
@@ -39,7 +41,8 @@
     "grid_width_px": 1600,
     "margin_x_px": 160,
     "card_rotation_deg": 0,
-    "preferred_beats": 7,
+    "preferred_acts_range": [5, 7],
+    "ban_default_chat_hook_reuse": true,
     "strict_three_tone_palette": true,
     "curtain_gutter_aligned": true,
     "allow_eyebrows": false,
@@ -51,14 +54,15 @@
   },
   "motion": {
     "fps": 60,
-    "transition": "gpu-transform-opacity-glide",
+    "transition": "spatial-match-cut-and-gpu-glide",
     "transition_duration_s": 0.34,
     "state_tween_duration_s": 0.28,
     "allow_abrupt_classname_flashes": false,
     "allow_blur_tweens": false,
     "allow_clip_path_wipes": false,
     "require_immediate_gsap_set_init": true,
-    "require_outro_living_breath": true
+    "require_continuous_micro_life": true,
+    "require_ambient_finale": true
   },
   "default_audio_profile": "upbeat_tactile_sfx",
   "audio_profiles": {
@@ -76,8 +80,8 @@
       "music_cache_dir": "~/.cache/sardine-motion/music/",
       "sfx_timbre": "crisp warm real tactile Foley (tick, mouse click, rocker toggle, soft thump, keyboard burst, stamp press)",
       "sfx_lowpass_hz_range": [4200, 4800],
-      "sfx_voice_count_range": [3, 5],
-      "sfx_cue_count_range": [8, 14],
+      "sfx_voice_count_range": [3, 6],
+      "sfx_cue_count_range": [8, 18],
       "identical_voice_per_repeated_animation": true,
       "allow_whooshes": false,
       "allow_stacked_sfx": false,

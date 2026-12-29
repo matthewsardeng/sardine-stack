@@ -13,11 +13,11 @@ Lean, modular skills for coding agents that keep diffs focused, interfaces clean
 
 ## Preview
 
-https://github.com/user-attachments/assets/21c9ce96-d9f4-4992-bb82-baf16df0b6f4
+https://github.com/user-attachments/assets/fb79df2a-d259-4714-aad2-1a7703809fa6
 
 ## Built with sardine-stack
 
-https://github.com/user-attachments/assets/8a6d48f2-ecab-44da-9011-0b02543ace59
+https://github.com/user-attachments/assets/5a38b096-b5fe-41f8-adb5-4a2732d8555e
 
 <details>
 <summary>More demos: Lineproof and Obelus</summary>
@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/3024b41d-169d-42e8-833b-77e1b80652c4
 | :--- | :--- |
 | `sardine-mode` | Core workflow, vertical-slice TDD, formal comments, and routing |
 | `sardine-design` | Solid `#FFFFFF`/`#0A0A0A` high-contrast UI and A4 print baseline |
-| `sardine-motion` | 60 fps Cream Studio + Obelus Hybrid demos and upbeat Foley QA |
+| `sardine-motion` | 60 fps bespoke Cream Studio demos with upbeat Foley QA |
 | `sardine-icon` | 3-version app icon and logo trio with visual selection gate |
 | `sardine-cover` | Luminous Mist README banners, OG cards, and profile SVGs |
 | `sardine-verify` | Real-artifact checks across UI, APIs, binaries, and media |
