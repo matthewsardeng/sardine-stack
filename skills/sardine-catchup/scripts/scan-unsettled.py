@@ -108,7 +108,7 @@ def scan_repos(workspace: Path, with_gh: bool) -> list[dict[str, Any]]:
             except (subprocess.SubprocessError, json.JSONDecodeError, OSError):
                 pass
 
-        if dirty_count > 0 or ahead > 0 or on_branch or pending_milestones or has_state_md or prs:
+        if dirty_count > 0 or ahead > 0 or on_branch or pending_milestones or prs:
             results.append(
                 {
                     "name": repo.name,
@@ -137,7 +137,9 @@ def scan_recent_chats(max_chats: int) -> list[dict[str, str]]:
     candidates.sort(reverse=True)
 
     chats = []
-    for mtime, cid, log in candidates[:max_chats]:
+    for mtime, cid, log in candidates:
+        if len(chats) >= max_chats:
+            break
         first_user = ""
         last_user = ""
         last_agent = ""
@@ -148,27 +150,29 @@ def scan_recent_chats(max_chats: int) -> list[dict[str, str]]:
                         rec = json.loads(line)
                     except json.JSONDecodeError:
                         continue
-                    role = str(rec.get("role", rec.get("type", ""))).lower()
-                    content = str(rec.get("content", rec.get("text", "")))
+                    rec_type = str(rec.get("type", "")).upper()
+                    role = str(rec.get("role", "")).lower()
+                    content = str(rec.get("content") or rec.get("response") or rec.get("text") or "")
                     if not content.strip():
                         continue
-                    m = re.search(r"<USER_REQUEST>(.*?)</USER_REQUEST>", content, re.S)
-                    if m:
-                        content = m.group(1)
-                    if "user" in role:
+                    if rec_type == "USER_INPUT" or "user" in role:
+                        m = re.search(r"<USER_REQUEST>(.*?)</USER_REQUEST>", content, re.S)
+                        user_text = m.group(1) if m else content
                         if not first_user:
-                            first_user = clip(content, 120)
-                        last_user = clip(content, 120)
-                    elif "assistant" in role or "model" in role:
+                            first_user = clip(user_text, 120)
+                        last_user = clip(user_text, 120)
+                    elif rec_type == "PLANNER_RESPONSE" or "assistant" in role or "model" in role:
                         last_agent = clip(content, 140)
         except OSError:
+            continue
+        if not first_user:
             continue
         ts = datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M")
         chats.append(
             {
                 "id": cid,
                 "updated": ts,
-                "topic": first_user or "(no user prompt text)",
+                "topic": first_user,
                 "last_user": last_user,
                 "last_agent": last_agent,
             }

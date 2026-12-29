@@ -9,6 +9,7 @@ Zero third-party Python dependencies.
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import re
 import shutil
@@ -44,18 +45,13 @@ def audit_svg(svg_text: str) -> dict[str, object]:
     }
 
 
-def inline_svg(raw: str, size: int) -> str:
+def svg_img(raw: str, size: int, current_color: str = "#09090B") -> str:
+    """Embed SVG as an isolated base64 data URI to prevent cross-card <defs> ID collisions."""
     cleaned = re.sub(r"<\?xml[^>]*\?>", "", raw).strip()
     cleaned = re.sub(r"<!DOCTYPE[^>]*>", "", cleaned, flags=re.I).strip()
-    if re.search(r"<svg\b[^>]*\bwidth=", cleaned, re.I):
-        cleaned = re.sub(r'\bwidth="[^"]*"', f'width="{size}"', cleaned, count=1)
-    else:
-        cleaned = re.sub(r"<svg\b", f'<svg width="{size}"', cleaned, count=1, flags=re.I)
-    if re.search(r"<svg\b[^>]*\bheight=", cleaned, re.I):
-        cleaned = re.sub(r'\bheight="[^"]*"', f'height="{size}"', cleaned, count=1)
-    else:
-        cleaned = re.sub(r"<svg\b", f'<svg height="{size}"', cleaned, count=1, flags=re.I)
-    return cleaned
+    cleaned = re.sub(r"\bcurrentColor\b", current_color, cleaned)
+    encoded = base64.b64encode(cleaned.encode("utf-8")).decode("ascii")
+    return f'<img src="data:image/svg+xml;base64,{encoded}" width="{size}" height="{size}" alt="" />'
 
 
 def build_html(title: str, items: list[tuple[str, str, str, str, dict[str, object]]]) -> str:
@@ -72,13 +68,13 @@ def build_html(title: str, items: list[tuple[str, str, str, str, dict[str, objec
                 <span class="name">{html.escape(name)}</span>
               </div>
               <div class="hero-stage">
-                <div class="{squircle_cls}">{inline_svg(raw_svg, 192)}</div>
+                <div class="{squircle_cls}">{svg_img(raw_svg, 192, "#09090B")}</div>
               </div>
               <div class="ladder">
-                <div class="tile light"><span class="sz">64</span>{inline_svg(raw_svg, 64)}</div>
-                <div class="tile dark"><span class="sz">64</span>{inline_svg(raw_svg, 64)}</div>
-                <div class="tile light sm"><span class="sz">16</span>{inline_svg(raw_svg, 16)}</div>
-                <div class="tile dark sm"><span class="sz">16</span>{inline_svg(raw_svg, 16)}</div>
+                <div class="tile light"><span class="sz">64</span>{svg_img(raw_svg, 64, "#09090B")}</div>
+                <div class="tile dark"><span class="sz">64</span>{svg_img(raw_svg, 64, "#F0F6FC")}</div>
+                <div class="tile light sm"><span class="sz">16</span>{svg_img(raw_svg, 16, "#09090B")}</div>
+                <div class="tile dark sm"><span class="sz">16</span>{svg_img(raw_svg, 16, "#F0F6FC")}</div>
               </div>
               <p class="idea">{html.escape(idea)}</p>
               <div class="meta">

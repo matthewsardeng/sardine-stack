@@ -2,7 +2,13 @@
   <img src="./assets/banner.png" width="100%" alt="sardine-stack: modular engineering, design, motion, and verification skills for coding agents." />
 </p>
 
-Portable agent skills for software engineering, UI design, motion graphics, verification, code review, technical writing, and GitHub workflows. Works in Antigravity, Claude Code, Codex, and Cursor, using optional browser, media, or subagent tools when available and falling back cleanly when they are not.
+<p align="center">
+  <a href="#install"><img src="https://img.shields.io/badge/Quick%20Install-0B7A6E?style=flat&logo=terminal&logoColor=white" alt="Quick Install" /></a>
+  <a href="#skills"><img src="https://img.shields.io/badge/Skills-161616?style=flat&logo=buffer&logoColor=white" alt="Skills" /></a>
+  <a href="#bundled-scripts-zero-dependencies"><img src="https://img.shields.io/badge/Bundled%20Scripts-595854?style=flat&logo=python&logoColor=white" alt="Bundled Scripts" /></a>
+</p>
+
+Lean, portable agent skills for **Claude Code**, **Codex**, **Cursor**, and **Antigravity**. Covers vertical-slice TDD workflow, high-contrast UI design, 60 fps motion graphics, 3-version app icons and logos, real-artifact QA, code review, technical writing, and GitHub PR discipline with zero framework lock-in.
 
 ## Skills
 
@@ -45,8 +51,6 @@ Skill dependencies:
 | [trio-sheet.py](skills/sardine-icon/scripts/trio-sheet.py) | Renders a 3-version side-by-side icon comparison board (`192px`, `64px`, `16px` light/dark) with SVG hygiene stats. |
 | [scan-unsettled.py](skills/sardine-catchup/scripts/scan-unsettled.py) | Scans open notes, dirty/unpushed repos, `state.json` milestones, optional open PRs, and the last 8 chat summaries. |
 | [init-roadmap.py](skills/sardine-launch/scripts/init-roadmap.py) | Bootstraps `state.json`, `LOOP_PROMPT.md`, `.antigravity/state.md`, and milestone cards from JSON spec, then runs `validate-roadmap.py`. |
-| [validate-timeline.py](skills/sardine-motion/scripts/validate-timeline.py) | Validates `timeline.json` durations, gaps/overlaps, cue bounds, and static-hold thresholds. |
-| [check-framing.mjs](skills/sardine-motion/scripts/check-framing.mjs) | Runs zero-dep CDP framing audits (`--serve` multi-scene iframe support, scrollbars, clipping, broken images, remote fonts, face clearance). |
 | [validate-roadmap.py](skills/sardine-launch/scripts/validate-roadmap.py) | Validates `docs/roadmap/state.json`, dependency graphs, disjoint parallel `files_owned` boundaries, and referenced milestone cards. |
 
 ## Install
@@ -69,7 +73,7 @@ cp -R sardine-stack/skills/* .cursor/skills/     # Cursor
 
 - None for the core workflow, writing standards, GitHub discipline, design tokens, or code review.
 - Optional headless Chromium/Brave or Playwright (`playwright-cli`) for visual screenshots and A4 PDF proof in `sardine-verify` and `sardine-design`.
-- Optional `ffmpeg` (plus external tools such as `hyperframes`, `take-one`, `reanimate`, `real-sound`, or `earshot` when installed) for video rendering and audio checks in `sardine-motion`.
+- Optional `ffmpeg` (plus external tools such as `hyperframes` and `earshot` when installed) for 60 fps video rendering and audio QA in `sardine-motion`.
 - Optional subagent delegation in your harness for `sardine-mode` context isolation and fresh-eyes review.
 
 ## Customization
