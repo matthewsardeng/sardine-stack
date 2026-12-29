@@ -11,9 +11,13 @@
 
 Lean, modular skills for coding agents that keep diffs focused, interfaces clean, and changes verified against real builds. Designed for Claude Code, Codex, Cursor, and Antigravity with zero framework lock-in.
 
+## Preview
+
+https://github.com/user-attachments/assets/d34b6d81-15fc-45c7-a3b0-5b781ffb7107
+
 ## Built with sardine-stack
 
-https://github.com/user-attachments/assets/db71c506-7ef1-4424-8b81-52f299b8ee67
+https://github.com/user-attachments/assets/22e2fe89-12c5-44ce-bfeb-47fa29b640e5
 
 <details>
 <summary>More demos: Lineproof and Obelus</summary>
@@ -24,7 +28,7 @@ https://github.com/user-attachments/assets/d2ecee1a-50bd-4536-8fa2-24947ab15aa0
 
 **Obelus** (offline edit spotter for PDFs, Word files, images, and scans)
 
-https://github.com/user-attachments/assets/541989b5-360c-4fbb-8e07-bee292a64776
+https://github.com/user-attachments/assets/3024b41d-169d-42e8-833b-77e1b80652c4
 
 </details>
 
@@ -42,7 +46,7 @@ https://github.com/user-attachments/assets/541989b5-360c-4fbb-8e07-bee292a64776
 | :--- | :--- |
 | `sardine-mode` | Core workflow, vertical-slice TDD, formal comments, and routing |
 | `sardine-design` | Solid `#FFFFFF`/`#0A0A0A` high-contrast UI and A4 print baseline |
-| `sardine-motion` | 60 fps Cream Studio demos, Liquid Glass, and creamy Foley QA |
+| `sardine-motion` | 60 fps bespoke Cream Studio demos with upbeat Foley QA |
 | `sardine-icon` | 3-version app icon and logo trio with visual selection gate |
 | `sardine-cover` | Luminous Mist README banners, OG cards, and profile SVGs |
 | `sardine-verify` | Real-artifact checks across UI, APIs, binaries, and media |

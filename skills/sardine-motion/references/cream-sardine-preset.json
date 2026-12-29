@@ -1,26 +1,29 @@
 {
-  "id": "cream-sardine-parked",
-  "name": "Cream Studio + Sardine Motion (Parked)",
-  "status": "parked",
-  "saved_date": "2026-12-28",
+  "id": "cream-sardine-bespoke",
+  "name": "Cream Studio Bespoke (v9.2.0)",
+  "status": "default",
+  "saved_date": "2026-12-29",
   "sources": [
-    "https://www.youtube.com/watch?v=dfGifpSSCfM",
-    "https://www.youtube.com/watch?v=gb8AdlsLplg",
+    "lineproof-demo-cream",
+    "obelus-demo-v8",
     "sardine-motion"
   ],
+  "anti_template_rule": "bespoke_product_native_choreography_required",
+  "motion_density": "high_continuous_micro_life",
   "palette": {
     "background": "#F5F4EE",
-    "background_glow_primary": "rgba(242, 194, 0, 0.16)",
+    "background_glow_primary": "rgba(11, 122, 110, 0.12)",
+    "background_glow_counter": "rgba(242, 194, 0, 0.05)",
     "surface": "#FFFFFF",
     "surface_border": "#E3DFD4",
-    "window_dark": "#1A1B1F",
-    "window_border": "#2C2E36",
+    "window_dark": "#141518",
+    "window_border": "#282A31",
     "text": "#1F1E1D",
     "text_muted": "#6E6C66",
-    "accent_default": "#F2C200",
-    "accent_text_default": "#B38000",
-    "accent_soft_default": "#FBF4D4",
-    "accent_sweep_default": "rgba(242, 194, 0, 0.34)",
+    "accent_default": "#0B7A6E",
+    "accent_text_default": "#085C53",
+    "accent_soft_default": "#E6F7F5",
+    "accent_sweep_default": "rgba(11, 122, 110, 0.18)",
     "signal_bad": "#D94247"
   },
   "typography": {
@@ -28,69 +31,75 @@
     "display_weights": [500, 600, 700, 800, 900],
     "mono": "JetBrains Mono",
     "mono_weights": [500, 700],
-    "allow_serif_or_italic_highlight": false
+    "allow_serif_or_italic_highlight": false,
+    "headline_highlight_style": "accent_ink_or_soft_behind_text_sweep",
+    "allow_headline_underlines": false,
+    "allow_outro_tagline_underline": true
   },
   "layout": {
     "resolution": "1920x1080",
     "grid_width_px": 1600,
     "margin_x_px": 160,
     "card_rotation_deg": 0,
+    "preferred_acts_range": [5, 7],
+    "ban_default_chat_hook_reuse": true,
+    "strict_three_tone_palette": true,
+    "curtain_gutter_aligned": true,
     "allow_eyebrows": false,
     "allow_decorative_pills": false,
     "allow_slide_counters": false,
     "allow_macos_traffic_lights": false,
     "allow_status_dots": false,
-    "allow_icon_ripples": false
+    "allow_icon_ripples": false,
+    "allow_card_accent_stripes": false
   },
   "motion": {
     "fps": 60,
-    "transition": "gpu-transform-opacity-glide",
+    "transition": "spatial-match-cut-and-gpu-glide",
     "transition_duration_s": 0.34,
+    "state_tween_duration_s": 0.28,
+    "allow_abrupt_classname_flashes": false,
     "allow_blur_tweens": false,
-    "allow_clip_path_wipes": false
+    "allow_clip_path_wipes": false,
+    "require_immediate_gsap_set_init": true,
+    "require_continuous_micro_life": true,
+    "require_ambient_finale": true
   },
-  "default_audio_profile": "minimal_blocky_creamy_sfx",
+  "default_audio_profile": "upbeat_tactile_sfx",
   "audio_profiles": {
-    "minimal_blocky_creamy_sfx": {
+    "upbeat_tactile_sfx": {
       "music": true,
       "music_unique_per_project": true,
       "music_drop_aligned": true,
-      "music_energy_tiers": {
-        "calm_utility": "chill vlog electronic, minimalist tech-business groove, soft lo-fi",
-        "warm_creative": "lo-fi Japanese chill, cozy acoustic-electronic, warm indie groove",
-        "upbeat_kinetic": "indie rock, dance-funk, funk-trap, sleek tech-house"
-      },
-      "music_to_sfx_ratio": "20/80",
-      "music_bed_lufs": -28.5,
+      "music_mood": "upbeat and energetic without being hectic (melodic electronic, funky guitar, bouncy jazzy groove, chill-pop)",
+      "music_to_sfx_ratio": "30/70",
+      "music_bed_lufs_range": [-26.5, -24.0],
+      "music_lowpass_hz": 4800,
       "music_eq_pocket_hz": 2400,
       "music_eq_pocket_db": -2.5,
+      "outro_fade_s_range": [2.6, 3.0],
       "music_cache_dir": "~/.cache/sardine-motion/music/",
-      "sfx_timbre": "blocky, creamy, warm tactile PBT-keycap and wooden-block thocks with low-mid body (180-900 Hz) and smooth rolled-off highs",
-      "sfx_lowpass_hz_range": [4000, 5500],
+      "sfx_timbre": "crisp warm real tactile Foley (tick, mouse click, rocker toggle, soft thump, keyboard burst, stamp press)",
+      "sfx_lowpass_hz_range": [4200, 4800],
       "sfx_voice_count_range": [3, 6],
+      "sfx_cue_count_range": [8, 18],
       "identical_voice_per_repeated_animation": true,
-      "silent_transitions_and_outro": true,
       "allow_whooshes": false,
       "allow_stacked_sfx": false,
       "ban_cartoon_pops_and_drips": true,
-      "ban_harsh_metallic_transients": true,
       "master_max_dbtp": -2.0,
       "oversampled_true_peak_limiter": true
     },
+    "minimal_blocky_creamy_sfx": {
+      "music": true,
+      "music_bed_lufs": -28.5,
+      "music_lowpass_hz": 3800,
+      "sfx_lowpass_hz_range": [4000, 5500],
+      "master_max_dbtp": -2.0
+    },
     "vo_free_minimal": {
       "music": false,
-      "sfx_source": "earshot minimal + dry blocky/creamy tactile physical Foley",
-      "leveling": "natural sparse SFX (-22 to -14 dBFS peaks, zero clipping)"
-    },
-    "music_studio_foley": {
-      "music": true,
-      "drop_aligned": true,
-      "sfx_source": "earshot physical studio Foley (tap_fingertip, open_lift, click_trackpad, whoosh_airy, camera_shutter, toggle_rocker_on, stamp_press, cut_hit/sub, thump/soft)",
-      "ban_cartoon_pops_and_drips": true,
-      "music_eq_pocket_hz": 2400,
-      "music_eq_pocket_db": -2.5,
-      "master_target_lufs": -14.2,
-      "master_max_dbtp": -1.2
+      "sfx_source": "dry tactile physical Foley only (-22 to -14 dBFS peaks, zero clipping)"
     }
   }
 }
