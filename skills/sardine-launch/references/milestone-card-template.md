@@ -11,7 +11,7 @@ Use this structure for `docs/milestones/M<k>-<slug>.md`. Pair with `docs/roadmap
 - **Track:** `foundation` | `<parallel-track-name>` | `integration` | `release`
 - **Branch:** `feat/m<k>-<slug>` (from updated `main`)
 - **Parallel Safety:** `Sequential (Phase A)` | `Parallel-Safe with M<other> (git worktree)` | `Integration Gate` | `Release Gate`
-- **Active Skills:** `sardine-mode` [, `sardine-design`, `sardine-verify`, `sardine-review`, `sardine-github`, `sardine-readme`]
+- **Active Skills:** `sardine-mode` [, `sardine-design`, `sardine-verify`, `sardine-review`, `sardine-github`, `sardine-cover`, `sardine-readme`]
 - **Shell PATH Preflight:** `<export PATH="..." if needed>`
 
 ## Read First
