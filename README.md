@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/d34b6d81-15fc-45c7-a3b0-5b781ffb7107
 
 ## Built with sardine-stack
 
-https://github.com/user-attachments/assets/22e2fe89-12c5-44ce-bfeb-47fa29b640e5
+https://github.com/user-attachments/assets/3635a05b-5c2a-45d5-9b0e-1309ad67bdf5
 
 <details>
 <summary>More demos: Lineproof and Obelus</summary>
