@@ -1,10 +1,24 @@
-# Sardine README: Micro-Skeletons & Adaptive Mode Outlines
+# Sardine README: Pure Typographic Minimal Templates
 
-Load this reference when drafting or restructuring a `README.md`.
+Load this reference when drafting or restructuring a `README.md` under `sardine-readme` v4.0.0.
 
 ## Reference Micro-Skeletons
 
-Light/dark `<picture>` banner (for dual-theme SVG banners or Profile READMEs):
+### Banner + Centered Typographic Nav Bar (Zero Badges)
+```html
+<p align="center">
+  <img src="./assets/banner.png" width="100%" alt="<Project>: <plain-English summary>" />
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> &nbsp;&middot;&nbsp;
+  <a href="#preview">Preview</a> &nbsp;&middot;&nbsp;
+  <a href="#guides">Guides</a> &nbsp;&middot;&nbsp;
+  <a href="./LICENSE">License</a>
+</p>
+```
+
+### Dual-Theme `<picture>` Banner
 ```html
 <p align="center">
   <picture>
@@ -15,47 +29,70 @@ Light/dark `<picture>` banner (for dual-theme SVG banners or Profile READMEs):
 </p>
 ```
 
-Curated flat action buttons (up to 5 verified links: 1 primary accent lead CTA + neutral/dark secondaries):
-```html
-<p align="center">
-  <a href="<live-url>"><img src="https://img.shields.io/badge/Try%20App-<ACCENT_HEX>?style=flat&logo=vercel&logoColor=white" alt="Try App" /></a>
-  <a href="./docs/USER_GUIDE.md"><img src="https://img.shields.io/badge/User%20Guide-161616?style=flat&logo=readthedocs&logoColor=white" alt="User Guide" /></a>
-  <a href="./NOTICE.md"><img src="https://img.shields.io/badge/Third--Party%20Notices-595854?style=flat&logo=opensourceinitiative&logoColor=white" alt="Third-Party Notices" /></a>
-</p>
+### Quiet Cohesive Table (Zero Column 1 Blue-Link Wall)
+```markdown
+| Item | Role |
+| :--- | :--- |
+| `core-item` | Short one-line summary written in plain English |
+| `second-item` | Concise outcome with zero filler or jargon |
+
+Browse full definitions in [`folder/`](./folder).
 ```
 
-Video-only preview embed (bare URL on its own line, zero redundant static thumbnails):
+### Video-Only Preview + Optional Folded Extra Clips
 ```markdown
 ## Preview
 
-https://github.com/user-attachments/assets/<asset-uuid>
+https://github.com/user-attachments/assets/<flagship-uuid>
+
+<details>
+<summary>More demos</summary>
+
+**Project B**
+
+https://github.com/user-attachments/assets/<second-uuid>
+
+</details>
+```
+
+### Folded Build / Reference Section
+```markdown
+<details>
+<summary>Building from source</summary>
+
+\`\`\`bash
+pnpm install
+pnpm build
+\`\`\`
+
+</details>
 ```
 
 ## Adaptive Mode Outlines
 
-Omit unused sections cleanly; keep every README scannable (typically 40-150 lines outside `<details>` blocks, 30-60 lines for Profile READMEs).
+Use uniform sentence-case headings and keep visible text concise (40-120 lines outside `<details>` blocks; 30-60 lines for Profile READMEs). Write naturally for humans and avoid keyword stuffing.
 
 ### Mode A: End-User App / Product
-1. **Header:** Banner (if present) + centered row of up to 5 flat action buttons.
-2. **Optional status callout:** One concise blockquote (`> **...**`) for prototype/safety/scope notices.
-3. **Preview / Demo:** Video-only GitHub embed (or 1-2 real screenshots if no video exists).
-4. **What `<Project>` does:** 3-6 plain-English bullets (`- **<Outcome>:** <straightforward explanation>`), zero jargon stacks.
-5. **How to try it / Download and install:** Fastest verified user path (live link steps or release installer with checksum note).
-6. **Requirements:** Plain-English OS, browser, or hardware requirements (omit if none).
-7. **Guides and docs:** Short list linking to `docs/` files.
-8. **Running locally / Building from source:** Exact verified developer commands tucked near the bottom.
-9. **License:** Exact SPDX identifier and relative link to `LICENSE`.
+1. Banner + centered typographic nav bar (up to 5 verified links).
+2. Optional concise status callout (`> **...**`).
+3. `## Preview` (video-only embed).
+4. `## What <Project> does` (3-6 bold-lead plain-English bullets).
+5. `## Download and install` (or `## How to try it`).
+6. `## Requirements` (plain-English runtime needs).
+7. `## Guides` (short bullet list linking `docs/` files).
+8. `<details><summary>Building from source</summary>...</details>`.
+9. `## License` (SPDX identifier + `[LICENSE](./LICENSE)`).
 
 ### Mode B: Library / CLI / Skill Pack
-1. **Header:** Banner/title + 1-2 sentence plain-English summary + optional flat action buttons.
-2. **Capabilities / Skills:** Compact plain-English table or 3-6 verb-first bullets grounded in real code (under ~15 words per row).
-3. **Install:** Fastest verified package manager or clone/copy command.
-4. **Quick start / Usage:** 1-3 concrete runnable examples; wrap reference tables over ~8 rows in `<details><summary>...</summary>...</details>`.
-5. **Requirements and customization:** Non-obvious runtime/optional dependencies and override guidance.
-6. **License:** Exact SPDX identifier and relative link to `LICENSE`.
+1. Banner + centered typographic nav bar + 1-2 sentence human-first summary.
+2. Optional `## Built with <Project>` (flagship video + folded clips + compact showcase table).
+3. Quiet 2-column capability/skill table (neutral monospace Column 1) + 1 quiet folder link.
+4. `## Install` + folded manual copy steps if multi-target.
+5. `<details><summary>Bundled scripts</summary>...</details>` (quiet neutral monospace Column 1).
+6. `## Requirements`, optional `## Customization`, `## License`.
 
 ### Mode C: GitHub Profile README (`<username>/<username>`)
-1. **Header:** Light/dark `<picture>` banner (warm/neutral light + cool GitHub `#0d1117` dark) via `sardine-cover`.
-2. **Personal Bio:** 2-3 authentic, straightforward sentences grounding background, focus, and craft.
-3. **Contact Buttons:** Single row of flat `shields.io` contact links matching verified destinations only.
-4. **Compact Scannable Tables:** Short high-substance sections (for example, `## Focus`, `## Recognition & credentials`, `## Roles & stack`), ~30-60 lines total, zero third-party stats widget clutter.
+1. Dual-theme `<picture>` banner via `sardine-cover`.
+2. Centered typographic contact bar (`Email` &middot; socials &middot; site).
+3. Compact `## Selected work` table (neutral bold Column 1, 1-line summary, short `Repo` link last).
+4. Focused visual/card or short table sections (~30-60 lines total, zero third-party stats widgets).

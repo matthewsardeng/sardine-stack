@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Deterministic README.md quality auditor for sardine-readme.
+"""Deterministic README.md quality auditor for sardine-readme (v4.0.0).
 
 Checks:
 1. Zero U+2014 em dashes and zero AI-slop hype filler words.
 2. Zero broken local relative links or image sources.
-3. No badge walls (>5 shields.io images).
-4. No duplicate video + static image previews under ## Preview / ## Demo.
-5. No leftover placeholder markers (TBD, COMING SOON, <placeholder>).
-6. Advisories for missing ## License section and >160 lines outside <details>.
+3. Zero img.shields.io badges (Pure Typographic Minimal standard).
+4. Zero table column 1 blue-link walls (>= 3 data rows starting with '| [').
+5. Zero obvious keyword-stuffing tag dumps (>= 8 short comma-separated tags).
+6. Zero duplicate video + static image previews under ## Preview / ## Demo.
+7. Zero leftover placeholder markers.
+8. Advisories for missing ## License section and >160 lines outside <details>.
 """
 
 from __future__ import annotations
@@ -41,7 +43,7 @@ PLACEHOLDER_RE = re.compile(
 )
 MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)")
 HTML_ATTR_RE = re.compile(r"""(?:src|href|srcset)=["']([^"'#]+)(?:#[^"']*)?["']""", re.IGNORECASE)
-SHIELDS_RE = re.compile(r"img\.shields\.io/badge/", re.IGNORECASE)
+SHIELDS_RE = re.compile(r"img\.shields\.io/", re.IGNORECASE)
 USER_ATT_RE = re.compile(r"https://github\.com/user-attachments/assets/[A-Za-z0-9-]+")
 
 
@@ -49,6 +51,44 @@ def strip_fences_and_inline_code(text: str) -> str:
     text = re.sub(r"```.*?```", "", text, flags=re.S)
     text = re.sub(r"`[^`\n]+`", "", text)
     return text
+
+
+def find_table_link_walls(raw: str) -> list[str]:
+    issues: list[str] = []
+    lines = raw.splitlines()
+    i = 0
+    while i < len(lines):
+        if lines[i].lstrip().startswith("|"):
+            block_start = i + 1
+            link_rows = 0
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                row = lines[i].strip()
+                if not re.match(r"^\|\s*:?-{2,}:?\s*\|", row):
+                    if re.match(r"^\|\s*(?:\*\*)?\[[^\]]+\]\([^)]+\)", row):
+                        link_rows += 1
+                i += 1
+            if link_rows >= 3:
+                issues.append(
+                    f"L{block_start}: table column 1 blue-link wall ({link_rows} linked rows); use neutral monospace or bold identifiers"
+                )
+        else:
+            i += 1
+    return issues
+
+
+def find_keyword_stuffing(no_code: str) -> list[str]:
+    warnings: list[str] = []
+    for i, line in enumerate(no_code.splitlines(), 1):
+        s = line.strip()
+        if not s or s.startswith(("|", "#", "<", ">", "```", "http", "- ", "* ")):
+            continue
+        # Remove parenthetical lists to avoid flagging normal enum examples.
+        stripped = re.sub(r"\([^)]*\)", "", s)
+        for sent in re.split(r"(?<=[.!?])\s+", stripped):
+            parts = [p.strip() for p in sent.split(",") if p.strip()]
+            if len(parts) >= 8 and sum(1 for p in parts if len(p.split()) <= 3) >= 7:
+                warnings.append(f"L{i}: possible keyword stuffing ({len(parts)} comma-separated fragments)")
+    return warnings
 
 
 def audit_file(path: Path) -> tuple[list[str], list[str]]:
@@ -86,12 +126,16 @@ def audit_file(path: Path) -> tuple[list[str], list[str]]:
         if not resolved.exists():
             errors.append(f"{path.name}: broken relative link '{target}'")
 
-    # 5. Badge wall (> 5 shields.io badges)
+    # 5. Zero shields.io badges
     badge_count = len(SHIELDS_RE.findall(raw))
-    if badge_count > 5:
-        errors.append(f"{path.name}: badge wall ({badge_count} shields.io badges, max 5)")
+    if badge_count > 0:
+        errors.append(f"{path.name}: found {badge_count} shields.io badge(s); use a centered typographic link bar")
 
-    # 6. Duplicate video + static image preview under ## Preview / ## Demo
+    # 6. Zero table column 1 blue-link walls
+    for issue in find_table_link_walls(raw):
+        errors.append(f"{path.name}:{issue}")
+
+    # 7. Duplicate video + static image preview under ## Preview / ## Demo
     sections = re.split(r"(?m)^##\s+", raw)
     for sec in sections[1:]:
         title = sec.splitlines()[0].strip().lower()
@@ -101,7 +145,10 @@ def audit_file(path: Path) -> tuple[list[str], list[str]]:
             if has_video and has_img:
                 errors.append(f"{path.name}: '## {title.title()}' mixes video embed with static image")
 
-    # 7. Advisories: License section & length outside <details>
+    # 8. Advisories: keyword stuffing, License section, length outside <details>
+    for w in find_keyword_stuffing(no_code):
+        warnings.append(f"{path.name}:{w}")
+
     if not re.search(r"(?im)^##\s+license\b", raw):
         warnings.append(f"{path.name}: missing '## License' section")
 
